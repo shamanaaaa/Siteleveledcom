@@ -1,10 +1,7 @@
 import { useI18n } from "../../i18n/LocaleContext";
 import { Link, useLocation } from "react-router";
 import { Linkedin, Facebook } from "lucide-react";
-import { Aurora } from "../fx/Aurora";
-import { HorizonWordmark } from "../fx/HorizonWordmark";
-import { KineticHeading } from "../fx/KineticHeading";
-import { MagneticButton } from "../fx/MagneticButton";
+import { Wordmark } from "./Logo";
 
 // Every content page is linked here: crawlers find pages through links (trailing slash = canonical URL)
 const navLinks = [
@@ -32,46 +29,41 @@ export function Footer() {
     if (el) el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
 
+  const heading = "text-[0.75rem] font-bold uppercase tracking-[0.12em] text-body";
+  const linkClass = "text-[0.94rem] text-ink transition-colors hover:text-blue-ink";
+
   return (
-    <footer id="site-footer" className="overflow-hidden border-t border-white/5">
-      {/* Pre-footer CTA */}
-      <div className="relative overflow-hidden border-b border-white/5 bg-bg-deep">
-        <Aurora variant="cta" />
-        <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-6 py-20 md:flex-row">
-          <div className="text-center md:text-left">
-            <KineticHeading
-              as="p"
-              segments={tr([
-                { text: "Vylevelujte" },
-                { text: "svoju stránku.", className: "text-gradient-primary" },
-              ])}
-              className="mb-2 font-heading text-title font-bold"
-            />
-            <p className="text-[0.95rem] text-[#F5F5F0]/60">{tr("Návrh webstránky – do 24 hodín, zadarmo.")}</p>
+    <footer id="site-footer" className="border-t border-line bg-page">
+      <div className="mx-auto max-w-[1240px] px-6 pt-20 pb-10">
+        {/* Top row: brand and the one call to action */}
+        <div className="flex flex-col gap-8 border-b border-line pb-14 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-md">
+            <Link to={localLink("/")} aria-label={tr("SiteLeveled, úvodná stránka")} className="inline-flex">
+              <Wordmark />
+            </Link>
+            <p className="mt-5 text-[2rem] font-black leading-[1.1] tracking-[-0.02em] text-ink">
+              {tr("Vylevelujte")} <span className="text-quiet">{tr("svoju stránku.")}</span>
+            </p>
+            <p className="mt-2 text-[0.98rem] text-body">{tr("Návrh webstránky – do 24 hodín, zadarmo.")}</p>
           </div>
-          <MagneticButton
+          <Link
             to={proposalLink}
-            size="lg"
             onClick={() => {
               if (location.pathname === proposalLink.split("#")[0]) scrollTo("formular");
             }}
-            className="whitespace-nowrap"
-          >{tr("Chcem návrh zadarmo")}</MagneticButton>
+            className="inline-flex items-center justify-between gap-5 self-start rounded-[18px] bg-ink px-7 py-4 text-white shadow-[0_18px_40px_-16px_rgba(17,1,40,0.55)] transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#26104D] md:self-auto"
+          >
+            <span className="text-[1.05rem] font-extrabold">{tr("Chcem návrh zadarmo")}</span>
+            <span className="text-[1rem] font-black text-mint">{locale === "en" ? "→" : "24 h →"}</span>
+          </Link>
         </div>
-      </div>
 
-      {/* Main footer */}
-      <div className="mx-auto max-w-7xl px-6 pt-16 pb-8">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
-          {/* Brand */}
-          <div className="lg:col-span-1">
-            <Link to={localLink("/")} className="mb-4 inline-block">
-              <span className="font-heading text-[1.25rem] tracking-tight text-[#F5F5F0]">{tr("SITE")}<span className="text-[#6C63FF]">{tr("LEVELED")}</span>
-              </span>
-            </Link>
-            <p className="mb-4 text-[0.875rem] leading-relaxed text-[#F5F5F0]/50">{tr("Váš web na ďalšiu úroveň – do 24 hodín.")}</p>
-            <div className="space-y-0.5 text-[0.8rem] text-[#F5F5F0]/50">
-              <p className="text-[#F5F5F0]/70">{tr("DOMAN s.r.o.")}</p>
+        <div className="grid grid-cols-1 gap-12 pt-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.4fr_1fr_1fr]">
+          {/* Company */}
+          <div>
+            <p className={heading}>{tr("Firma")}</p>
+            <div className="mt-5 space-y-1 text-[0.9rem] leading-relaxed text-body">
+              <p className="font-bold text-ink">{tr("DOMAN s.r.o.")}</p>
               <p>{tr("IČO: 47 912 383")}</p>
               <p>{tr("Ulica Funduše 1165/26")}</p>
               <p>{tr("Cabaj-Čápor 951 17")}</p>
@@ -81,8 +73,8 @@ export function Footer() {
 
           {/* Navigation */}
           <div>
-            <p className="mb-5 font-heading text-[0.85rem] uppercase tracking-widest text-[#F5F5F0]/60">{tr("Navigácia")}</p>
-            <div className="flex flex-col gap-3">
+            <p className={heading}>{tr("Navigácia")}</p>
+            <div className="mt-5 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
               {navLinks.filter((link) => !(link.skOnly && locale === "en")).map((link) => (
                 <span key={link.label}>
                   {link.hash ? (
@@ -94,15 +86,12 @@ export function Footer() {
                           scrollTo(link.hash!);
                         }
                       }}
-                      className="cursor-pointer text-[0.875rem] text-[#F5F5F0]/60 transition-colors hover:text-[#9F97FF]"
+                      className={`cursor-pointer ${linkClass}`}
                     >
                       {tr(link.label)}
                     </Link>
                   ) : (
-                    <Link
-                      to={localLink(link.href!)}
-                      className="text-[0.875rem] text-[#F5F5F0]/60 transition-colors hover:text-[#9F97FF]"
-                    >
+                    <Link to={localLink(link.href!)} className={linkClass}>
                       {tr(link.label)}
                     </Link>
                   )}
@@ -113,8 +102,8 @@ export function Footer() {
 
           {/* Čo dostanete */}
           <div>
-            <p className="mb-5 font-heading text-[0.85rem] uppercase tracking-widest text-[#F5F5F0]/60">{tr("Čo dostanete zadarmo")}</p>
-            <div className="flex flex-col gap-3 text-[0.875rem] text-[#F5F5F0]/60">
+            <p className={heading}>{tr("Čo dostanete zadarmo")}</p>
+            <div className="mt-5 flex flex-col gap-2.5 text-[0.94rem] text-body">
               <span>{tr("Vizuálny návrh hlavnej stránky")}</span>
               <span>{tr("Štruktúra celého webu")}</span>
               <span>{tr("Základný koncept textov")}</span>
@@ -125,24 +114,21 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="mb-5 font-heading text-[0.85rem] uppercase tracking-widest text-[#F5F5F0]/60">{tr("Kontakt")}</p>
-            <div className="flex flex-col gap-3 text-[0.875rem] text-[#F5F5F0]/60">
-              <a
-                href={localLink("mailto:info@siteleveled.com")}
-                className="transition-colors hover:text-[#9F97FF]"
-              >{tr("info@siteleveled.com")}</a>
-              {locale !== "en" && <a href={localLink("tel:+421910803993")} className="transition-colors hover:text-[#9F97FF]">{tr("+421 910 803 993")}</a>}
-              <div className="mt-2 flex items-center gap-4">
+            <p className={heading}>{tr("Kontakt")}</p>
+            <div className="mt-5 flex flex-col gap-2.5">
+              <a href={localLink("mailto:info@siteleveled.com")} className={`font-bold ${linkClass}`}>{tr("info@siteleveled.com")}</a>
+              {locale !== "en" && <a href={localLink("tel:+421910803993")} className={`font-bold ${linkClass}`}>{tr("+421 910 803 993")}</a>}
+              <div className="mt-2 flex items-center gap-2">
                 <a
                   href={localLink("https://www.linkedin.com/in/m%C3%A1rio-doman-65b08663/")}
-                  className="text-[#F5F5F0]/60 transition-colors hover:text-[#9F97FF]"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-white text-ink transition-colors hover:border-ink"
                   aria-label={tr("LinkedIn")}
                 >
                   <Linkedin size={18} />
                 </a>
                 <a
                   href={localLink("https://www.facebook.com/profile.php?id=61591427407101")}
-                  className="text-[#F5F5F0]/60 transition-colors hover:text-[#9F97FF]"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-white text-ink transition-colors hover:border-ink"
                   aria-label={tr("Facebook")}
                 >
                   <Facebook size={18} />
@@ -153,16 +139,14 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 sm:flex-row">
-          <p className="text-[0.8rem] text-[#F5F5F0]/50" suppressHydrationWarning>{"© "}{tr(new Date().getFullYear())}{tr(" siteleveled.com – DOMAN s.r.o.")}</p>
+        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-line pt-8 sm:flex-row">
+          <p className="text-[0.85rem] text-subtle" suppressHydrationWarning>{"© "}{tr(new Date().getFullYear())}{tr(" siteleveled.com – DOMAN s.r.o.")}</p>
           <Link
             to={localLink("/ochrana-osobnych-udajov/")}
-            className="text-[0.8rem] text-[#F5F5F0]/50 transition-colors hover:text-[#9F97FF]"
+            className="text-[0.85rem] text-subtle underline-offset-4 transition-colors hover:text-ink hover:underline"
           >{tr("Ochrana osobných údajov")}</Link>
         </div>
       </div>
-
-      <HorizonWordmark />
     </footer>
   );
 }

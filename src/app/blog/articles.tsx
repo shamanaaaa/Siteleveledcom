@@ -75,10 +75,10 @@ function KolkoStojiWebstranka() {
       <P>Pri jednoduchom webe aj pri e-shope cenu zvyšujú najmä tieto veci:</P>
       <Checklist
         items={[
-          <><strong className="font-semibold text-[#F5F5F0]">Viac ako 5 podstránok a viac obsahu.</strong> Každá stránka potrebuje text, rozloženie a kontrolu na mobile.</>,
-          <><strong className="font-semibold text-[#F5F5F0]">Funkcie navyše,</strong> napríklad online rezervácie alebo napojenie na iné systémy, ktoré už vo firme používate.</>,
-          <><strong className="font-semibold text-[#F5F5F0]">Druhý jazyk.</strong> Anglická verzia znamená druhú sadu textov a viac stránok. Preklad do angličtiny vieme pripraviť.</>,
-          <><strong className="font-semibold text-[#F5F5F0]">Pri e-shope</strong> počet produktov a variantov a spôsoby platby a dopravy.</>,
+          <><strong className="font-semibold text-ink">Viac ako 5 podstránok a viac obsahu.</strong> Každá stránka potrebuje text, rozloženie a kontrolu na mobile.</>,
+          <><strong className="font-semibold text-ink">Funkcie navyše,</strong> napríklad online rezervácie alebo napojenie na iné systémy, ktoré už vo firme používate.</>,
+          <><strong className="font-semibold text-ink">Druhý jazyk.</strong> Anglická verzia znamená druhú sadu textov a viac stránok. Preklad do angličtiny vieme pripraviť.</>,
+          <><strong className="font-semibold text-ink">Pri e-shope</strong> počet produktov a variantov a spôsoby platby a dopravy.</>,
         ]}
       />
       <P>
@@ -158,7 +158,7 @@ const CHOICE_SECTIONS = [
   { id: "rozhodnutie", label: "Neviete sa rozhodnúť?" },
 ];
 
-const strong = "font-semibold text-[#F5F5F0]";
+const strong = "font-semibold text-ink";
 
 function EshopAleboWeb() {
   return (

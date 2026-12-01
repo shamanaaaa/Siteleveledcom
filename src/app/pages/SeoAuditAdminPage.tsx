@@ -48,9 +48,9 @@ const storedToken = {
 };
 
 const statusLabels: Record<AdminAudit["status"], { label: string; className: string }> = {
-  done: { label: "Hotový", className: "bg-[#1AFF8C]/10 text-[#1AFF8C]" },
-  running: { label: "Prebieha", className: "bg-[#6C63FF]/15 text-[#9F97FF]" },
-  queued: { label: "V rade", className: "bg-white/5 text-[#F5F5F0]/60" },
+  done: { label: "Hotový", className: "bg-mint-soft text-teal" },
+  running: { label: "Prebieha", className: "bg-blue-soft text-blue-ink" },
+  queued: { label: "V rade", className: "bg-panel text-subtle" },
   failed: { label: "Zlyhal", className: "bg-red-500/10 text-red-400" },
 };
 
@@ -59,9 +59,9 @@ const formatDate = (ts: number) =>
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-xl border border-white/5 bg-surface-2 p-4">
-      <p className="mb-1 text-[0.75rem] text-[#F5F5F0]/50">{label}</p>
-      <p className="font-heading text-[1.5rem] font-bold text-[#F5F5F0]">{value}</p>
+    <div className="rounded-xl border border-line bg-surface-2 p-4">
+      <p className="mb-1 text-[0.75rem] text-subtle">{label}</p>
+      <p className="font-heading text-[1.5rem] font-bold text-ink">{value}</p>
     </div>
   );
 }
@@ -167,7 +167,7 @@ export function SeoAuditAdminPage() {
     <>
       <PageHero
         title="Pre majiteľa"
-        segments={[{ text: "Prehľad" }, { text: "SEO auditov.", className: "text-gradient-primary" }]}
+        segments={[{ text: "Prehľad" }, { text: "SEO auditov.", className: "text-quiet" }]}
         sub="Všetky audity za posledné obdobie. Vlastné audity tu spustíš bez limitov."
       />
 
@@ -177,7 +177,7 @@ export function SeoAuditAdminPage() {
             <GlowCard className="mx-auto max-w-md p-6 sm:p-8">
               {loading && token ? (
                 <div className="flex justify-center py-6">
-                  <Loader2 size={32} className="animate-spin text-[#9F97FF]" />
+                  <Loader2 size={32} className="animate-spin text-blue-ink" />
                 </div>
               ) : (
                 <form onSubmit={handleLogin} noValidate>
@@ -233,7 +233,7 @@ export function SeoAuditAdminPage() {
                       {startError}
                     </p>
                   )}
-                  <p className="mt-3 text-[0.8rem] text-[#F5F5F0]/50">
+                  <p className="mt-3 text-[0.8rem] text-subtle">
                     Bez prístupového kódu a denného limitu. Web skontrolovaný nedávno sa zmeria znova.
                   </p>
                 </form>
@@ -251,14 +251,14 @@ export function SeoAuditAdminPage() {
                     type="button"
                     onClick={() => load(token)}
                     disabled={loading}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-[0.8rem] text-[#F5F5F0]/70 transition-colors hover:border-[#6C63FF]/40 hover:text-white disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-[0.8rem] text-body transition-colors hover:border-blue/40 hover:text-ink disabled:opacity-50"
                   >
                     <RefreshCw size={14} className={loading ? "animate-spin" : ""} /> Obnoviť
                   </button>
                   <button
                     type="button"
                     onClick={logout}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-[0.8rem] text-[#F5F5F0]/70 transition-colors hover:border-[#6C63FF]/40 hover:text-white"
+                    className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-[0.8rem] text-body transition-colors hover:border-blue/40 hover:text-ink"
                   >
                     <LogOut size={14} /> Odhlásiť
                   </button>
@@ -268,14 +268,14 @@ export function SeoAuditAdminPage() {
               {error && <p className="mb-4 text-[0.85rem] text-red-400">{error}</p>}
 
               {audits.length === 0 ? (
-                <GlowCard className="p-10 text-center text-[0.9rem] text-[#F5F5F0]/50">
+                <GlowCard className="p-10 text-center text-[0.9rem] text-subtle">
                   Zatiaľ nikto nespustil žiadny audit.
                 </GlowCard>
               ) : (
-                <div className="overflow-x-auto rounded-card border border-white/5 bg-surface-1">
+                <div className="overflow-x-auto rounded-card border border-line bg-surface-1">
                   <table className="w-full min-w-[900px] text-[0.85rem]">
                     <thead>
-                      <tr className="border-b border-white/5 bg-surface-2 text-[0.75rem] text-[#F5F5F0]/50">
+                      <tr className="border-b border-line bg-surface-2 text-[0.75rem] text-subtle">
                         <th className="px-4 py-3 text-left font-normal">Spustený</th>
                         <th className="px-4 py-3 text-left font-normal">Web</th>
                         <th className="px-3 py-3 text-left font-normal">Stav</th>
@@ -290,20 +290,20 @@ export function SeoAuditAdminPage() {
                     </thead>
                     <tbody>
                       {audits.map((a) => (
-                        <tr key={a.id} className="border-b border-white/5 last:border-0">
-                          <td className="whitespace-nowrap px-4 py-3 text-[#F5F5F0]/50">{formatDate(a.createdAt)}</td>
+                        <tr key={a.id} className="border-b border-line last:border-0">
+                          <td className="whitespace-nowrap px-4 py-3 text-subtle">{formatDate(a.createdAt)}</td>
                           <td className="max-w-[260px] truncate px-4 py-3">
                             <a
                               href={a.site}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-[#F5F5F0]/80 transition-colors hover:text-[#9F97FF]"
+                              className="text-ink-2 transition-colors hover:text-blue-ink"
                               title={a.site}
                             >
                               {a.site.replace(/^https?:\/\//, "")}
                             </a>
                             {a.byOwner && (
-                              <span className="ml-2 rounded-full bg-white/5 px-2 py-0.5 text-[0.7rem] text-[#F5F5F0]/50">
+                              <span className="ml-2 rounded-full bg-panel px-2 py-0.5 text-[0.7rem] text-subtle">
                                 admin
                               </span>
                             )}
@@ -324,17 +324,17 @@ export function SeoAuditAdminPage() {
                                 className="px-3 py-3 text-center font-heading font-semibold tabular-nums"
                                 style={{ color: a.categories ? scoreColor(score) : undefined }}
                               >
-                                {a.categories ? (score ?? "–") : <span className="text-[#F5F5F0]/50">–</span>}
+                                {a.categories ? (score ?? "–") : <span className="text-subtle">–</span>}
                               </td>
                             );
                           })}
-                          <td className="px-3 py-3 text-center text-[#F5F5F0]/60">{a.pageCount ?? "–"}</td>
+                          <td className="px-3 py-3 text-center text-subtle">{a.pageCount ?? "–"}</td>
                           <td className="px-4 py-3 text-right">
                             {a.status === "done" ? (
                               <span className="inline-flex gap-3 whitespace-nowrap">
                                 <Link
                                   to={`/seo-audit/?audit=${a.id}`}
-                                  className="text-[#9F97FF] transition-colors hover:text-white"
+                                  className="text-blue-ink transition-colors hover:text-ink"
                                 >
                                   Výsledky
                                 </Link>
@@ -343,16 +343,16 @@ export function SeoAuditAdminPage() {
                                     href={a.reportUrl}
                                     target="_blank"
                                     rel="noopener"
-                                    className="inline-flex items-center gap-1 text-[#9F97FF] transition-colors hover:text-white"
+                                    className="inline-flex items-center gap-1 text-blue-ink transition-colors hover:text-ink"
                                   >
                                     Report <ExternalLink size={12} />
                                   </a>
                                 )}
                               </span>
                             ) : a.status === "failed" ? (
-                              <span className="ml-auto block max-w-[240px] text-[0.75rem] text-[#F5F5F0]/50">{a.error}</span>
+                              <span className="ml-auto block max-w-[240px] text-[0.75rem] text-subtle">{a.error}</span>
                             ) : (
-                              <Loader2 size={14} className="ml-auto animate-spin text-[#9F97FF]" />
+                              <Loader2 size={14} className="ml-auto animate-spin text-blue-ink" />
                             )}
                           </td>
                         </tr>

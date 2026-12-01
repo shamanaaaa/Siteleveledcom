@@ -12,7 +12,7 @@ export function BlogPage() {
         title="Blog o tvorbe webu a SEO"
         segments={[
           { text: "Poznatky z praxe." },
-          { text: "Nie teória.", className: "text-gradient-primary" },
+          { text: "Nie teória.", className: "text-quiet" },
         ]}
         sub="Praktické rady o cenách, tvorbe webu a SEO pre slovenské firmy a živnostníkov."
       />
@@ -22,18 +22,18 @@ export function BlogPage() {
           <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {POSTS.map((post) => (
               <li key={post.slug} className="h-full">
-                <Link to={postPath(post.slug)} className="block h-full rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9F97FF]">
+                <Link to={postPath(post.slug)} className="block h-full rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">
                   <GlowCard className="h-full">
                     <div className="flex h-full flex-col p-7">
-                      <p className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.75rem] text-[#F5F5F0]/60">
+                      <p className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.75rem] text-subtle">
                         <time dateTime={post.published}>{formatDate(post.published)}</time>
                         <span className="flex items-center gap-1"><Clock size={12} /> {post.readMinutes} min čítania</span>
                       </p>
-                      <h2 className="mb-3 font-heading text-[1.2rem] font-bold leading-snug text-[#F5F5F0] transition-colors group-hover/glow:text-[#9F97FF]">
+                      <h2 className="mb-3 font-heading text-[1.2rem] font-bold leading-snug text-ink transition-colors group-hover/glow:text-blue-ink">
                         {post.heading}
                       </h2>
-                      <p className="mb-6 flex-1 text-[0.9rem] leading-relaxed text-[#F5F5F0]/65">{post.excerpt}</p>
-                      <span className="inline-flex items-center gap-1.5 text-[0.9rem] text-[#9F97FF]">
+                      <p className="mb-6 flex-1 text-[0.9rem] leading-relaxed text-body">{post.excerpt}</p>
+                      <span className="inline-flex items-center gap-1.5 text-[0.9rem] text-blue-ink">
                         Čítať článok <ArrowRight size={15} />
                       </span>
                     </div>

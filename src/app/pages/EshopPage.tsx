@@ -123,9 +123,9 @@ function CheckList({ items }: { items: string[] }) {
   return (
     <ul className="space-y-3">
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-3 text-[0.9rem] leading-relaxed text-[#F5F5F0]/60">
-          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1AFF8C]/12">
-            <Check size={12} className="text-[#1AFF8C]" />
+        <li key={item} className="flex items-start gap-3 text-[0.9rem] leading-relaxed text-subtle">
+          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint-soft">
+            <Check size={12} className="text-teal" />
           </span>
           {tr(item)}
         </li>
@@ -143,7 +143,7 @@ export function EshopPage() {
         segments={tr([
           // Non-breaking spaces: "E-shop od 1 000 €." changed lines at 390 px when the web font arrived
           { text: "Od 1\u00A0000\u00A0€.", br: true },
-          { text: "Do\u00A014\u00A0dní.", className: "text-gradient-primary" },
+          { text: "Do\u00A014\u00A0dní.", className: "text-quiet" },
         ])}
         sub={tr("Navrhneme a naprogramujeme internetový obchod podľa toho, čo a ako predávate. Návrh dostanete zadarmo do 24 hodín a zálohu neplatíte – platíte až po spustení.")}
       >
@@ -155,31 +155,31 @@ export function EshopPage() {
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeading
             eyebrow={tr("Čo dostanete")}
-            segments={tr([{ text: "Čo váš e-shop" }, { text: "obsahuje.", className: "text-gradient-primary" }])}
+            segments={tr([{ text: "Čo váš e-shop" }, { text: "obsahuje.", className: "text-quiet" }])}
             className="mb-12"
           />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {includes.map((item, i) => (
               <AnimateIn key={item.title} delay={i * 0.08} className="h-full">
                 <GlowCard className="h-full p-6 md:p-8">
-                  <h3 className="mb-2 font-heading text-[1.1rem] font-bold text-[#F5F5F0]">{tr(item.title)}</h3>
-                  <p className="text-[0.9rem] leading-relaxed text-[#F5F5F0]/50">{tr(item.text)}</p>
+                  <h3 className="mb-2 font-heading text-[1.1rem] font-bold text-ink">{tr(item.title)}</h3>
+                  <p className="text-[0.9rem] leading-relaxed text-subtle">{tr(item.text)}</p>
                 </GlowCard>
               </AnimateIn>
             ))}
           </div>
           <AnimateIn>
-            <p className="mt-8 text-center text-[1rem] leading-relaxed text-[#F5F5F0]/60">{tr("Spôsoby platby a dopravy dohodneme pri návrhu a budú v cenovej ponuke.")}</p>
+            <p className="mt-8 text-center text-[1rem] leading-relaxed text-subtle">{tr("Spôsoby platby a dopravy dohodneme pri návrhu a budú v cenovej ponuke.")}</p>
           </AnimateIn>
         </div>
       </section>
 
       {/* Steps */}
-      <section className="bg-[#0d0d14] py-24">
+      <section className="bg-page py-24">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeading
             eyebrow={tr("Postup")}
-            segments={tr([{ text: "Ako prebieha" }, { text: "tvorba e-shopu.", className: "text-gradient-primary" }])}
+            segments={tr([{ text: "Ako prebieha" }, { text: "tvorba e-shopu.", className: "text-quiet" }])}
             className="mb-12"
           />
           <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -187,9 +187,9 @@ export function EshopPage() {
               <li key={step.title}>
                 <AnimateIn delay={i * 0.08} className="h-full">
                   <GlowCard className="h-full p-6">
-                    <p className="mb-3 text-[0.8rem] font-semibold text-[#1AFF8C]">{tr(step.when)}</p>
-                    <h3 className="mb-2 font-heading text-[1.05rem] font-bold text-[#F5F5F0]">{tr(step.title)}</h3>
-                    <p className="text-[0.875rem] leading-relaxed text-[#F5F5F0]/50">{tr(step.text)}</p>
+                    <p className="mb-3 text-[0.8rem] font-semibold text-teal">{tr(step.when)}</p>
+                    <h3 className="mb-2 font-heading text-[1.05rem] font-bold text-ink">{tr(step.title)}</h3>
+                    <p className="text-[0.875rem] leading-relaxed text-subtle">{tr(step.text)}</p>
                   </GlowCard>
                 </AnimateIn>
               </li>
@@ -203,16 +203,16 @@ export function EshopPage() {
         <div className="mx-auto max-w-3xl px-6">
           <SectionHeading
             eyebrow={tr("Cena")}
-            segments={tr([{ text: "Koľko stojí" }, { text: "e-shop?", className: "text-gradient-primary" }])}
+            segments={tr([{ text: "Koľko stojí" }, { text: "e-shop?", className: "text-quiet" }])}
             className="mb-8"
           />
           <AnimateIn>
-            <p className="mb-8 text-[1rem] leading-relaxed text-[#F5F5F0]/60">{tr("1 000 € je cena, od ktorej začíname. Koľko zaplatíte vy, závisí od rozsahu a presnú sumu uvidíte v cenovej ponuke spolu s návrhom – vopred a bez prekvapení. Cenu ovplyvňuje najmä:")}</p>
+            <p className="mb-8 text-[1rem] leading-relaxed text-subtle">{tr("1 000 € je cena, od ktorej začíname. Koľko zaplatíte vy, závisí od rozsahu a presnú sumu uvidíte v cenovej ponuke spolu s návrhom – vopred a bez prekvapení. Cenu ovplyvňuje najmä:")}</p>
             <CheckList items={tr(priceFactors)} />
-            <p className="mt-6 text-[0.9rem] leading-relaxed text-[#F5F5F0]/60">{tr("DOMAN s.r.o. nie je platiteľom DPH, takže k cenám sa DPH nepripočítava.")}</p>
+            <p className="mt-6 text-[0.9rem] leading-relaxed text-subtle">{tr("DOMAN s.r.o. nie je platiteľom DPH, takže k cenám sa DPH nepripočítava.")}</p>
             <Link
               to={localLink("/cennik/")}
-              className="group/link mt-8 inline-flex items-center gap-2 text-[0.9rem] text-[#9F97FF] transition-colors hover:text-[#F5F5F0]"
+              className="group/link mt-8 inline-flex items-center gap-2 text-[0.9rem] text-blue-ink transition-colors hover:text-ink"
             >{tr("Pozrieť celý cenník")}<ArrowRight size={16} className="transition-transform duration-300 group-hover/link:translate-x-1" />
             </Link>
           </AnimateIn>
@@ -220,11 +220,11 @@ export function EshopPage() {
       </section>
 
       {/* E-shop or website */}
-      <section className="bg-[#0d0d14] py-24">
+      <section className="bg-page py-24">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeading
             eyebrow={tr("Rozhodovanie")}
-            segments={tr([{ text: "E-shop," }, { text: "alebo stačí web?", className: "text-gradient-primary" }])}
+            segments={tr([{ text: "E-shop," }, { text: "alebo stačí web?", className: "text-quiet" }])}
             sub={tr("Súčasťou návrhu zadarmo sú aj odporúčania pre funkcie, takže sa nemusíte rozhodnúť vopred.")}
             className="mb-12"
           />
@@ -232,7 +232,7 @@ export function EshopPage() {
             {choice.map((option, i) => (
               <AnimateIn key={option.title} delay={i * 0.1} className="h-full">
                 <GlowCard className="h-full p-6 md:p-8">
-                  <h3 className="mb-5 font-heading text-[1.1rem] font-bold text-[#F5F5F0]">{tr(option.title)}</h3>
+                  <h3 className="mb-5 font-heading text-[1.1rem] font-bold text-ink">{tr(option.title)}</h3>
                   <CheckList items={tr(option.items)} />
                 </GlowCard>
               </AnimateIn>
@@ -240,9 +240,9 @@ export function EshopPage() {
           </div>
           {/* The article is Slovak only */}
           {language === "sk" && (
-            <p className="mx-auto mt-10 max-w-3xl text-center text-[0.95rem] leading-relaxed text-[#F5F5F0]/70">
+            <p className="mx-auto mt-10 max-w-3xl text-center text-[0.95rem] leading-relaxed text-body">
               Porovnanie ceny, času a práce po spustení aj medzikrok s katalógom nájdete v článku{" "}
-              <Link to="/blog/eshop-alebo-web/" className="text-[#9F97FF] underline underline-offset-2 hover:text-[#F5F5F0]">E-shop alebo jednoduchý web? Ako sa rozhodnúť</Link>.
+              <Link to="/blog/eshop-alebo-web/" className="text-blue-ink underline underline-offset-2 hover:text-ink">E-shop alebo jednoduchý web? Ako sa rozhodnúť</Link>.
             </p>
           )}
         </div>
@@ -270,21 +270,21 @@ export function EshopPage() {
                     decoding="async"
                     className="absolute inset-0 h-full w-full object-cover object-top"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0F]/60 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/10 to-transparent" />
                 </a>
                 <div className="flex flex-col justify-center p-8 md:p-10">
-                  <p className="mb-2 text-[0.75rem] uppercase tracking-wider text-[#9F97FF]">{tr("Referencia")}</p>
-                  <h2 className="mb-4 font-heading text-[1.5rem] font-bold text-[#F5F5F0] sm:text-[1.75rem]">{tr("sanifix.sk")}</h2>
-                  <p className="mb-6 text-[0.9rem] leading-relaxed text-[#F5F5F0]/60">{tr("Pre SaniFIX s.r.o., autorizované servisné centrum kúpeľňového vybavenia, sme spojili katalóg produktov a objednávanie servisu do jedného webu: produkty s cenami, variantmi a akciami značiek, nezáväzný dopyt na produkt, online nahlásenie servisu a administrácia servisných zákaziek.")}</p>
+                  <p className="mb-2 text-[0.75rem] uppercase tracking-wider text-blue-ink">{tr("Referencia")}</p>
+                  <h2 className="mb-4 font-heading text-[1.5rem] font-bold text-ink sm:text-[1.75rem]">{tr("sanifix.sk")}</h2>
+                  <p className="mb-6 text-[0.9rem] leading-relaxed text-subtle">{tr("Pre SaniFIX s.r.o., autorizované servisné centrum kúpeľňového vybavenia, sme spojili katalóg produktov a objednávanie servisu do jedného webu: produkty s cenami, variantmi a akciami značiek, nezáväzný dopyt na produkt, online nahlásenie servisu a administrácia servisných zákaziek.")}</p>
                   <div className="flex flex-wrap gap-x-6 gap-y-3 text-[0.9rem]">
                     <a
                       href={localLink("https://sanifix.sk")}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-[#9F97FF] transition-colors hover:text-[#F5F5F0]"
+                      className="inline-flex items-center gap-2 text-blue-ink transition-colors hover:text-ink"
                     >{tr("Pozrieť sanifix.sk ")}<ExternalLink size={15} />
                     </a>
-                    <Link to={localLink("/portfolio/")} className="text-[#9F97FF] transition-colors hover:text-[#F5F5F0]">{tr("Všetky referencie →")}</Link>
+                    <Link to={localLink("/portfolio/")} className="text-blue-ink transition-colors hover:text-ink">{tr("Všetky referencie →")}</Link>
                   </div>
                 </div>
               </div>
@@ -298,7 +298,7 @@ export function EshopPage() {
         <div className="mx-auto max-w-3xl px-6">
           <SectionHeading
             eyebrow={tr("FAQ")}
-            segments={tr([{ text: "Časté otázky" }, { text: "o e-shope.", className: "text-gradient-primary" }])}
+            segments={tr([{ text: "Časté otázky" }, { text: "o e-shope.", className: "text-quiet" }])}
             className="mb-12"
           />
           <AnimateIn>

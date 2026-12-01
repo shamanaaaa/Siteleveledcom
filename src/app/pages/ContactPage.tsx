@@ -133,7 +133,7 @@ export function ContactPage() {
         title={tr("Kontaktujte nás")}
         segments={tr([
           { text: "Porozprávajme" },
-          { text: "sa.", className: "text-gradient-primary" },
+          { text: "sa.", className: "text-quiet" },
         ])}
         sub={tr("Napíšte nám alebo zavolajte. Ozveme sa vám do 24 hodín v pracovný deň.")}
       />
@@ -148,7 +148,7 @@ export function ContactPage() {
                 <GlowCard className="p-6 sm:p-8">
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#6C63FF]/60 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue/60 to-transparent"
                   />
                   <AnimatePresence mode="wait">
                     {!submitted ? (
@@ -292,13 +292,13 @@ export function ContactPage() {
                         <button
                           type="submit"
                           disabled={!ready || isLoading}
-                          className="inline-flex items-center gap-2 rounded-full bg-[#665DFA] px-8 py-4 text-[0.95rem] font-semibold text-white shadow-[0_8px_32px_rgba(108,99,255,0.35)] transition-all duration-200 hover:bg-[#5b53e8] hover:shadow-[0_8px_44px_rgba(108,99,255,0.5)] disabled:cursor-wait disabled:opacity-60"
+                          className="inline-flex items-center gap-2 rounded-full bg-ink px-8 py-4 text-[0.95rem] font-semibold text-white shadow-[0_18px_40px_-20px_rgba(17,1,40,0.3)] transition-all duration-200 hover:bg-[#26104D] hover:shadow-[0_18px_40px_-20px_rgba(17,1,40,0.3)] disabled:cursor-wait disabled:opacity-60"
                         >
                           {tr(isLoading ? "Odosielam…" : "Odoslať")} <Send size={16} />
                         </button>
 
-                        <p className="text-[0.75rem] text-[#F5F5F0]/50">{tr("Údaje použijeme len na odpoveď na váš dopyt.")}{" "}
-                          <Link to={localLink("/ochrana-osobnych-udajov/")} className="underline transition-colors hover:text-[#9F97FF]">{tr("Ochrana osobných údajov")}</Link>
+                        <p className="text-[0.75rem] text-subtle">{tr("Údaje použijeme len na odpoveď na váš dopyt.")}{" "}
+                          <Link to={localLink("/ochrana-osobnych-udajov/")} className="underline transition-colors hover:text-blue-ink">{tr("Ochrana osobných údajov")}</Link>
                         </p>
                       </motion.form>
                     ) : (
@@ -308,13 +308,13 @@ export function ContactPage() {
                         animate={{ opacity: 1, scale: 1 }}
                         className="flex flex-col items-center justify-center py-20 text-center"
                       >
-                        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#1AFF8C]/10">
-                          <CheckCircle2 size={32} className="text-[#1AFF8C]" />
+                        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-mint-soft">
+                          <CheckCircle2 size={32} className="text-teal" />
                         </div>
-                        <h2 className="mb-3 font-heading text-[1.5rem] font-bold text-[#F5F5F0]">{tr("Ďakujeme!")}</h2>
-                        <p className="max-w-sm text-[0.9rem] text-[#F5F5F0]/60">{tr("Ozveme sa do 24 hodín v pracovný deň. Medzitým si môžete pozrieť naše")}{" "}
-                          <Link to={localLink("/portfolio/")} className="text-[#9F97FF] underline underline-offset-2 hover:text-[#F5F5F0]">{tr("projekty")}</Link>{" "}{tr("alebo")}{" "}
-                          <Link to={localLink("/cennik/")} className="text-[#9F97FF] underline underline-offset-2 hover:text-[#F5F5F0]">{tr("cenník")}</Link>{"."}</p>
+                        <h2 className="mb-3 font-heading text-[1.5rem] font-bold text-ink">{tr("Ďakujeme!")}</h2>
+                        <p className="max-w-sm text-[0.9rem] text-subtle">{tr("Ozveme sa do 24 hodín v pracovný deň. Medzitým si môžete pozrieť naše")}{" "}
+                          <Link to={localLink("/portfolio/")} className="text-blue-ink underline underline-offset-2 hover:text-ink">{tr("projekty")}</Link>{" "}{tr("alebo")}{" "}
+                          <Link to={localLink("/cennik/")} className="text-blue-ink underline underline-offset-2 hover:text-ink">{tr("cenník")}</Link>{"."}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -327,35 +327,35 @@ export function ContactPage() {
               <AnimateIn delay={0.2} direction="right">
                 <div className="space-y-6">
                   <GlowCard className="p-6">
-                    <h2 className="mb-5 font-heading text-[1rem] font-bold text-[#F5F5F0]">{tr("Kontaktné údaje")}</h2>
+                    <h2 className="mb-5 font-heading text-[1rem] font-bold text-ink">{tr("Kontaktné údaje")}</h2>
                     <div className="space-y-4">
                       <a
                         href={localLink("mailto:info@siteleveled.com")}
-                        className="flex items-center gap-3 text-[0.875rem] text-[#F5F5F0]/60 transition-colors hover:text-[#9F97FF]"
+                        className="flex items-center gap-3 text-[0.875rem] text-subtle transition-colors hover:text-blue-ink"
                       >
-                        <Mail size={18} className="shrink-0 text-[#6C63FF]" />{language === "en" ? "info@siteleveled.com (Mário Doman, developer)" : tr("info@siteleveled.com")}</a>
+                        <Mail size={18} className="shrink-0 text-blue-ink" />{language === "en" ? "info@siteleveled.com (Mário Doman, developer)" : tr("info@siteleveled.com")}</a>
                       {language !== "en" && (
                         <a
                           href={localLink("tel:+421910803993")}
-                          className="flex items-center gap-3 text-[0.875rem] text-[#F5F5F0]/60 transition-colors hover:text-[#9F97FF]"
+                          className="flex items-center gap-3 text-[0.875rem] text-subtle transition-colors hover:text-blue-ink"
                         >
-                          <Phone size={18} className="shrink-0 text-[#6C63FF]" />{"+421 910 803 993 (Mário Doman, vývojár)"}</a>
+                          <Phone size={18} className="shrink-0 text-blue-ink" />{"+421 910 803 993 (Mário Doman, vývojár)"}</a>
                       )}
-                      <div className="flex items-center gap-3 text-[0.875rem] text-[#F5F5F0]/60">
-                        <Clock size={18} className="shrink-0 text-[#6C63FF]" />{tr("Odpovieme do 24 hodín v pracovný deň")}</div>
-                      <div className="flex items-center gap-3 text-[0.875rem] text-[#F5F5F0]/60">
-                        <MapPin size={18} className="shrink-0 text-[#6C63FF]" />{tr("Cabaj-Čápor pri Nitre · pracujeme pre celé Slovensko")}</div>
+                      <div className="flex items-center gap-3 text-[0.875rem] text-subtle">
+                        <Clock size={18} className="shrink-0 text-blue-ink" />{tr("Odpovieme do 24 hodín v pracovný deň")}</div>
+                      <div className="flex items-center gap-3 text-[0.875rem] text-subtle">
+                        <MapPin size={18} className="shrink-0 text-blue-ink" />{tr("Cabaj-Čápor pri Nitre · pracujeme pre celé Slovensko")}</div>
                       {/* The Nitra page is Slovak only */}
                       {language === "sk" && (
-                        <Link to="/tvorba-webstranok-nitra/" className="block pl-[30px] text-[0.875rem] text-[#9F97FF] transition-colors hover:text-[#F5F5F0]">Tvorba webstránok v Nitre a okolí →</Link>
+                        <Link to="/tvorba-webstranok-nitra/" className="block pl-[30px] text-[0.875rem] text-blue-ink transition-colors hover:text-ink">Tvorba webstránok v Nitre a okolí →</Link>
                       )}
                     </div>
                   </GlowCard>
 
                   <GlowCard className="p-6">
-                    <h2 className="mb-4 font-heading text-[1rem] font-bold text-[#F5F5F0]">{tr("Fakturačné údaje")}</h2>
-                    <div className="space-y-1 text-[0.85rem] text-[#F5F5F0]/50">
-                      <p className="text-[#F5F5F0]/80">{tr("DOMAN s.r.o.")}</p>
+                    <h2 className="mb-4 font-heading text-[1rem] font-bold text-ink">{tr("Fakturačné údaje")}</h2>
+                    <div className="space-y-1 text-[0.85rem] text-subtle">
+                      <p className="text-ink-2">{tr("DOMAN s.r.o.")}</p>
                       <p>{tr("IČO: 47 912 383")}</p>
                       <p>{tr("Konateľka: Mária Domanová")}</p>
                       <p>{tr("Ulica Funduše 1165/26")}</p>
@@ -364,7 +364,7 @@ export function ContactPage() {
                   </GlowCard>
 
                   <GlowCard className="p-6">
-                    <h2 className="mb-4 font-heading text-[1rem] font-bold text-[#F5F5F0]">{tr("Sociálne siete")}</h2>
+                    <h2 className="mb-4 font-heading text-[1rem] font-bold text-ink">{tr("Sociálne siete")}</h2>
                     <div className="flex gap-4">
                       {[
                         {
@@ -380,7 +380,7 @@ export function ContactPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={tr(label)}
-                          className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 text-[#F5F5F0]/50 transition-all hover:bg-[#6C63FF]/10 hover:text-[#9F97FF]"
+                          className="flex h-10 w-10 items-center justify-center rounded-lg bg-panel text-subtle transition-all hover:bg-blue-soft hover:text-blue-ink"
                         >
                           <Icon size={18} />
                         </a>

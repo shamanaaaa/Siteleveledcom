@@ -1,58 +1,84 @@
 @custom-variant dark (&:is(.dark *));
 
+/* Light "cohort" look (2026-12 redesign): near-white page, violet-black ink, heavy grotesk headings
+   that mix a black and a regular part, a blue-to-mint gradient for the hero and closing panels and
+   dark "terminal" panels for the signature visuals. */
 :root {
   --font-size: 16px;
-  --background: #0A0A0F;
-  --foreground: #F5F5F0;
-  --card: #111118;
-  --card-foreground: #F5F5F0;
-  --popover: #111118;
-  --popover-foreground: #F5F5F0;
-  --primary: #6C63FF;
+  --background: #FAFAFA;
+  --foreground: #110128;
+  --card: #FFFFFF;
+  --card-foreground: #110128;
+  --popover: #FFFFFF;
+  --popover-foreground: #110128;
+  --primary: #3D5FF5;
   --primary-foreground: #FFFFFF;
-  --secondary: #1a1a24;
-  --secondary-foreground: #F5F5F0;
-  --muted: #1a1a24;
-  --muted-foreground: #8888a0;
-  --accent: #6C63FF;
+  --secondary: #F4F4F6;
+  --secondary-foreground: #110128;
+  --muted: #F4F4F6;
+  --muted-foreground: #52525B;
+  --accent: #3D5FF5;
   --accent-foreground: #FFFFFF;
-  --destructive: #d4183d;
-  --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.08);
-  --input: transparent;
-  --input-background: #14141e;
-  --switch-background: #2a2a3a;
+  --destructive: #C81E3A;
+  --destructive-foreground: #FFFFFF;
+  --border: #E5E5E5;
+  --input: #DADAE2;
+  --input-background: #FFFFFF;
+  --switch-background: #D4D4DA;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: #6C63FF;
-  --chart-1: #6C63FF;
-  --chart-2: #1AFF8C;
-  --chart-3: #00D9FF;
-  --chart-4: #FF6B6B;
-  --chart-5: #FFD93D;
-  --radius: 0.625rem;
-  --sidebar: #0d0d14;
-  --sidebar-foreground: #F5F5F0;
-  --sidebar-primary: #6C63FF;
-  --sidebar-primary-foreground: #F5F5F0;
-  --sidebar-accent: #1a1a24;
-  --sidebar-accent-foreground: #F5F5F0;
-  --sidebar-border: rgba(255, 255, 255, 0.08);
-  --sidebar-ring: #6C63FF;
-  --neon-green: #1AFF8C;
-  --electric-purple: #6C63FF;
-  --bg-deep: #06060B;
-  --surface-1: #101018;
-  --surface-2: #16161F;
-  --primary-soft: #9F97FF;
-  --violet-deep: #4B45C6;
-  --cyan: #00D9FF;
-  --border-strong: rgba(255, 255, 255, 0.14);
+  --ring: #3D5FF5;
+  --chart-1: #3D5FF5;
+  --chart-2: #0E6B5C;
+  --chart-3: #85FFEB;
+  --chart-4: #C81E3A;
+  --chart-5: #FFD27A;
+  --radius: 0.75rem;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #110128;
+  --sidebar-primary: #110128;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F4F4F6;
+  --sidebar-accent-foreground: #110128;
+  --sidebar-border: #E5E5E5;
+  --sidebar-ring: #3D5FF5;
+
+  /* Ink scale for text on the light page. Every step passes 4.5:1 on #FAFAFA, white and #F4F4F6 */
+  --ink: #110128;
+  --ink-2: #1C1530;
+  --body: #3F3F46;
+  --subtle: #52525B;
+  --line: #E5E5E5;
+  --line-soft: #EDEDF0;
+  --line-strong: #D4D4DA;
+  --panel: #F4F4F6;
+  --page: #FAFAFA;
+  --blue: #3D5FF5;
+  --blue-ink: #2B47D9;
+  --blue-soft: #E6EBFE;
+  --mint: #85FFEB;
+  --mint-soft: #C9FFF5;
+  --teal: #0E6B5C;
+  --sun: #FFD27A;
+  /* Dark panels */
+  --night: #110128;
+  --night-2: #1E0B3D;
+  --night-line: #2A1850;
+  --lilac: #C9C2DD;
+  --lilac-dim: #A89FC0;
+
+  /* Older names still used by a few components */
+  --surface-1: #FFFFFF;
+  --surface-2: #F4F4F6;
+  --bg-deep: #F4F4F6;
+  --primary-soft: #2B47D9;
+  --border-strong: #D4D4DA;
 }
 
 @theme inline {
-  --font-heading: 'Syne', 'Syne Fallback', sans-serif;
-  --font-body: 'Inter', 'Inter Fallback', sans-serif;
+  --font-heading: 'Hanken Grotesk', 'Hanken Fallback', sans-serif;
+  --font-body: 'Hanken Grotesk', 'Hanken Fallback', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -92,28 +118,45 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-neon-green: var(--neon-green);
-  --color-electric-purple: var(--electric-purple);
-  --color-bg-deep: var(--bg-deep);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-body: var(--body);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-line-strong: var(--line-strong);
+  --color-panel: var(--panel);
+  --color-page: var(--page);
+  --color-blue: var(--blue);
+  --color-blue-ink: var(--blue-ink);
+  --color-blue-soft: var(--blue-soft);
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
+  --color-teal: var(--teal);
+  --color-sun: var(--sun);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-line: var(--night-line);
+  --color-lilac: var(--lilac);
+  --color-lilac-dim: var(--lilac-dim);
   --color-surface-1: var(--surface-1);
   --color-surface-2: var(--surface-2);
+  --color-bg-deep: var(--bg-deep);
   --color-primary-soft: var(--primary-soft);
-  --color-violet-deep: var(--violet-deep);
-  --color-cyan: var(--cyan);
   --color-border-strong: var(--border-strong);
-  --radius-card: 1.25rem;
+  --radius-card: 1.5rem;
 
-  --text-display: clamp(2.6rem, 1.2rem + 6.5vw, 5.75rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.03em;
-  --text-display-2: clamp(2.2rem, 1rem + 4.5vw, 4.25rem);
+  --text-display: clamp(2.75rem, 1.2rem + 5.6vw, 6rem);
+  --text-display--line-height: 1.03;
+  --text-display--letter-spacing: -0.025em;
+  --text-display-2: clamp(2.5rem, 1.2rem + 4.2vw, 4.75rem);
   --text-display-2--line-height: 1.05;
-  --text-display-2--letter-spacing: -0.02em;
-  --text-title: clamp(1.75rem, 1rem + 2.6vw, 3rem);
-  --text-title--line-height: 1.1;
-  --text-title--letter-spacing: -0.015em;
+  --text-display-2--letter-spacing: -0.024em;
+  --text-title: clamp(2.1rem, 1.1rem + 3vw, 3.75rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.022em;
 
-  --animate-marquee: marquee 36s linear infinite;
+  --animate-marquee: marquee 48s linear infinite;
 
   @keyframes marquee {
     to {
@@ -129,18 +172,6 @@
       transform: translateY(-0.8cqw);
     }
   }
-
-  /* One grid cell towards the viewer per loop; the cell is 2.4cqw in HorizonWordmark */
-  --animate-grid-drift: grid-drift 1.8s linear infinite;
-
-  @keyframes grid-drift {
-    from {
-      transform: rotateX(70deg) translateY(-2.4cqw);
-    }
-    to {
-      transform: rotateX(70deg) translateY(0);
-    }
-  }
 }
 
 @layer base {
@@ -150,6 +181,9 @@
 
   body {
     @apply bg-background text-foreground font-body;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   html {
@@ -160,28 +194,28 @@
   h1 {
     font-family: var(--font-heading);
     font-size: var(--text-2xl);
-    font-weight: var(--font-weight-medium);
+    font-weight: 800;
     line-height: 1.2;
   }
 
   h2 {
     font-family: var(--font-heading);
     font-size: var(--text-xl);
-    font-weight: var(--font-weight-medium);
+    font-weight: 800;
     line-height: 1.3;
   }
 
   h3 {
     font-family: var(--font-heading);
     font-size: var(--text-lg);
-    font-weight: var(--font-weight-medium);
+    font-weight: 800;
     line-height: 1.4;
   }
 
   h4 {
     font-family: var(--font-heading);
     font-size: var(--text-base);
-    font-weight: var(--font-weight-medium);
+    font-weight: 800;
     line-height: 1.5;
   }
 
@@ -204,8 +238,8 @@
   }
 
   ::selection {
-    background: rgba(108, 99, 255, 0.35);
-    color: #fff;
+    background: #C9D3FD;
+    color: #110128;
   }
 
   :focus-visible {
@@ -214,124 +248,65 @@
   }
 }
 
-/* ===== Dark Immersive 2.0 effect layer ===== */
+/* ===== Light cohort effect layer ===== */
 
-/* Aurora — pre-faded radial gradients drifting via transform only (no filter cost) */
-.aurora {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
+/* Hero and closing panels: two soft light spots over a periwinkle base. Static, so it costs nothing after paint */
+.mesh {
+  background:
+    radial-gradient(55% 65% at 70% 20%, #4867F6 0%, rgba(72, 103, 246, 0) 62%),
+    radial-gradient(45% 55% at 24% 88%, #8CF7E6 0%, rgba(140, 247, 230, 0) 66%),
+    linear-gradient(160deg, #A9BBEE 0%, #9CB3EA 55%, #A6B9EC 100%);
 }
 
-.aurora::before,
-.aurora::after {
-  content: "";
-  position: absolute;
-  border-radius: 9999px;
-  will-change: transform;
-}
-
-.aurora::before {
-  width: min(760px, 90vw);
-  height: min(760px, 90vw);
-  left: var(--aurora-x1, -12%);
-  top: var(--aurora-y1, -28%);
-  background: radial-gradient(closest-side, var(--aurora-c1, rgba(108, 99, 255, 0.17)), transparent 70%);
-  animation: aurora-drift 26s ease-in-out infinite alternate;
-}
-
-.aurora::after {
-  width: min(620px, 75vw);
-  height: min(620px, 75vw);
-  right: var(--aurora-x2, -10%);
-  bottom: var(--aurora-y2, -22%);
-  background: radial-gradient(closest-side, var(--aurora-c2, rgba(0, 217, 255, 0.07)), transparent 70%);
-  animation: aurora-drift 32s ease-in-out infinite alternate-reverse;
-}
-
-.aurora--hero {
-  --aurora-c1: rgba(108, 99, 255, 0.2);
-  --aurora-c2: rgba(75, 69, 198, 0.14);
-  --aurora-y1: -22%;
-  --aurora-x2: 4%;
-  --aurora-y2: -35%;
-}
-
-.aurora--section {
-  --aurora-c1: rgba(108, 99, 255, 0.1);
-  --aurora-c2: rgba(0, 217, 255, 0.05);
-}
-
-.aurora--cta {
-  --aurora-c1: rgba(108, 99, 255, 0.22);
-  --aurora-c2: rgba(26, 255, 140, 0.06);
-  --aurora-x1: 18%;
-  --aurora-y1: -40%;
-  --aurora-x2: 14%;
-  --aurora-y2: -30%;
-}
-
-@keyframes aurora-drift {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(6%, 9%, 0) scale(1.18);
+@media (max-width: 767px) {
+  .mesh {
+    background:
+      radial-gradient(80% 45% at 78% 14%, #4867F6 0%, rgba(72, 103, 246, 0) 64%),
+      radial-gradient(80% 40% at 18% 90%, #8CF7E6 0%, rgba(140, 247, 230, 0) 66%),
+      linear-gradient(165deg, #A9BBEE 0%, #9CB3EA 55%, #A6B9EC 100%);
   }
 }
 
-/* Film grain — static SVG noise, zero runtime cost */
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
+/* The quiet half of a heading: "Žiadne šablóny." in black weight, the rest in regular */
+.text-quiet {
+  font-weight: 400;
 }
 
 /* Marquee edge fade */
 .marquee-mask {
-  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
 }
 
-/* Gradient text */
-.text-gradient-primary {
-  background: linear-gradient(120deg, #6C63FF 0%, #9F97FF 55%, #00D9FF 110%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Ghost / outlined display text (section numerals, footer wordmark) */
+/* Ghost / outlined display numerals */
 .text-stroke-ghost {
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
+  -webkit-text-stroke: 1px rgba(17, 1, 40, 0.1);
   color: transparent;
 }
 
-/* Animated conic border (pricing highlight) */
-@property --border-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes border-spin {
-  to {
-    --border-angle: 360deg;
+/* Terminal caret and the progress bars that fill in the dark panels */
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
   }
 }
 
-.conic-border {
-  position: relative;
-  background:
-    linear-gradient(var(--surface-1), var(--surface-1)) padding-box,
-    conic-gradient(from var(--border-angle), rgba(108, 99, 255, 0.9), rgba(0, 217, 255, 0.4), rgba(26, 255, 140, 0.35), rgba(108, 99, 255, 0.9)) border-box;
-  border: 1px solid transparent;
-  animation: border-spin 7s linear infinite;
+.caret {
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes bar-fill {
+  0% {
+    width: 0;
+  }
+  35%,
+  100% {
+    width: 100%;
+  }
+}
+
+.bar-fill {
+  animation: bar-fill 4.8s cubic-bezier(0.2, 0.7, 0.2, 1) infinite both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -340,9 +315,8 @@
   }
 
   .animate-marquee,
-  .aurora::before,
-  .aurora::after,
-  .conic-border {
+  .caret,
+  .bar-fill {
     animation: none !important;
   }
 }

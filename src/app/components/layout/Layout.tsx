@@ -7,7 +7,6 @@ import { Outlet, useLocation } from "react-router";
 import { useEffect, useRef } from "react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
-import { Grain } from "../fx/Grain";
 import { applyHead } from "../../seo/head";
 import { pageFor } from "../../seo/pages";
 
@@ -64,7 +63,6 @@ export function Layout() {
           <Outlet />
         </main>
         <Footer />
-        <Grain />
       </div>
     </LocaleProvider>
   );

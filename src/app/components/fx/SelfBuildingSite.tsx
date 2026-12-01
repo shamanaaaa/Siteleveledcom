@@ -65,7 +65,7 @@ function MockLayout({ mode, compact }: { mode: "skeleton" | "paint"; compact: bo
         <motion.div
           variants={v}
           className={`h-2.5 w-14 origin-left rounded ${
-            skel ? "bg-white/12" : "bg-gradient-to-r from-[#6C63FF] to-[#9F97FF]"
+            skel ? "bg-panel" : "bg-gradient-to-r from-blue to-blue"
           }`}
         />
         <div className="flex-1" />
@@ -73,12 +73,12 @@ function MockLayout({ mode, compact }: { mode: "skeleton" | "paint"; compact: bo
           <motion.div
             key={i}
             variants={v}
-            className={`h-1.5 w-7 origin-left rounded-full ${skel ? "bg-white/10" : "bg-white/25"}`}
+            className={`h-1.5 w-7 origin-left rounded-full ${skel ? "bg-panel" : "bg-line-strong"}`}
           />
         ))}
         <motion.div
           variants={v}
-          className={`ml-1 h-5 w-12 origin-left rounded-full ${skel ? "bg-white/10" : "bg-[#665DFA]"}`}
+          className={`ml-1 h-5 w-12 origin-left rounded-full ${skel ? "bg-panel" : "bg-ink"}`}
         />
       </div>
 
@@ -87,31 +87,31 @@ function MockLayout({ mode, compact }: { mode: "skeleton" | "paint"; compact: bo
         <div className="col-span-3 flex flex-col justify-center gap-2 sm:gap-2.5">
           <motion.div
             variants={v}
-            className={`h-3.5 w-[92%] origin-left rounded sm:h-4 ${skel ? "bg-white/12" : "bg-white/80"}`}
+            className={`h-3.5 w-[92%] origin-left rounded sm:h-4 ${skel ? "bg-panel" : "bg-line-strong"}`}
           />
           <motion.div
             variants={v}
             className={`h-3.5 w-[68%] origin-left rounded sm:h-4 ${
-              skel ? "bg-white/12" : "bg-gradient-to-r from-[#6C63FF] to-[#00D9FF]"
+              skel ? "bg-panel" : "bg-gradient-to-r from-blue to-mint"
             }`}
           />
           <div className="mt-1 space-y-1.5">
             <motion.div
               variants={v}
-              className={`h-1.5 w-[85%] origin-left rounded-full ${skel ? "bg-white/8" : "bg-white/25"}`}
+              className={`h-1.5 w-[85%] origin-left rounded-full ${skel ? "bg-panel" : "bg-line-strong"}`}
             />
             <motion.div
               variants={v}
-              className={`h-1.5 w-[60%] origin-left rounded-full ${skel ? "bg-white/8" : "bg-white/25"}`}
+              className={`h-1.5 w-[60%] origin-left rounded-full ${skel ? "bg-panel" : "bg-line-strong"}`}
             />
           </div>
           <motion.div
             variants={v}
             className={`mt-2 flex h-7 w-24 origin-left items-center justify-center rounded-lg ${
-              skel ? "border border-dashed border-white/20 bg-white/[0.03]" : "bg-[#665DFA] shadow-[0_4px_16px_rgba(108,99,255,0.45)]"
+              skel ? "border border-dashed border-line-strong bg-panel" : "bg-ink shadow-[0_18px_40px_-20px_rgba(17,1,40,0.3)]"
             }`}
           >
-            {!skel && <div className="h-1.5 w-12 rounded-full bg-white/85" />}
+            {!skel && <div className="h-1.5 w-12 rounded-full bg-line-strong" />}
           </motion.div>
         </div>
 
@@ -119,7 +119,7 @@ function MockLayout({ mode, compact }: { mode: "skeleton" | "paint"; compact: bo
           {skel ? (
             <motion.div
               variants={v}
-              className="absolute inset-0 origin-left rounded-lg border border-dashed border-white/20 bg-white/[0.02]"
+              className="absolute inset-0 origin-left rounded-lg border border-dashed border-line-strong bg-panel"
             >
               <svg className="absolute inset-0 h-full w-full" preserveAspectRatio="none" viewBox="0 0 100 100">
                 <motion.line
@@ -137,11 +137,11 @@ function MockLayout({ mode, compact }: { mode: "skeleton" | "paint"; compact: bo
           ) : (
             <motion.div
               variants={v}
-              className="absolute inset-0 origin-left overflow-hidden rounded-lg bg-gradient-to-br from-[#6C63FF]/80 via-[#4B45C6]/70 to-[#00D9FF]/50"
+              className="absolute inset-0 origin-left overflow-hidden rounded-lg bg-gradient-to-br from-blue/80 via-blue/70 to-mint/50"
             >
-              <div className="absolute left-3 top-3 h-5 w-5 rounded-full bg-white/30" />
-              <div className="absolute -bottom-4 -left-2 h-12 w-[120%] rotate-[-8deg] bg-white/10" />
-              <div className="absolute bottom-2 right-2 rounded-full bg-[#1AFF8C] px-1.5 py-0.5 text-[0.45rem] font-bold leading-none text-black">{tr("NOVÉ")}</div>
+              <div className="absolute left-3 top-3 h-5 w-5 rounded-full bg-line-strong" />
+              <div className="absolute -bottom-4 -left-2 h-12 w-[120%] rotate-[-8deg] bg-panel" />
+              <div className="absolute bottom-2 right-2 rounded-full bg-mint px-1.5 py-0.5 text-[0.45rem] font-bold leading-none text-black">{tr("NOVÉ")}</div>
             </motion.div>
           )}
         </div>
@@ -156,16 +156,16 @@ function MockLayout({ mode, compact }: { mode: "skeleton" | "paint"; compact: bo
               variants={v}
               className={`origin-left rounded-lg p-2.5 ${
                 skel
-                  ? "border border-dashed border-white/15 bg-white/[0.02]"
-                  : "border border-white/10 bg-white/[0.06]"
+                  ? "border border-dashed border-line-strong bg-panel"
+                  : "border border-line bg-panel"
               }`}
             >
               <div
-                className={`mb-2 h-4 w-4 rounded-md ${skel ? "bg-white/10" : ""}`}
+                className={`mb-2 h-4 w-4 rounded-md ${skel ? "bg-panel" : ""}`}
                 style={skel ? undefined : { background: accent }}
               />
-              <div className={`mb-1 h-1.5 w-[80%] rounded-full ${skel ? "bg-white/8" : "bg-white/30"}`} />
-              <div className={`h-1.5 w-[55%] rounded-full ${skel ? "bg-white/8" : "bg-white/15"}`} />
+              <div className={`mb-1 h-1.5 w-[80%] rounded-full ${skel ? "bg-panel" : "bg-line-strong"}`} />
+              <div className={`h-1.5 w-[55%] rounded-full ${skel ? "bg-panel" : "bg-panel"}`} />
             </motion.div>
           ))}
         </div>
@@ -254,16 +254,16 @@ export function SelfBuildingSite({
   return (
     <div
       ref={rootRef}
-      className={`overflow-hidden rounded-2xl border border-white/8 bg-surface-1 shadow-[0_24px_80px_rgba(108,99,255,0.18)] ${className}`}
+      className={`overflow-hidden rounded-2xl border border-line bg-surface-1 shadow-[0_18px_40px_-20px_rgba(17,1,40,0.3)] ${className}`}
     >
       {/* browser chrome */}
-      <div className="flex items-center gap-2 border-b border-white/5 px-4 py-3">
+      <div className="flex items-center gap-2 border-b border-line px-4 py-3">
         <div className="flex gap-1.5">
           <div className="h-2.5 w-2.5 rounded-full bg-red-500/40" />
           <div className="h-2.5 w-2.5 rounded-full bg-yellow-500/40" />
           <div className="h-2.5 w-2.5 rounded-full bg-green-500/40" />
         </div>
-        <div className="mx-3 flex-1 rounded-md bg-white/5 px-3 py-1 text-[0.65rem] text-[#F5F5F0]/50">
+        <div className="mx-3 flex-1 rounded-md bg-panel px-3 py-1 text-[0.65rem] text-subtle">
           <TypewriterUrl animate={!isStatic} cycle={cycle} />
         </div>
       </div>
@@ -300,7 +300,7 @@ export function SelfBuildingSite({
             {!isStatic && displayPhase === "painting" && (
               <motion.div
                 aria-hidden
-                className="absolute inset-y-0 w-1/4 bg-gradient-to-r from-transparent via-[#6C63FF]/12 to-transparent"
+                className="absolute inset-y-0 w-1/4 bg-gradient-to-r from-transparent via-blue/12 to-transparent"
                 initial={{ x: "-100%", opacity: 0 }}
                 animate={{
                   x: ["-100%", "500%"],
@@ -328,11 +328,11 @@ export function SelfBuildingSite({
                   >
                     <MousePointer2
                       size={16}
-                      className="fill-white/90 text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)]"
+                      className="fill-white/90 text-white drop-shadow-[0_18px_40px_-20px_rgba(17,1,40,0.3)]"
                     />
                     <motion.span
                       aria-hidden
-                      className="absolute -left-1.5 -top-1.5 h-7 w-7 rounded-full border-2 border-white/70"
+                      className="absolute -left-1.5 -top-1.5 h-7 w-7 rounded-full border-2 border-ink"
                       initial={{ scale: 0.3, opacity: 0 }}
                       animate={{
                         scale: [0.3, 0.3, 1.7, 0.3, 0.3, 1.7, 0.3],
@@ -358,14 +358,14 @@ export function SelfBuildingSite({
               transition={{ duration: 0.25 }}
               className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.65rem] ${
                 displayPhase === "finished"
-                  ? "border-[#1AFF8C]/30 bg-[#1AFF8C]/10 text-[#1AFF8C]"
-                  : "border-white/10 bg-black/40 text-[#F5F5F0]/50"
+                  ? "border-teal/30 bg-mint-soft text-teal"
+                  : "border-line bg-ink/40 text-subtle"
               }`}
             >
               {displayPhase === "finished" ? (
                 <Check size={11} />
               ) : (
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#665DFA]" />
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ink" />
               )}
               {tr(STATUS[displayPhase])}
             </motion.div>

@@ -159,7 +159,7 @@ export function PortfolioPage() {
         title={tr("Portfólio: weby, ktoré sme vytvorili")}
         segments={tr([
           { text: "Výsledky hovoria" },
-          { text: "za nás.", className: "text-gradient-primary" },
+          { text: "za nás.", className: "text-quiet" },
         ])}
         sub={tr("Každý projekt je iný. Každý má jeden spoločný cieľ: rast vášho biznisu.")}
       />
@@ -167,7 +167,7 @@ export function PortfolioPage() {
       {/* Filters */}
       <section className="pb-12">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="inline-flex flex-wrap gap-1 rounded-2xl border border-white/8 bg-surface-1 p-1.5">
+          <div className="inline-flex flex-wrap gap-1 rounded-2xl border border-line bg-surface-1 p-1.5">
             {filterOptions.map((f) => {
               const active = activeFilter === f;
               return (
@@ -175,13 +175,13 @@ export function PortfolioPage() {
                   key={f}
                   onClick={() => setActiveFilter(f)}
                   className={`relative rounded-xl px-5 py-2 text-[0.85rem] transition-colors duration-200 ${
-                    active ? "text-white" : "text-[#F5F5F0]/50 hover:text-[#F5F5F0]/80"
+                    active ? "text-white" : "text-subtle hover:text-ink-2"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="portfolio-filter"
-                      className="absolute inset-0 rounded-xl bg-[#665DFA] shadow-[0_4px_16px_rgba(108,99,255,0.35)]"
+                      className="absolute inset-0 rounded-xl bg-ink shadow-[0_18px_40px_-20px_rgba(17,1,40,0.3)]"
                       transition={{ type: "spring", stiffness: 400, damping: 32 }}
                     />
                   )}
@@ -227,9 +227,9 @@ export function PortfolioPage() {
                           decoding="async"
                           className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover/glow:scale-[1.04]"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0F]/60 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-ink/10 to-transparent" />
                         <div className="absolute bottom-4 left-4 flex items-center gap-2">
-                          <span className="rounded-full bg-[#0A0A0F]/75 px-3 py-1 text-[0.75rem] text-white backdrop-blur-sm">
+                          <span className="rounded-full bg-ink/80 px-3 py-1 text-[0.75rem] font-semibold text-white backdrop-blur-sm">
                             {tr(project.type)}
                           </span>
                         </div>
@@ -237,31 +237,31 @@ export function PortfolioPage() {
 
                       {/* Content */}
                       <div className="flex flex-col justify-center p-8 md:p-10">
-                        <span className="mb-2 text-[0.75rem] uppercase tracking-wider text-[#9F97FF]">
+                        <span className="mb-2 text-[0.75rem] uppercase tracking-wider text-blue-ink">
                           {tr(project.category)}
                         </span>
-                        <h2 className="mb-4 font-heading text-[1.5rem] font-bold text-[#F5F5F0] sm:text-[1.75rem]">
+                        <h2 className="mb-4 font-heading text-[1.5rem] font-bold text-ink sm:text-[1.75rem]">
                           {tr(project.title)}
                         </h2>
 
                         <div className="mb-6 space-y-4">
                           <div>
-                            <p className="mb-1 text-[0.75rem] uppercase tracking-wider text-[#F5F5F0]/50">{tr("Výzva")}</p>
-                            <p className="text-[0.85rem] leading-relaxed text-[#F5F5F0]/60">
+                            <p className="mb-1 text-[0.75rem] uppercase tracking-wider text-subtle">{tr("Výzva")}</p>
+                            <p className="text-[0.85rem] leading-relaxed text-subtle">
                               {tr(project.challenge)}
                             </p>
                           </div>
                           <div>
-                            <p className="mb-1 text-[0.75rem] uppercase tracking-wider text-[#F5F5F0]/50">{tr("Riešenie")}</p>
-                            <p className="text-[0.85rem] leading-relaxed text-[#F5F5F0]/60">
+                            <p className="mb-1 text-[0.75rem] uppercase tracking-wider text-subtle">{tr("Riešenie")}</p>
+                            <p className="text-[0.85rem] leading-relaxed text-subtle">
                               {tr(project.solution)}
                             </p>
                           </div>
                           {project.review && (
                             <figure>
-                              <p className="mb-1 text-[0.75rem] uppercase tracking-wider text-[#1AFF8C]">{tr("Referencia")}</p>
-                              <blockquote className="text-[0.85rem] italic leading-relaxed text-[#F5F5F0]/60">{"“"}{tr(project.review.text)}{"”"}</blockquote>
-                              <figcaption className="mt-1 text-[0.75rem] text-[#F5F5F0]/50">{"— "}{tr(project.review.author)}{tr(", odporúčanie na Facebooku")}</figcaption>
+                              <p className="mb-1 text-[0.75rem] uppercase tracking-wider text-teal">{tr("Referencia")}</p>
+                              <blockquote className="text-[0.85rem] italic leading-relaxed text-subtle">{"“"}{tr(project.review.text)}{"”"}</blockquote>
+                              <figcaption className="mt-1 text-[0.75rem] text-subtle">{"— "}{tr(project.review.author)}{tr(", odporúčanie na Facebooku")}</figcaption>
                             </figure>
                           )}
                         </div>
@@ -270,7 +270,7 @@ export function PortfolioPage() {
                           href={localLink(project.url)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group/link inline-flex items-center gap-2 text-[0.9rem] text-[#9F97FF] transition-colors hover:text-[#F5F5F0]"
+                          className="group/link inline-flex items-center gap-2 text-[0.9rem] text-blue-ink transition-colors hover:text-ink"
                         >{tr("Pozrieť projekt")}<ExternalLink
                             size={15}
                             className="transition-transform duration-300 group-hover/link:translate-x-0.5"
@@ -287,15 +287,15 @@ export function PortfolioPage() {
       </section>
 
       {/* Testimonial */}
-      <section className="bg-[#0d0d14] py-20">
+      <section className="bg-page py-20">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <AnimateIn>
-            <blockquote className="mb-6 font-heading text-[1.25rem] italic leading-relaxed text-[#F5F5F0]/80 sm:text-[1.5rem]">{tr("“Pán mi robil prerábku mojej webovej stránky a všetko prebehlo super. Výborná komunikácia, ochota a profesionálny prístup. Vždy vedel poradiť a výsledok dopadol ešte lepšie, ako som čakala.”")}</blockquote>
-            <p className="text-[0.875rem] text-[#F5F5F0]/50">{tr("— Jaja Bieliková, springnitra.sk · odporúčanie na Facebooku")}</p>
+            <blockquote className="mb-6 font-heading text-[1.25rem] italic leading-relaxed text-ink-2 sm:text-[1.5rem]">{tr("“Pán mi robil prerábku mojej webovej stránky a všetko prebehlo super. Výborná komunikácia, ochota a profesionálny prístup. Vždy vedel poradiť a výsledok dopadol ešte lepšie, ako som čakala.”")}</blockquote>
+            <p className="text-[0.875rem] text-subtle">{tr("— Jaja Bieliková, springnitra.sk · odporúčanie na Facebooku")}</p>
             {/* The redesign page is Slovak only */}
             {language === "sk" && (
               <p className="mt-6 text-[0.95rem]">
-                <Link to="/redizajn-webu/" className="text-[#9F97FF] transition-colors hover:text-[#F5F5F0]">Ako prebieha prerábka webu →</Link>
+                <Link to="/redizajn-webu/" className="text-blue-ink transition-colors hover:text-ink">Ako prebieha prerábka webu →</Link>
               </p>
             )}
           </AnimateIn>
@@ -309,9 +309,9 @@ export function PortfolioPage() {
             as="h2"
             segments={tr([
               { text: "Chcete podobné" },
-              { text: "výsledky?", className: "text-gradient-primary" },
+              { text: "výsledky?", className: "text-quiet" },
             ])}
-            className="mb-8 font-heading text-title font-bold"
+            className="mb-8 font-heading text-title font-black"
           />
           <AnimateIn delay={0.2}>
             <MagneticButton to={localLink("/#formular")} size="lg">{tr("Chcem návrh zadarmo")}</MagneticButton>

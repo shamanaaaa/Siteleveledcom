@@ -1,12 +1,9 @@
 import { useI18n } from "../i18n/LocaleContext";
 import { Link } from "react-router";
-import { ArrowRight, Check, Zap } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { AnimateIn } from "../components/AnimateIn";
 import { AnimatedCounter } from "../components/fx/AnimatedCounter";
-import { Aurora } from "../components/fx/Aurora";
 import { FaqAccordion } from "../components/fx/FaqAccordion";
-import { GlowCard } from "../components/fx/GlowCard";
-import { MagneticButton } from "../components/fx/MagneticButton";
 import { PageHero } from "../components/fx/PageHero";
 import { SectionHeading } from "../components/fx/SectionHeading";
 
@@ -117,52 +114,57 @@ const payments = [
   { what: "DPH", when: "DOMAN s.r.o. nie je platiteľom DPH, takže k cenám sa DPH nepripočítava." },
 ];
 
-function PlanContent({ plan }: { plan: (typeof plans)[number] }) {
+function PlanCard({ plan }: { plan: (typeof plans)[number] }) {
   const { t: tr, link: localLink, locale: language } = useI18n();
+  // The featured plan is the dark card; the others are white
+  const dark = Boolean(plan.badge);
   return (
-    <div className="flex h-full flex-col">
-      <div className="mb-6">
-        <p className="mb-1 text-[0.75rem] uppercase tracking-wider text-[#9F97FF]">{tr(plan.name)}</p>
-        <h2 className="mb-2 font-heading text-[1.2rem] font-bold text-[#F5F5F0]">
-          {tr(plan.subtitle)}
-        </h2>
-        <p className="text-[0.8rem] text-[#F5F5F0]/50">{tr(plan.audience)}</p>
-      </div>
-
-      <div className="mb-6">
-        {plan.from && <span className="text-[0.85rem] text-[#F5F5F0]/50">{tr("od ")}</span>}
-        <span className="font-heading text-[2.6rem] font-bold text-[#F5F5F0]">
-          {language === "en" && "€"}<AnimatedCounter end={plan.price} format={language === "en" ? (n) => n.toLocaleString("en-US") : skFormat} duration={1.1} />
+    <div
+      className={`relative flex h-full flex-col rounded-[26px] p-7 sm:p-8 ${
+        dark
+          ? "bg-night text-white shadow-[0_44px_90px_-30px_rgba(17,1,40,0.55)]"
+          : "border border-line bg-white shadow-[0_30px_60px_-34px_rgba(17,1,40,0.25)]"
+      }`}
+    >
+      {plan.badge && (
+        <span className="absolute -top-3 left-7 rounded-full bg-sun px-3 py-1 text-[0.7rem] font-extrabold uppercase tracking-[0.1em] text-ink">
+          {tr(plan.badge)}
         </span>
-        {language !== "en" && <>{" "}<span className="text-[0.85rem] text-[#F5F5F0]/50">{"€"}</span></>}
-        <p className="mt-1 text-[0.8rem] font-semibold text-[#1AFF8C]">{tr(plan.delivery)}</p>
-      </div>
+      )}
+      <p className={`font-mono text-[0.75rem] font-bold tracking-[0.12em] ${dark ? "text-mint" : "text-blue-ink"}`}>{tr(plan.name)}</p>
+      <h2 className={`mt-2.5 text-[1.75rem] font-black tracking-[-0.015em] ${dark ? "text-white" : "text-ink"}`}>{tr(plan.subtitle)}</h2>
+      <p className={`mt-2 text-[0.95rem] leading-relaxed ${dark ? "text-lilac" : "text-subtle"}`}>{tr(plan.audience)}</p>
 
-      <ul className="mb-8 flex-1 space-y-3">
+      <div className="mt-7 flex items-baseline gap-2.5">
+        {plan.from && <span className={`text-[1.1rem] font-bold ${dark ? "text-lilac" : "text-subtle"}`}>{tr("od ")}</span>}
+        <span className={`text-[3.5rem] font-black leading-none tracking-[-0.03em] sm:text-[4rem] ${dark ? "text-mint" : "text-ink"}`}>
+          {language === "en" && "€"}<AnimatedCounter end={plan.price} format={language === "en" ? (n) => n.toLocaleString("en-US") : skFormat} duration={1.1} />
+          {language !== "en" && <>{"\u00A0"}{"€"}</>}
+        </span>
+      </div>
+      <p className={`mt-2.5 font-mono text-[0.82rem] ${dark ? "text-lilac" : "text-subtle"}`}>{tr(plan.delivery)}</p>
+
+      <ul className={`mt-7 flex flex-1 flex-col gap-3 border-t pt-6 ${dark ? "border-night-line" : "border-line-soft"}`}>
         {plan.features.map((f, j) => (
-          <li key={j} className="flex items-start gap-3 text-[0.85rem] text-[#F5F5F0]/60">
-            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1AFF8C]/12">
-              <Check size={12} className="text-[#1AFF8C]" />
-            </span>
+          <li key={j} className={`flex items-start gap-3 text-[0.98rem] ${dark ? "text-[#E6E1F2]" : "text-ink-2"}`}>
+            <Check size={17} strokeWidth={3} className={`mt-0.5 shrink-0 ${dark ? "text-mint" : "text-blue-ink"}`} />
             {tr(f)}
           </li>
         ))}
       </ul>
 
       {plan.link && (
-        <Link to={localLink(plan.link.to)} className="-mt-4 mb-8 text-[0.85rem] text-[#9F97FF] hover:underline">
+        <Link to={localLink(plan.link.to)} className="mt-6 text-[0.95rem] font-bold text-ink underline underline-offset-4 hover:text-blue-ink">
           {tr(plan.link.label)}{" →"}</Link>
       )}
 
       <Link
         to={localLink("/kontakt/")}
-        className={`inline-flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-[0.9rem] font-semibold transition-all duration-200 ${
-          plan.badge
-            ? "bg-[#665DFA] text-white hover:bg-[#5b53e8] hover:shadow-[0_0_30px_rgba(108,99,255,0.4)]"
-            : "border border-white/10 text-[#F5F5F0]/80 hover:border-[#6C63FF]/40 hover:text-white"
+        className={`mt-7 flex h-[54px] items-center justify-center gap-2 rounded-2xl text-[1rem] font-extrabold transition-colors duration-200 ${
+          dark ? "bg-mint text-ink hover:bg-white" : "bg-ink text-white hover:bg-[#26104D]"
         }`}
       >
-        {tr(plan.cta)} <ArrowRight size={15} />
+        {tr(plan.cta)} <ArrowRight size={16} />
       </Link>
     </div>
   );
@@ -170,131 +172,128 @@ function PlanContent({ plan }: { plan: (typeof plans)[number] }) {
 
 export function PricingPage() {
   const { t: tr, link: localLink, locale: language } = useI18n();
+  const rowLabel = "font-mono text-[0.75rem] font-bold uppercase tracking-[0.1em] text-blue-ink";
   return (
     <>
       <PageHero
+        overlap
         title={tr("Cenník tvorby webstránok a e-shopov")}
         segments={tr([
           { text: "Investícia," },
-          { text: "nie náklad.", className: "text-gradient-primary" },
+          { text: "nie náklad.", className: "text-quiet" },
         ])}
         sub={tr("Web od 300 € za 7 dní, e-shop od 1 000 € za 14 dní. Žiadna záloha – platíte až po spustení. Každý web je na mieru, presnú cenu dostanete spolu s návrhom.")}
       />
 
-      {/* Pricing cards */}
-      <section className="pb-24 pt-4">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3 lg:gap-8">
+      {/* Pricing cards, overlapping the hero panel */}
+      <section className="relative z-10 -mt-44 md:-mt-52">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+          <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-3">
             {plans.map((plan, i) => (
-              <AnimateIn key={plan.name} delay={i * 0.1} className="h-full">
-                {plan.badge ? (
-                  <div className="conic-border relative h-full rounded-card p-8 lg:scale-[1.02]">
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                      <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[#665DFA] px-4 py-1 text-[0.75rem] text-white shadow-[0_4px_16px_rgba(108,99,255,0.4)]">
-                        <Zap size={12} className="fill-white" /> {tr(plan.badge)}
-                      </span>
-                    </div>
-                    <PlanContent plan={plan} />
-                  </div>
-                ) : (
-                  <GlowCard className="h-full p-8">
-                    <PlanContent plan={plan} />
-                  </GlowCard>
-                )}
+              <AnimateIn key={plan.name} delay={i * 0.08} className="h-full">
+                <PlanCard plan={plan} />
               </AnimateIn>
             ))}
           </div>
 
           {/* Add-on */}
-          <AnimateIn delay={0.3} className="mt-8">
-            <GlowCard className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
-              <div>
-                <h2 className="mb-1 font-heading text-[1rem] font-bold text-[#F5F5F0]">{tr("Mesačná správa webu")}</h2>
-                <p className="text-[0.85rem] text-[#F5F5F0]/50">{tr("Aktualizácie, zálohy, monitoring, podpora")}</p>
-              </div>
-              <div className="text-right">
-                <span className="text-[0.8rem] text-[#F5F5F0]/50">{tr("od")}</span>{" "}
-                <span className="font-heading text-[1.5rem] font-bold text-[#9F97FF]">
+          <AnimateIn delay={0.2} className="mt-5">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-3 rounded-[22px] border border-line bg-white px-6 py-6 sm:px-8">
+              <span className={rowLabel}>{tr("Správa webu")}</span>
+              <h2 className="text-[1.25rem] font-extrabold text-ink">{tr("Mesačná správa webu")}</h2>
+              <p className="text-[1rem] text-subtle">{tr("Aktualizácie, zálohy, monitoring, podpora")}</p>
+              <p className="ml-auto text-ink">
+                <span className="text-[0.95rem] text-subtle">{tr("od")}</span>{" "}
+                <span className="text-[1.8rem] font-black tracking-[-0.02em]">
                   {language === "en" && "€"}<AnimatedCounter end={30} duration={0.9} />
                 </span>{" "}
-                <span className="text-[0.8rem] text-[#F5F5F0]/50">{tr("€/mesiac")}</span>
-              </div>
-            </GlowCard>
+                <span className="text-[0.95rem] text-subtle">{tr("€/mesiac")}</span>
+              </p>
+            </div>
           </AnimateIn>
         </div>
       </section>
 
       {/* What the price depends on */}
-      <section className="pb-24">
-        <div className="mx-auto max-w-7xl px-6">
+      <section className="pt-28 md:pt-36">
+        <div className="mx-auto max-w-[1240px] px-6">
           <SectionHeading
             eyebrow={tr("Cena")}
-            segments={tr([{ text: "Koľko stojí" }, { text: "webstránka?", className: "text-gradient-primary" }])}
-            className="mb-8"
+            segments={tr([{ text: "Koľko stojí" }, { text: "webstránka?", className: "text-quiet" }])}
           />
           <AnimateIn>
-            <p className="mx-auto mb-12 max-w-3xl text-center text-[1rem] leading-relaxed text-[#F5F5F0]/60">{tr("Za 300 € dostanete web do 5 podstránok s kontaktným formulárom, zobrazením na mobile aj počítači a základným SEO nastavením. E-shop začína na 1 000 €. „Od“ znamená najnižšiu cenu: väčší rozsah naceníme v návrhu, ktorý dostanete zadarmo do 24 hodín. Web je hotový do 7 dní a e-shop do 14 dní od schválenia návrhu a dodania podkladov.")}</p>
+            <p className="mt-7 max-w-3xl text-[1.1rem] leading-relaxed text-body">{tr("Za 300 € dostanete web do 5 podstránok s kontaktným formulárom, zobrazením na mobile aj počítači a základným SEO nastavením. E-shop začína na 1 000 €. „Od“ znamená najnižšiu cenu: väčší rozsah naceníme v návrhu, ktorý dostanete zadarmo do 24 hodín. Web je hotový do 7 dní a e-shop do 14 dní od schválenia návrhu a dodania podkladov.")}</p>
           </AnimateIn>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <AnimateIn className="h-full">
-              <GlowCard className="h-full p-6 md:p-8">
-                <h3 className="mb-5 font-heading text-[1.1rem] font-bold text-[#F5F5F0]">{tr("Čo ovplyvňuje cenu")}</h3>
-                <ul className="space-y-3">
-                  {priceFactors.map((factor) => (
-                    <li key={factor} className="flex items-start gap-3 text-[0.9rem] leading-relaxed text-[#F5F5F0]/60">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1AFF8C]/12">
-                        <Check size={12} className="text-[#1AFF8C]" />
-                      </span>
-                      {tr(factor)}
-                    </li>
-                  ))}
-                </ul>
-              </GlowCard>
+
+          <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-[3fr_9fr] lg:gap-10">
+            <AnimateIn>
+              <p className="font-mono text-[0.8rem] font-bold text-body">{"01"}</p>
+              <h3 className="mt-2.5 text-[1.6rem] font-black tracking-[-0.015em] text-ink">{tr("Čo ovplyvňuje cenu")}</h3>
             </AnimateIn>
-            <AnimateIn delay={0.1} className="h-full">
-              <GlowCard className="h-full p-6 md:p-8">
-                <h3 className="mb-5 font-heading text-[1.1rem] font-bold text-[#F5F5F0]">{tr("Čo a kedy platíte")}</h3>
-                <dl className="space-y-4">
-                  {payments.map((payment) => (
-                    <div key={payment.what}>
-                      <dt className="mb-1 text-[0.9rem] font-semibold text-[#F5F5F0]/80">{tr(payment.what)}</dt>
-                      <dd className="text-[0.9rem] leading-relaxed text-[#F5F5F0]/60">{tr(payment.when)}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </GlowCard>
-            </AnimateIn>
+            <ul className="flex flex-col gap-2.5">
+              {priceFactors.map((factor, i) => (
+                <li key={factor}>
+                  <AnimateIn delay={i * 0.05} className="flex items-baseline gap-5 rounded-2xl border border-line bg-white px-5 py-5 sm:px-6">
+                    <span className={rowLabel}>{"0"}{i + 1}</span>
+                    <span className="text-[1.1rem] font-extrabold leading-snug text-ink">{tr(factor)}</span>
+                  </AnimateIn>
+                </li>
+              ))}
+            </ul>
           </div>
+
+          <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-[3fr_9fr] lg:gap-10">
+            <AnimateIn>
+              <p className="font-mono text-[0.8rem] font-bold text-body">{"02"}</p>
+              <h3 className="mt-2.5 text-[1.6rem] font-black tracking-[-0.015em] text-ink">{tr("Čo a kedy platíte")}</h3>
+            </AnimateIn>
+            <dl className="flex flex-col gap-2.5">
+              {payments.map((payment, i) => (
+                <AnimateIn key={payment.what} delay={i * 0.05} className="grid grid-cols-1 gap-x-6 gap-y-1.5 rounded-2xl border border-line bg-white px-5 py-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:px-6">
+                  <dt className={`${rowLabel} pt-1`}>{tr(payment.what)}</dt>
+                  <dd className="text-[1.05rem] leading-relaxed text-ink-2">{tr(payment.when)}</dd>
+                </AnimateIn>
+              ))}
+            </dl>
+          </div>
+
           {/* The article is Slovak only */}
           {language === "sk" && (
-            <p className="mx-auto mt-10 max-w-3xl text-center text-[0.95rem] leading-relaxed text-[#F5F5F0]/70">
+            <p className="mt-12 max-w-3xl text-[1.05rem] leading-relaxed text-body">
               Podrobne o tom, čo je v cene, čo ju zvyšuje a s čím počítať každý rok, píšeme v článku{" "}
-              <Link to="/blog/kolko-stoji-webstranka/" className="text-[#9F97FF] underline underline-offset-2 hover:text-[#F5F5F0]">Koľko stojí webstránka a od čoho závisí cena</Link>.
+              <Link to="/blog/kolko-stoji-webstranka/" className="font-bold text-ink underline underline-offset-4 hover:text-blue-ink">Koľko stojí webstránka a od čoho závisí cena</Link>.
             </p>
           )}
         </div>
       </section>
 
       {/* Not sure block */}
-      <section className="relative overflow-hidden bg-bg-deep py-20">
-        <Aurora variant="cta" />
-        <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
+      <section className="pt-24 md:pt-28">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
           <AnimateIn>
-            <p className="mb-2 text-[1.1rem] text-[#F5F5F0]/70">{tr("Nie ste si istí, čo potrebujete?")}</p>
-            <p className="mb-8 text-[0.95rem] text-[#F5F5F0]/50">{tr("Zavolajte na")}{" "}
-              <a href={localLink("tel:+421910803993")} className="text-[#9F97FF] underline underline-offset-2 hover:text-[#F5F5F0]">{tr("+421 910 803 993")}</a>{" "}{tr("alebo si nechajte pripraviť návrh zadarmo.")}</p>
-            <MagneticButton to={localLink("/#formular")} size="lg">{tr("Chcem návrh zadarmo")}</MagneticButton>
+            <div className="flex flex-col items-start justify-between gap-8 rounded-[28px] bg-night px-6 py-10 text-white sm:px-12 sm:py-12 lg:flex-row lg:items-center">
+              <div>
+                <p className="text-[clamp(1.6rem,1.1rem+1.4vw,2.4rem)] font-black leading-[1.15] tracking-[-0.02em]">{tr("Nie ste si istí, čo potrebujete?")}</p>
+                <p className="mt-3 text-[1.05rem] text-lilac">{tr("Zavolajte na")}{" "}
+                  <a href={localLink("tel:+421910803993")} className="font-bold text-white underline underline-offset-4 hover:text-mint">{tr("+421 910 803 993")}</a>{" "}{tr("alebo si nechajte pripraviť návrh zadarmo.")}</p>
+              </div>
+              <Link
+                to={localLink("/#formular")}
+                className="inline-flex h-[58px] shrink-0 items-center gap-2.5 rounded-2xl bg-mint px-7 text-[1.05rem] font-extrabold text-ink transition-colors hover:bg-white"
+              >
+                {tr("Chcem návrh zadarmo")} <ArrowRight size={18} />
+              </Link>
+            </div>
           </AnimateIn>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="py-24">
-        <div className="mx-auto max-w-3xl px-6">
+      <section className="pb-24 pt-28 md:pb-32 md:pt-36">
+        <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-start gap-12 px-6 lg:grid-cols-[4fr_8fr] lg:gap-14">
           <SectionHeading
             eyebrow={tr("FAQ")}
-            segments={tr([{ text: "Časté" }, { text: "otázky.", className: "text-gradient-primary" }])}
-            className="mb-12"
+            segments={tr([{ text: "Časté" }, { text: "otázky.", className: "text-quiet" }])}
           />
           <AnimateIn>
             <FaqAccordion items={tr(faqs)} />
