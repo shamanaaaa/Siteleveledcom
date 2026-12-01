@@ -110,7 +110,7 @@ export function ServicesPage() {
         title={tr("Tvorba webstránok, e-shopov a SEO")}
         segments={tr([
           { text: "Čo robíme." },
-          { text: "A robíme to poriadne.", className: "text-gradient-primary" },
+          { text: "A robíme to poriadne.", className: "text-quiet" },
         ])}
         sub={tr("Od prvého nápadu po dlhodobú správu — všetko pod jednou strechou.")}
       />
@@ -118,7 +118,7 @@ export function ServicesPage() {
       {/* Filters — segmented control with sliding active pill */}
       <section className="pb-8">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="inline-flex flex-wrap gap-1 rounded-2xl border border-white/8 bg-surface-1 p-1.5">
+          <div className="inline-flex flex-wrap gap-1 rounded-2xl border border-line bg-surface-1 p-1.5">
             {filters.map((f) => {
               const active = activeFilter === f.value;
               return (
@@ -126,13 +126,13 @@ export function ServicesPage() {
                   key={f.value}
                   onClick={() => setActiveFilter(f.value)}
                   className={`relative rounded-xl px-5 py-2 text-[0.85rem] transition-colors duration-200 ${
-                    active ? "text-white" : "text-[#F5F5F0]/50 hover:text-[#F5F5F0]/80"
+                    active ? "text-white" : "text-subtle hover:text-ink-2"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="service-filter"
-                      className="absolute inset-0 rounded-xl bg-[#665DFA] shadow-[0_4px_16px_rgba(108,99,255,0.35)]"
+                      className="absolute inset-0 rounded-xl bg-ink shadow-[0_18px_40px_-20px_rgba(17,1,40,0.3)]"
                       transition={{ type: "spring", stiffness: 400, damping: 32 }}
                     />
                   )}
@@ -161,48 +161,48 @@ export function ServicesPage() {
                   <GlowCard className="p-8 md:p-10">
                     <service.icon
                       aria-hidden
-                      className="pointer-events-none absolute -bottom-8 -right-6 h-44 w-44 text-white/[0.025]"
+                      className="pointer-events-none absolute -bottom-8 -right-6 h-44 w-44 text-subtle"
                       strokeWidth={1}
                     />
                     <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
                       <div>
                         <div className="mb-4 flex items-center gap-3">
-                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#6C63FF]/10">
-                            <service.icon size={20} className="text-[#6C63FF]" />
+                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-soft">
+                            <service.icon size={20} className="text-blue-ink" />
                           </div>
-                          <span className="text-[0.8rem] uppercase tracking-wider text-[#F5F5F0]/50">
+                          <span className="text-[0.8rem] uppercase tracking-wider text-subtle">
                             {tr(service.title)}
                           </span>
                         </div>
-                        <h2 className="mb-4 font-heading text-[1.35rem] font-bold text-[#F5F5F0] sm:text-[1.6rem]">
+                        <h2 className="mb-4 font-heading text-[1.35rem] font-bold text-ink sm:text-[1.6rem]">
                           {tr(service.headline)}
                         </h2>
-                        <p className="text-[0.9rem] leading-relaxed text-[#F5F5F0]/50">
+                        <p className="text-[0.9rem] leading-relaxed text-subtle">
                           {tr(service.text)}
                         </p>
                         {service.price && (
-                          <p className="mt-5 inline-flex rounded-full bg-[#1AFF8C]/10 px-3 py-1 text-[0.8rem] text-[#1AFF8C]">
+                          <p className="mt-5 inline-flex rounded-full bg-mint-soft px-3 py-1 text-[0.8rem] text-teal">
                             {tr(service.price)}
                           </p>
                         )}
                         {service.link && (
                           <Link
                             to={localLink(service.link.to)}
-                            className="mt-4 block text-[0.85rem] text-[#9F97FF] transition-colors hover:text-[#F5F5F0]"
+                            className="mt-4 block text-[0.85rem] text-blue-ink transition-colors hover:text-ink"
                           >
                             {tr(service.link.label)}{" →"}</Link>
                         )}
                       </div>
                       <div>
-                        <p className="mb-4 text-[0.75rem] uppercase tracking-wider text-[#F5F5F0]/50">{tr("Zahŕňa")}</p>
+                        <p className="mb-4 text-[0.75rem] uppercase tracking-wider text-subtle">{tr("Zahŕňa")}</p>
                         <ul className="mb-8 space-y-3">
                           {service.includes.map((item, j) => (
                             <li
                               key={j}
-                              className="flex items-start gap-3 text-[0.875rem] text-[#F5F5F0]/60"
+                              className="flex items-start gap-3 text-[0.875rem] text-subtle"
                             >
-                              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1AFF8C]/12">
-                                <Check size={12} className="text-[#1AFF8C]" />
+                              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint-soft">
+                                <Check size={12} className="text-teal" />
                               </span>
                               {tr(item)}
                             </li>
@@ -210,7 +210,7 @@ export function ServicesPage() {
                         </ul>
                         <Link
                           to={localLink("/kontakt/")}
-                          className="group/link inline-flex items-center gap-2 text-[0.9rem] text-[#9F97FF] transition-colors hover:text-[#F5F5F0]"
+                          className="group/link inline-flex items-center gap-2 text-[0.9rem] text-blue-ink transition-colors hover:text-ink"
                         >
                           {tr(service.cta)}
                           <ArrowRight

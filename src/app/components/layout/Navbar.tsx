@@ -4,7 +4,7 @@ import { useState, useEffect, type MouseEvent } from "react";
 import { Link, useLocation } from "react-router";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { Aurora } from "../fx/Aurora";
+import { Wordmark } from "./Logo";
 
 // `hash` = section on the home page, `to` = its own route (trailing slash: the canonical URL)
 const navLinks: { label: string; hash?: string; to?: string }[] = [
@@ -17,7 +17,7 @@ const navLinks: { label: string; hash?: string; to?: string }[] = [
 ];
 
 export function Navbar() {
-  const { t: tr, link: localLink } = useI18n();
+  const { t: tr, link: localLink, locale } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [ctaCovered, setCtaCovered] = useState(false);
@@ -79,65 +79,66 @@ export function Navbar() {
     <>
       <nav className="fixed left-0 right-0 top-0 z-50">
         <div
-          className={`mx-auto flex items-center justify-between transition-all duration-300 ${
-            scrolled
-              ? "mt-3 max-w-5xl rounded-2xl border border-white/8 bg-[#0A0A0F]/75 px-5 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-xl max-[1064px]:mx-3"
-              : "max-w-7xl border border-transparent px-6 py-4"
+          className={`border-b bg-[#FAFAFA]/85 backdrop-blur-xl transition-colors duration-300 ${
+            scrolled ? "border-line" : "border-transparent"
           }`}
         >
-          <Link
-            to={localLink("/")}
-            onClick={(e) => {
-              if (location.pathname === localLink("/")) {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }
-            }}
-            className="group flex items-center gap-2"
-          >
-            <span className="font-heading text-[1.35rem] tracking-tight text-[#F5F5F0]">{tr("SITE")}<span className="text-[#6C63FF]">{tr("LEVELED")}</span>
-            </span>
-          </Link>
-
-          {/* Desktop Nav */}
-          <div className="hidden items-center gap-5 lg:flex">
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                to={localLink(link.to ?? `/#${link.hash}`)}
-                onClick={(e) => {
-                  if (link.hash && location.pathname === localLink("/")) {
-                    e.preventDefault();
-                    scrollTo(link.hash);
-                  }
-                }}
-                className="text-[0.875rem] tracking-wide text-[#F5F5F0]/70 transition-colors duration-200 hover:text-[#9F97FF]"
-              >
-                {tr(link.label)}
-              </Link>
-            ))}
-          </div>
-
-          <div className="hidden lg:block">
+          <div className="mx-auto flex h-[72px] max-w-[1300px] items-center justify-between gap-4 px-5 sm:px-6">
             <Link
-              to={proposalLink}
-              onClick={handleProposalClick}
-              className="inline-flex items-center gap-2 rounded-full bg-[#665DFA] px-5 py-2.5 text-[0.875rem] font-semibold text-white shadow-[0_4px_20px_rgba(108,99,255,0.3)] transition-all duration-200 hover:bg-[#5b53e8] hover:shadow-[0_4px_28px_rgba(108,99,255,0.5)]"
-            >{tr("Chcem návrh zadarmo")}<span className="text-[1rem]">{"→"}</span>
+              to={localLink("/")}
+              aria-label={tr("SiteLeveled, úvodná stránka")}
+              onClick={(e) => {
+                if (location.pathname === localLink("/")) {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              }}
+              className="flex items-center"
+            >
+              <Wordmark />
             </Link>
+
+            {/* Desktop Nav */}
+            <div className="hidden items-center gap-7 lg:flex">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  to={localLink(link.to ?? `/#${link.hash}`)}
+                  onClick={(e) => {
+                    if (link.hash && location.pathname === localLink("/")) {
+                      e.preventDefault();
+                      scrollTo(link.hash);
+                    }
+                  }}
+                  className="text-[0.94rem] font-medium text-ink transition-colors duration-200 hover:text-blue-ink"
+                >
+                  {tr(link.label)}
+                </Link>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2 sm:gap-3">
+              <LanguageSwitch />
+              <Link
+                to={proposalLink}
+                onClick={handleProposalClick}
+                className="hidden items-center gap-3 rounded-[14px] bg-ink px-5 py-3 text-white shadow-[0_12px_28px_-12px_rgba(17,1,40,0.6)] transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#26104D] lg:inline-flex"
+              >
+                <span className="text-[0.8rem] font-extrabold uppercase tracking-[0.06em]">{tr("Návrh zadarmo")}</span>
+                {locale !== "en" && <span className="text-[0.95rem] font-black text-mint">24 h</span>}
+              </Link>
+
+              {/* Mobile toggle */}
+              <button
+                className="flex h-11 w-11 items-center justify-center rounded-[14px] border border-line bg-white text-ink lg:hidden"
+                aria-label={tr(mobileOpen ? "Zavrieť menu" : "Otvoriť menu")}
+                aria-expanded={mobileOpen}
+                onClick={() => setMobileOpen(!mobileOpen)}
+              >
+                {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
+            </div>
           </div>
-
-          <LanguageSwitch />
-
-          {/* Mobile toggle */}
-          <button
-            className="p-2 text-[#F5F5F0] lg:hidden"
-            aria-label={tr(mobileOpen ? "Zavrieť menu" : "Otvoriť menu")}
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen(!mobileOpen)}
-          >
-            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
         </div>
       </nav>
 
@@ -149,9 +150,8 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 overflow-hidden bg-[#06060B]/[0.97] px-6 pt-24 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto bg-page px-6 pt-24 pb-10 lg:hidden"
           >
-            <Aurora variant="section" />
             <div className="relative flex flex-col">
               {navLinks.map((link, i) => (
                 <motion.div
@@ -159,7 +159,7 @@ export function Navbar() {
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.06 + i * 0.07, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="border-b border-white/5"
+                  className="border-b border-line"
                 >
                   <Link
                     to={localLink(link.to ?? `/#${link.hash}`)}
@@ -170,9 +170,9 @@ export function Navbar() {
                         scrollTo(link.hash);
                       }
                     }}
-                    className="flex items-baseline gap-4 py-5 font-heading text-[1.7rem] font-bold tracking-tight text-[#F5F5F0]/85 transition-colors hover:text-[#9F97FF]"
+                    className="flex items-baseline gap-4 py-5 text-[1.9rem] font-black tracking-[-0.02em] text-ink transition-colors hover:text-blue-ink"
                   >
-                    <span className="font-body text-[0.7rem] text-[#9F97FF]">{"0"}{tr(i + 1)}
+                    <span className="font-mono text-[0.75rem] font-medium text-blue-ink">{"0"}{tr(i + 1)}
                     </span>
                     {tr(link.label)}
                   </Link>
@@ -190,8 +190,11 @@ export function Navbar() {
                     setMobileOpen(false);
                     handleProposalClick(e);
                   }}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#665DFA] px-7 py-3.5 text-[1rem] font-semibold text-white shadow-[0_8px_32px_rgba(108,99,255,0.35)]"
-                >{tr("Chcem návrh zadarmo →")}</Link>
+                  className="flex items-center justify-between rounded-[20px] bg-ink px-6 py-4 text-white shadow-[0_22px_44px_-18px_rgba(17,1,40,0.6)]"
+                >
+                  <span className="text-[1.1rem] font-extrabold">{tr("Chcem návrh zadarmo")}</span>
+                  <span className="text-[1rem] font-black text-mint">{locale === "en" ? "→" : "24 h →"}</span>
+                </Link>
               </motion.div>
             </div>
           </motion.div>
@@ -207,13 +210,16 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.25 }}
-            className="fixed bottom-6 left-4 right-4 z-50 lg:hidden"
+            className="fixed bottom-5 left-3 right-3 z-50 lg:hidden"
           >
             <Link
               to={proposalLink}
               onClick={handleProposalClick}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#665DFA] py-3.5 text-[0.9rem] font-semibold text-white shadow-[0_4px_30px_rgba(108,99,255,0.45)]"
-            >{tr("Chcem návrh zadarmo →")}</Link>
+              className="flex w-full items-center justify-between rounded-[18px] bg-ink px-5 py-3.5 text-white shadow-[0_18px_40px_-12px_rgba(17,1,40,0.6)]"
+            >
+              <span className="text-[1rem] font-extrabold">{tr("Chcem návrh zadarmo")}</span>
+              <span className="text-[0.95rem] font-black text-mint">{locale === "en" ? "→" : "24 h →"}</span>
+            </Link>
           </motion.aside>
         )}
       </AnimatePresence>

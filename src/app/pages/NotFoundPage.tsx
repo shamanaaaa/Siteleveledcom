@@ -25,7 +25,7 @@ export function NotFoundPage() {
     <>
       <PageHero
         title={tr("Stránka sa nenašla (404)")}
-        segments={tr([{ text: "Táto stránka" }, { text: "neexistuje.", className: "text-gradient-primary" }])}
+        segments={tr([{ text: "Táto stránka" }, { text: "neexistuje.", className: "text-quiet" }])}
         sub={tr("Odkaz je neplatný alebo stránka zmizla. Pokračujte niektorou z týchto ciest:")}
       />
       <section className="pb-32 pt-4">
@@ -34,11 +34,11 @@ export function NotFoundPage() {
             <AnimateIn key={d.to} delay={i * 0.06} className="h-full">
               <Link to={localLink(d.to)} className="group block h-full">
                 <GlowCard className="h-full p-6">
-                  <p className="mb-1 flex items-center gap-2 font-heading text-[1.1rem] font-bold text-[#F5F5F0]">
+                  <p className="mb-1 flex items-center gap-2 font-heading text-[1.1rem] font-bold text-ink">
                     {tr(d.label)}
-                    <ArrowRight size={16} className="text-[#9F97FF] transition-transform group-hover:translate-x-1" />
+                    <ArrowRight size={16} className="text-blue-ink transition-transform group-hover:translate-x-1" />
                   </p>
-                  <p className="text-[0.85rem] text-[#F5F5F0]/60">{tr(d.text)}</p>
+                  <p className="text-[0.85rem] text-subtle">{tr(d.text)}</p>
                 </GlowCard>
               </Link>
             </AnimateIn>

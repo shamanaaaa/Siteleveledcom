@@ -31,18 +31,26 @@ const faqs = [
 ];
 
 export function FaqSection() {
-  const { t: tr } = useI18n();
+  const { t: tr, link: localLink, locale } = useI18n();
   return (
-    <section id="faq" className="py-24 md:py-32">
-      <div className="mx-auto max-w-3xl px-6">
-        <SectionHeading
-          eyebrow={tr("FAQ")}
-          segments={tr([
-            { text: "Časté" },
-            { text: "otázky.", className: "text-gradient-primary" },
-          ])}
-          className="mb-12"
-        />
+    <section id="faq" className="scroll-mt-20 pt-28 md:pt-40">
+      <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-start gap-12 px-6 lg:grid-cols-[4fr_8fr] lg:gap-14">
+        <div>
+          <SectionHeading
+            eyebrow={tr("FAQ")}
+            segments={tr([
+              { text: "Časté otázky,", br: true },
+              { text: "jasné odpovede.", className: "text-quiet" },
+            ])}
+          />
+          <AnimateIn delay={0.1}>
+            <p className="mt-6 text-[1.1rem] leading-relaxed text-body">
+              {tr("Niečo iné? Napíšte na")}{" "}
+              <a href={localLink("mailto:info@siteleveled.com")} className="font-bold text-ink underline underline-offset-4">{tr("info@siteleveled.com")}</a>
+              {locale === "en" ? "." : <>{" "}{tr("alebo zavolajte na")}{" "}<a href={localLink("tel:+421910803993")} className="whitespace-nowrap font-bold text-ink underline underline-offset-4">{tr("+421 910 803 993")}</a>{"."}</>}
+            </p>
+          </AnimateIn>
+        </div>
         <AnimateIn>
           <FaqAccordion items={tr(faqs)} />
         </AnimateIn>

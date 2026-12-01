@@ -12,7 +12,6 @@ import {
 import { motion, useScroll, useSpring } from "motion/react";
 import { useReducedMotion } from "../lib/useReducedMotion";
 import { AnimateIn } from "../components/AnimateIn";
-import { Aurora } from "../components/fx/Aurora";
 import { GlowCard } from "../components/fx/GlowCard";
 import { MagneticButton } from "../components/fx/MagneticButton";
 import { PageHero } from "../components/fx/PageHero";
@@ -26,7 +25,7 @@ const steps = [
     when: "Menej ako minúta",
     text: "Napíšete nám meno, e-mail, názov firmy a čomu sa venujete. Ak už máte web, pridáte aj jeho adresu. Technické znalosti nepotrebujete.",
     output: "Zadanie pre návrh",
-    color: "#8F87FF",
+    color: "#2B47D9",
   },
   {
     num: "02",
@@ -35,7 +34,7 @@ const steps = [
     when: "Do 24 hodín",
     text: "Pripravíme vizuálny návrh hlavnej stránky, štruktúru celého webu a základný koncept textov. Pridáme odporúčania pre dizajn a funkcie a cenovú ponuku realizácie.",
     output: "Návrh a cenová ponuka",
-    color: "#8F87FF",
+    color: "#2B47D9",
   },
   {
     num: "03",
@@ -44,7 +43,7 @@ const steps = [
     when: "Bez záväzkov",
     text: "Návrh si pozriete a rozhodnete sa. Ak sa vám páči, dohodneme termín, cenu a podmienky. Ak nie, povieme si prečo a radi ho upravíme alebo vysvetlíme. Ničím nie ste viazaní.",
     output: "Schválený návrh",
-    color: "#8F87FF",
+    color: "#2B47D9",
   },
   {
     num: "04",
@@ -53,7 +52,7 @@ const steps = [
     when: "Web do 7 dní, e-shop do 14 dní",
     text: "Po schválení návrhu a dodaní podkladov web naprogramujeme a z vášho zadania pripravíme texty, ktoré schválite. Úpravy do spustenia sú v cene, kým nemeníme dohodnutý rozsah. Projekt vedie osobne Mário Doman, takže vždy viete, kde sa nachádza, a môžete mu priamo zavolať.",
     output: "Web na testovacej adrese",
-    color: "#8F87FF",
+    color: "#2B47D9",
   },
   {
     num: "05",
@@ -62,7 +61,7 @@ const steps = [
     when: "Až po spustení",
     text: "Hotový web si najprv pozriete na testovacej adrese. Pred spustením ho otestujeme na mobile aj počítači a skontrolujeme SEO a rýchlosť. Platíte až po spustení, žiadnu zálohu vopred neplatíte.",
     output: "Web naživo",
-    color: "#8F87FF",
+    color: "#2B47D9",
   },
   {
     num: "06",
@@ -71,7 +70,7 @@ const steps = [
     when: "Od 30 € mesačne",
     text: "Ak chcete, postaráme sa o web aj po spustení: aktualizácie, zálohy, monitoring a podpora.",
     output: "Starostlivosť o web",
-    color: "#1AFF8C",
+    color: "#0E6B5C",
   },
 ];
 
@@ -104,7 +103,7 @@ export function ProcessPage() {
         title={tr("Ako prebieha tvorba webu")}
         segments={tr([
           { text: "Od nápadu po spustenie." },
-          { text: "Bez prekvapení.", className: "text-gradient-primary" },
+          { text: "Bez prekvapení.", className: "text-quiet" },
         ])}
         sub={tr("Vieme, že prvý kontakt s agentúrou môže byť stresujúci. Preto máme jasný, transparentný proces — vždy viete, kde sme a čo bude ďalej.")}
       />
@@ -114,10 +113,10 @@ export function ProcessPage() {
         <div className="mx-auto max-w-4xl px-6">
           <div ref={timelineRef} className="relative">
             {/* Base line + scroll-linked progress line */}
-            <div className="absolute bottom-0 left-6 top-0 hidden w-px bg-white/8 sm:block md:left-1/2" />
+            <div className="absolute bottom-0 left-6 top-0 hidden w-px bg-panel sm:block md:left-1/2" />
             <motion.div
               aria-hidden
-              className="absolute bottom-0 left-6 top-0 hidden w-px origin-top bg-gradient-to-b from-[#6C63FF] via-[#9F97FF] to-[#1AFF8C] sm:block md:left-1/2"
+              className="absolute bottom-0 left-6 top-0 hidden w-px origin-top bg-gradient-to-b from-blue via-blue to-mint sm:block md:left-1/2"
               style={reducedMotion ? undefined : { scaleY: lineScale }}
             />
 
@@ -135,7 +134,7 @@ export function ProcessPage() {
                   >
                     {/* Number dot */}
                     <div
-                      className="absolute left-6 z-10 hidden h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full border-2 bg-[#0A0A0F] sm:flex md:left-1/2"
+                      className="absolute left-6 z-10 hidden h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full border-2 bg-page sm:flex md:left-1/2"
                       style={{ borderColor: step.color, boxShadow: `0 0 24px ${step.color}30` }}
                     >
                       <span className="font-heading text-[0.85rem]" style={{ color: step.color }}>
@@ -180,11 +179,11 @@ export function ProcessPage() {
                             {tr(step.num)}
                           </span>
                         </div>
-                        <h2 className="mb-1 font-heading text-[1.15rem] font-bold text-[#F5F5F0]">
+                        <h2 className="mb-1 font-heading text-[1.15rem] font-bold text-ink">
                           {tr(step.title)}
                         </h2>
-                        <p className="mb-3 text-[0.8rem] font-semibold text-[#1AFF8C]">{tr(step.when)}</p>
-                        <p className="mb-4 text-[0.875rem] leading-relaxed text-[#F5F5F0]/50">
+                        <p className="mb-3 text-[0.8rem] font-semibold text-teal">{tr(step.when)}</p>
+                        <p className="mb-4 text-[0.875rem] leading-relaxed text-subtle">
                           {tr(step.text)}
                         </p>
                         <div
@@ -215,7 +214,7 @@ export function ProcessPage() {
         <div className="mx-auto max-w-4xl px-6">
           <SectionHeading
             eyebrow={tr("Termíny")}
-            segments={tr([{ text: "Ako dlho trvá" }, { text: "tvorba webu?", className: "text-gradient-primary" }])}
+            segments={tr([{ text: "Ako dlho trvá" }, { text: "tvorba webu?", className: "text-quiet" }])}
             sub={tr("Návrh dostanete do 24 hodín. Termíny webu a e-shopu sa počítajú od schválenia návrhu a dodania podkladov.")}
             className="mb-12"
           />
@@ -223,8 +222,8 @@ export function ProcessPage() {
             {timings.map((timing, i) => (
               <AnimateIn key={timing.label} delay={i * 0.08} className="h-full">
                 <GlowCard className="h-full p-6 text-center">
-                  <p className="mb-1 font-heading text-[1.5rem] font-bold text-[#F5F5F0]">{language === "en" ? (i === 0 ? "" : "within ") : "do "}{tr(timing.value)}</p>
-                  <p className="text-[0.875rem] text-[#F5F5F0]/50">{tr(timing.label)}</p>
+                  <p className="mb-1 font-heading text-[1.5rem] font-bold text-ink">{language === "en" ? (i === 0 ? "" : "within ") : "do "}{tr(timing.value)}</p>
+                  <p className="text-[0.875rem] text-subtle">{tr(timing.label)}</p>
                 </GlowCard>
               </AnimateIn>
             ))}
@@ -237,32 +236,31 @@ export function ProcessPage() {
         <div className="mx-auto max-w-3xl px-6">
           <SectionHeading
             eyebrow={tr("Príprava")}
-            segments={tr([{ text: "Čo budeme" }, { text: "od vás potrebovať.", className: "text-gradient-primary" }])}
+            segments={tr([{ text: "Čo budeme" }, { text: "od vás potrebovať.", className: "text-quiet" }])}
             sub={tr("Na návrh stačí krátky formulár. Na samotný web sa zídu veci, ktoré o svojej firme viete najlepšie:")}
             className="mb-10"
           />
           <AnimateIn>
             <ul className="space-y-3">
               {needs.map((need) => (
-                <li key={need} className="flex items-start gap-3 text-[0.9rem] leading-relaxed text-[#F5F5F0]/60">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1AFF8C]/12">
-                    <Check size={12} className="text-[#1AFF8C]" />
+                <li key={need} className="flex items-start gap-3 text-[0.9rem] leading-relaxed text-subtle">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint-soft">
+                    <Check size={12} className="text-teal" />
                   </span>
                   {tr(need)}
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-[0.9rem] leading-relaxed text-[#F5F5F0]/60">{tr("Ak niečo chýba, povedzte nám to a dohodneme sa, ako to vyriešiť.")}</p>
+            <p className="mt-6 text-[0.9rem] leading-relaxed text-subtle">{tr("Ak niečo chýba, povedzte nám to a dohodneme sa, ako to vyriešiť.")}</p>
           </AnimateIn>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="relative overflow-hidden bg-bg-deep py-24">
-        <Aurora variant="cta" />
-        <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
+      <section className="px-4 py-20 sm:px-6">
+        <div className="mx-auto max-w-4xl rounded-[28px] border border-line bg-white px-6 py-14 text-center md:py-16">
           <AnimateIn>
-            <p className="mb-8 text-[1rem] text-[#F5F5F0]/50">{tr("Prvý krok je zadarmo a k ničomu vás nezaväzuje. Chcete začať?")}</p>
+            <p className="mb-8 text-[1rem] text-subtle">{tr("Prvý krok je zadarmo a k ničomu vás nezaväzuje. Chcete začať?")}</p>
             <MagneticButton to={localLink("/#formular")} size="lg">{tr("Chcem návrh zadarmo")}</MagneticButton>
           </AnimateIn>
         </div>

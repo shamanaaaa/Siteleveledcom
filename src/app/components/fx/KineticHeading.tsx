@@ -51,7 +51,7 @@ export function KineticHeading({
               // clipped by the overflow mask (Ž, Š, ť, ľ, g, j, y)
               className="inline-block overflow-hidden align-bottom pt-[0.1em] -mt-[0.1em] pb-[0.12em] -mb-[0.12em]"
             >
-              {/* segment className (e.g. text-gradient-primary) must sit on the word:
+              {/* segment className (e.g. text-quiet) must sit on the word:
                   background-clip:text cannot paint through transformed child layers.
                   whitespace-pre: the browser would otherwise drop the space at the end of the word */}
               <span

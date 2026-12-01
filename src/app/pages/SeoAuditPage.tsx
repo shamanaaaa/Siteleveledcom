@@ -5,7 +5,6 @@ import { Link, useSearchParams } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import { Check, ExternalLink, Link2, Loader2, RotateCcw, Search } from "lucide-react";
 import { AnimateIn } from "../components/AnimateIn";
-import { Aurora } from "../components/fx/Aurora";
 import { FaqAccordion } from "../components/fx/FaqAccordion";
 import { GlowCard } from "../components/fx/GlowCard";
 import { MagneticButton } from "../components/fx/MagneticButton";
@@ -78,9 +77,9 @@ const checks = [
 ];
 
 const scoreBands = [
-  { range: "90–100", label: "V poriadku", color: "#1AFF8C" },
-  { range: "50–89", label: "Je čo zlepšiť", color: "#f59e0b" },
-  { range: "0–49", label: "Treba riešiť", color: "#ef4444" },
+  { range: "90–100", label: "V poriadku", color: "#0E6B5C" },
+  { range: "50–89", label: "Je čo zlepšiť", color: "#B45309" },
+  { range: "0–49", label: "Treba riešiť", color: "#C81E3A" },
 ];
 
 const faqs = ({ maxPages, retentionDays }: AuditConfig, language: "sk" | "en") => [
@@ -103,7 +102,7 @@ const faqs = ({ maxPages, retentionDays }: AuditConfig, language: "sk" | "en") =
 ];
 
 export const scoreColor = (score: number | null) =>
-  score === null ? "#F5F5F0" : score >= 90 ? "#1AFF8C" : score >= 50 ? "#f59e0b" : "#ef4444";
+  score === null ? "#110128" : score >= 90 ? "#0E6B5C" : score >= 50 ? "#B45309" : "#C81E3A";
 
 function ScoreRing({ score, label }: { score: number | null; label: string }) {
   const { t: tr } = useI18n();
@@ -116,7 +115,7 @@ function ScoreRing({ score, label }: { score: number | null; label: string }) {
     <div className="flex flex-col items-center gap-3 text-center">
       <div className="relative h-24 w-24">
         <svg viewBox="0 0 80 80" className="h-full w-full -rotate-90" aria-hidden>
-          <circle cx="40" cy="40" r={r} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="6" />
+          <circle cx="40" cy="40" r={r} fill="none" stroke="rgba(17,1,40,0.08)" strokeWidth="6" />
           <motion.circle
             cx="40"
             cy="40"
@@ -138,7 +137,7 @@ function ScoreRing({ score, label }: { score: number | null; label: string }) {
           {tr(score ?? "–")}
         </span>
       </div>
-      <span className="text-[0.85rem] text-[#F5F5F0]/60">{tr(label)}</span>
+      <span className="text-[0.85rem] text-subtle">{tr(label)}</span>
     </div>
   );
 }
@@ -169,12 +168,12 @@ function Progress({ job }: { job: AuditJob }) {
   const elapsed = useElapsed(job.status === "running" ? job.startedAt : null);
   return (
     <div className="flex flex-col items-center py-10 text-center">
-      <Loader2 size={40} className="mb-6 animate-spin text-[#9F97FF]" />
-      <p className="mb-2 font-heading text-[1.2rem] font-bold text-[#F5F5F0]">
+      <Loader2 size={40} className="mb-6 animate-spin text-blue-ink" />
+      <p className="mb-2 font-heading text-[1.2rem] font-bold text-ink">
         {tr(job.status === "queued" ? "Čakáte v rade" : "Kontrolujeme váš web")}
       </p>
-      <p className="mb-1 text-[0.9rem] text-[#F5F5F0]/50">{tr(job.site)}</p>
-      <p className="text-[0.85rem] text-[#F5F5F0]/50">
+      <p className="mb-1 text-[0.9rem] text-subtle">{tr(job.site)}</p>
+      <p className="text-[0.85rem] text-subtle">
         {tr(job.status === "queued"
           ? language === "en" ? `Queue position: ${job.position ?? 1}. We will start when a slot is free.` : `Počet auditov pred vami: ${job.position ?? 1}. Začneme hneď, ako sa uvoľní miesto.`
           : language === "en" ? `Checking your pages. Usually 1–5 minutes${elapsed ? ` · ${elapsed}` : ""}.` : `Prechádzame podstránky a meriame každú z nich. Zvyčajne 1–5 minút${elapsed ? ` · ${elapsed}` : ""}.`)}
@@ -202,15 +201,15 @@ function Results({ job, onReset }: { job: AuditJob; onReset: () => void }) {
     <div>
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div>
-          <p className="mb-1 text-[0.75rem] uppercase tracking-wider text-[#9F97FF]">{tr("Výsledok auditu")}</p>
-          <h3 className="break-all font-heading text-[1.3rem] font-bold text-[#F5F5F0]">{tr(job.site)}</h3>
-          <p className="text-[0.8rem] text-[#F5F5F0]/50">{tr("Skontrolovaných podstránok: ")}{tr(result.pages.length)}{tr(" · meranie na mobile")}</p>
+          <p className="mb-1 text-[0.75rem] uppercase tracking-wider text-blue-ink">{tr("Výsledok auditu")}</p>
+          <h3 className="break-all font-heading text-[1.3rem] font-bold text-ink">{tr(job.site)}</h3>
+          <p className="text-[0.8rem] text-subtle">{tr("Skontrolovaných podstránok: ")}{tr(result.pages.length)}{tr(" · meranie na mobile")}</p>
         </div>
         <div className="flex shrink-0 gap-2">
           <button
             type="button"
             onClick={copyLink}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-[0.8rem] text-[#F5F5F0]/70 transition-colors hover:border-[#6C63FF]/40 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-[0.8rem] text-body transition-colors hover:border-blue/40 hover:text-ink"
           >
             {copied ? <Check size={14} /> : <Link2 size={14} />}
             {tr(copied ? "Skopírované" : "Kopírovať odkaz")}
@@ -218,7 +217,7 @@ function Results({ job, onReset }: { job: AuditJob; onReset: () => void }) {
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-[0.8rem] text-[#F5F5F0]/70 transition-colors hover:border-[#6C63FF]/40 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-[0.8rem] text-body transition-colors hover:border-blue/40 hover:text-ink"
           >
             <RotateCcw size={14} />{tr(" Nový audit")}</button>
         </div>
@@ -232,19 +231,19 @@ function Results({ job, onReset }: { job: AuditJob; onReset: () => void }) {
 
       <div className="mb-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {metrics.map((m) => (
-          <div key={m.key} className="rounded-xl border border-white/5 bg-surface-2 p-4">
-            <p className="mb-1 text-[0.75rem] text-[#F5F5F0]/50">
-              {tr(m.label)} <span className="text-[#F5F5F0]/50">{"("}{tr(m.abbr)}{")"}</span>
+          <div key={m.key} className="rounded-xl border border-line bg-surface-2 p-4">
+            <p className="mb-1 text-[0.75rem] text-subtle">
+              {tr(m.label)} <span className="text-subtle">{"("}{tr(m.abbr)}{")"}</span>
             </p>
-            <p className="font-heading text-[1.25rem] font-bold text-[#F5F5F0]">{tr(result.metrics[m.key] ?? "–")}</p>
+            <p className="font-heading text-[1.25rem] font-bold text-ink">{tr(result.metrics[m.key] ?? "–")}</p>
           </div>
         ))}
       </div>
 
-      <div className="mb-8 overflow-x-auto rounded-xl border border-white/5">
+      <div className="mb-8 overflow-x-auto rounded-xl border border-line">
         <table className="w-full min-w-[520px] text-[0.85rem]">
           <thead>
-            <tr className="border-b border-white/5 bg-surface-2 text-[0.75rem] text-[#F5F5F0]/50">
+            <tr className="border-b border-line bg-surface-2 text-[0.75rem] text-subtle">
               <th className="px-4 py-3 text-left font-normal">{tr("Podstránka")}</th>
               {categories.map((c) => (
                 <th key={c.key} className="px-3 py-3 text-center font-normal">
@@ -255,8 +254,8 @@ function Results({ job, onReset }: { job: AuditJob; onReset: () => void }) {
           </thead>
           <tbody>
             {result.pages.map((p) => (
-              <tr key={p.path} className="border-b border-white/5 last:border-0">
-                <td className="max-w-[240px] truncate px-4 py-3 text-[#F5F5F0]/70" title={tr(p.path)}>
+              <tr key={p.path} className="border-b border-line last:border-0">
+                <td className="max-w-[240px] truncate px-4 py-3 text-body" title={tr(p.path)}>
                   {tr(p.path)}
                 </td>
                 {categories.map((c) => (
@@ -273,11 +272,11 @@ function Results({ job, onReset }: { job: AuditJob; onReset: () => void }) {
           href={localLink(job.reportUrl)}
           target="_blank"
           rel="noopener"
-          className="inline-flex items-center gap-2 text-[0.9rem] font-semibold text-[#9F97FF] transition-colors hover:text-white"
+          className="inline-flex items-center gap-2 text-[0.9rem] font-semibold text-blue-ink transition-colors hover:text-ink"
         >{tr("Otvoriť detailný report s odporúčaniami ")}<ExternalLink size={15} />
         </a>
       )}
-      {language !== "en" && <p className="mt-1 text-[0.75rem] text-[#F5F5F0]/50">{tr("Detailný report je v angličtine (Unlighthouse).")}</p>}
+      {language !== "en" && <p className="mt-1 text-[0.75rem] text-subtle">{tr("Detailný report je v angličtine (Unlighthouse).")}</p>}
     </div>
   );
 }
@@ -417,7 +416,7 @@ export function SeoAuditPage() {
         title={tr("Bezplatný SEO audit webu")}
         segments={tr([
           { text: "Ako na tom je" },
-          { text: "váš web?", className: "text-gradient-primary" },
+          { text: "váš web?", className: "text-quiet" },
         ])}
         sub={tr("Zadajte adresu svojej stránky a do pár minút uvidíte skóre SEO, rýchlosti a prístupnosti pre každú podstránku – rovnakými nástrojmi, aké používa Google.")}
       />
@@ -473,9 +472,9 @@ export function SeoAuditPage() {
                           {tr(error)}
                         </p>
                       )}
-                      <p className="mt-4 text-[0.8rem] text-[#F5F5F0]/50">{tr("Skontrolujeme až ")}{tr(config.maxPages)}{tr(" podstránok. Audit trvá zvyčajne 1–5 minút. Z jednej IP adresy je možný ")}{language === "en" ? `${config.dailyLimit} audit${config.dailyLimit === 1 ? "" : "s"} per day` : auditsPerDay(config.dailyLimit)}{tr(". Výsledky uchovávame")}{" "}
+                      <p className="mt-4 text-[0.8rem] text-subtle">{tr("Skontrolujeme až ")}{tr(config.maxPages)}{tr(" podstránok. Audit trvá zvyčajne 1–5 minút. Z jednej IP adresy je možný ")}{language === "en" ? `${config.dailyLimit} audit${config.dailyLimit === 1 ? "" : "s"} per day` : auditsPerDay(config.dailyLimit)}{tr(". Výsledky uchovávame")}{" "}
                         {tr(config.retentionDays)}{tr(" dní.")}{" "}
-                        <Link to={localLink("/ochrana-osobnych-udajov/")} className="underline transition-colors hover:text-[#9F97FF]">{tr("Ochrana osobných údajov")}</Link>
+                        <Link to={localLink("/ochrana-osobnych-udajov/")} className="underline transition-colors hover:text-blue-ink">{tr("Ochrana osobných údajov")}</Link>
                       </p>
                     </form>
                   )}
@@ -484,8 +483,8 @@ export function SeoAuditPage() {
 
                   {view === "failed" && job && (
                     <div className="flex flex-col items-center py-10 text-center">
-                      <p className="mb-2 font-heading text-[1.2rem] font-bold text-[#F5F5F0]">{tr("Audit sa nepodaril")}</p>
-                      <p className="mb-6 max-w-md text-[0.9rem] text-[#F5F5F0]/50">{tr(job.error)}</p>
+                      <p className="mb-2 font-heading text-[1.2rem] font-bold text-ink">{tr("Audit sa nepodaril")}</p>
+                      <p className="mb-6 max-w-md text-[0.9rem] text-subtle">{tr(job.error)}</p>
                       <MagneticButton variant="ghost" onClick={reset} arrow={false}>
                         <RotateCcw size={16} />{tr(" Skúsiť znova")}</MagneticButton>
                     </div>
@@ -504,23 +503,23 @@ export function SeoAuditPage() {
         <div className="mx-auto max-w-4xl px-6">
           <SectionHeading
             eyebrow={tr("Metodika")}
-            segments={tr([{ text: "Čo audit kontroluje" }, { text: "a prečo.", className: "text-gradient-primary" }])}
+            segments={tr([{ text: "Čo audit kontroluje" }, { text: "a prečo.", className: "text-quiet" }])}
             className="mb-12"
           />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {checks.map((check, i) => (
               <AnimateIn key={check.title} delay={i * 0.08} className="h-full">
                 <GlowCard className="h-full p-6">
-                  <h3 className="mb-2 font-heading text-[1.05rem] font-bold text-[#F5F5F0]">{tr(check.title)}</h3>
-                  <p className="text-[0.875rem] leading-relaxed text-[#F5F5F0]/50">{tr(check.text)}</p>
+                  <h3 className="mb-2 font-heading text-[1.05rem] font-bold text-ink">{tr(check.title)}</h3>
+                  <p className="text-[0.875rem] leading-relaxed text-subtle">{tr(check.text)}</p>
                 </GlowCard>
               </AnimateIn>
             ))}
           </div>
 
-          <AnimateIn className="mt-12 space-y-8 text-[0.95rem] leading-relaxed text-[#F5F5F0]/60">
+          <AnimateIn className="mt-12 space-y-8 text-[0.95rem] leading-relaxed text-subtle">
             <div>
-              <h3 className="mb-3 font-heading text-[1.05rem] font-bold text-[#F5F5F0]">{tr("Ako čítať skóre")}</h3>
+              <h3 className="mb-3 font-heading text-[1.05rem] font-bold text-ink">{tr("Ako čítať skóre")}</h3>
               <ul className="flex flex-wrap gap-x-8 gap-y-2">
                 {scoreBands.map((band) => (
                   <li key={band.range}>
@@ -533,13 +532,13 @@ export function SeoAuditPage() {
               </ul>
             </div>
             <div>
-              <h3 className="mb-3 font-heading text-[1.05rem] font-bold text-[#F5F5F0]">{tr("Čo automatická kontrola nezistí")}</h3>
+              <h3 className="mb-3 font-heading text-[1.05rem] font-bold text-ink">{tr("Čo automatická kontrola nezistí")}</h3>
               <p>{tr("Nástroj hodnotí technickú stránku webu. Neposúdi kvalitu textov, kľúčové slová, konkurenciu ani spätné odkazy a nepovie vám, na akej pozícii v Google ste. Skóre 100 preto neznamená prvé miesto vo vyhľadávaní – znamená, že nástroj nenašiel chyby, ktoré vie odhaliť.")}</p>
             </div>
             <div>
-              <h3 className="mb-3 font-heading text-[1.05rem] font-bold text-[#F5F5F0]">{tr("Bezplatná kontrola a SEO audit za 199 €")}</h3>
+              <h3 className="mb-3 font-heading text-[1.05rem] font-bold text-ink">{tr("Bezplatná kontrola a SEO audit za 199 €")}</h3>
               <p>{tr("Bezplatná kontrola je automatické skóre. SEO audit za 199 € robíme ručne: prejdeme indexovanie, štruktúru a odkazy, titulky a nadpisy aj to, či texty zodpovedajú tomu, čo ľudia hľadajú. Dostanete písomnú správu a zoznam opráv zoradený podľa dôležitosti.")}{" "}
-                <Link to={localLink("/cennik/")} className="text-[#9F97FF] underline underline-offset-2 hover:text-[#F5F5F0]">{tr("Pozrieť cenník →")}</Link>
+                <Link to={localLink("/cennik/")} className="text-blue-ink underline underline-offset-2 hover:text-ink">{tr("Pozrieť cenník →")}</Link>
               </p>
             </div>
           </AnimateIn>
@@ -547,12 +546,11 @@ export function SeoAuditPage() {
       </section>
 
       {/* CTA */}
-      <section className="relative overflow-hidden bg-bg-deep py-20">
-        <Aurora variant="cta" />
-        <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
+      <section className="px-4 py-20 sm:px-6">
+        <div className="mx-auto max-w-4xl rounded-[28px] border border-line bg-white px-6 py-14 text-center md:py-16">
           <AnimateIn>
-            <p className="mb-2 text-[1.1rem] text-[#F5F5F0]/70">{tr("Skóre nie je také, aké by ste chceli?")}</p>
-            <p className="mb-8 text-[0.95rem] text-[#F5F5F0]/50">{tr("Pripravíme vám návrh rýchlejšieho a lepšie dohľadateľného webu – do 24 hodín, zadarmo.")}</p>
+            <p className="mb-2 text-[1.1rem] text-body">{tr("Skóre nie je také, aké by ste chceli?")}</p>
+            <p className="mb-8 text-[0.95rem] text-subtle">{tr("Pripravíme vám návrh rýchlejšieho a lepšie dohľadateľného webu – do 24 hodín, zadarmo.")}</p>
             <MagneticButton to={localLink("/#formular")} size="lg">{tr("Chcem návrh zadarmo")}</MagneticButton>
           </AnimateIn>
         </div>
@@ -563,7 +561,7 @@ export function SeoAuditPage() {
         <div className="mx-auto max-w-3xl px-6">
           <SectionHeading
             eyebrow={tr("FAQ")}
-            segments={tr([{ text: "Časté" }, { text: "otázky.", className: "text-gradient-primary" }])}
+            segments={tr([{ text: "Časté" }, { text: "otázky.", className: "text-quiet" }])}
             className="mb-12"
           />
           <AnimateIn>

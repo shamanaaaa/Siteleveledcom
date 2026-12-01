@@ -125,7 +125,7 @@ const faqs = [
 ];
 
 // Underlined, because a link inside a sentence must not rely on colour alone (tests/browser.mjs)
-const textLink = "text-[#9F97FF] underline underline-offset-2 hover:text-[#F5F5F0]";
+const textLink = "text-blue-ink underline underline-offset-2 hover:text-ink";
 
 export function NitraPage() {
   return (
@@ -135,7 +135,7 @@ export function NitraPage() {
         segments={[
           // Non-breaking spaces keep each line whole, so it can't change lines when the web font arrives
           { text: "Web pre Nitru.", br: true },
-          { text: "Od 300 €.", className: "text-gradient-primary" },
+          { text: "Od 300 €.", className: "text-quiet" },
         ]}
         sub="Sídlime v Cabaji-Čápore pri Nitre a weby sme robili aj pre nitrianske firmy. Návrh dostanete zadarmo do 24 hodín, jednoduchý web je hotový do 7 dní a zálohu neplatíte."
       >
@@ -147,15 +147,15 @@ export function NitraPage() {
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeading
             eyebrow="Prečo SiteLeveled"
-            segments={[{ text: "Web od ľudí" }, { text: "z okolia Nitry.", className: "text-gradient-primary" }]}
+            segments={[{ text: "Web od ľudí" }, { text: "z okolia Nitry.", className: "text-quiet" }]}
             className="mb-12"
           />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {reasons.map((item, i) => (
               <AnimateIn key={item.title} delay={i * 0.08} className="h-full">
                 <GlowCard className="h-full p-6 md:p-8">
-                  <h3 className="mb-2 font-heading text-[1.1rem] font-bold text-[#F5F5F0]">{item.title}</h3>
-                  <p className="text-[0.9rem] leading-relaxed text-[#F5F5F0]/60">{item.text}</p>
+                  <h3 className="mb-2 font-heading text-[1.1rem] font-bold text-ink">{item.title}</h3>
+                  <p className="text-[0.9rem] leading-relaxed text-subtle">{item.text}</p>
                 </GlowCard>
               </AnimateIn>
             ))}
@@ -164,11 +164,11 @@ export function NitraPage() {
       </section>
 
       {/* Nitra references */}
-      <section className="bg-[#0d0d14] py-24">
+      <section className="bg-page py-24">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeading
             eyebrow="Referencie z Nitry"
-            segments={[{ text: "Weby pre" }, { text: "nitrianske firmy.", className: "text-gradient-primary" }]}
+            segments={[{ text: "Weby pre" }, { text: "nitrianske firmy.", className: "text-quiet" }]}
             sub="Oba weby si môžete hneď otvoriť."
             className="mb-12"
           />
@@ -180,10 +180,10 @@ export function NitraPage() {
             ))}
           </div>
           <p className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[0.95rem]">
-            <Link to="/portfolio/" className="inline-flex items-center gap-2 text-[#9F97FF] transition-colors hover:text-[#F5F5F0]">
+            <Link to="/portfolio/" className="inline-flex items-center gap-2 text-blue-ink transition-colors hover:text-ink">
               Všetky referencie <ArrowRight size={16} />
             </Link>
-            <Link to="/redizajn-webu/" className="inline-flex items-center gap-2 text-[#9F97FF] transition-colors hover:text-[#F5F5F0]">
+            <Link to="/redizajn-webu/" className="inline-flex items-center gap-2 text-blue-ink transition-colors hover:text-ink">
               Ako prebieha redizajn webu <ArrowRight size={16} />
             </Link>
           </p>
@@ -195,24 +195,24 @@ export function NitraPage() {
         <div className="mx-auto max-w-3xl px-6">
           <SectionHeading
             eyebrow="Cena"
-            segments={[{ text: "Koľko stojí web" }, { text: "v Nitre?", className: "text-gradient-primary" }]}
+            segments={[{ text: "Koľko stojí web" }, { text: "v Nitre?", className: "text-quiet" }]}
             className="mb-8"
           />
           <AnimateIn>
-            <p className="mb-8 text-[1rem] leading-relaxed text-[#F5F5F0]/70">
+            <p className="mb-8 text-[1rem] leading-relaxed text-body">
               Cena nezávisí od toho, kde sídlite. Jednoduchý web začína na 300 € a je hotový do 7 dní od schválenia návrhu a dodania podkladov. Presnú sumu uvidíte v cenovej ponuke spolu s návrhom, vopred a bez prekvapení.
             </p>
             <ul className="space-y-3">
               {prices.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-[0.95rem] leading-relaxed text-[#F5F5F0]/70">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1AFF8C]/12">
-                    <Check size={12} className="text-[#1AFF8C]" />
+                <li key={item} className="flex items-start gap-3 text-[0.95rem] leading-relaxed text-body">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint-soft">
+                    <Check size={12} className="text-teal" />
                   </span>
                   {item}
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-[0.95rem] leading-relaxed text-[#F5F5F0]/70">
+            <p className="mt-6 text-[0.95rem] leading-relaxed text-body">
               DOMAN s.r.o. nie je platiteľom DPH, takže k cenám sa DPH nepripočítava. Podrobnosti sú v{" "}
               <Link to="/cennik/" className={textLink}>cenníku</Link>, na stránke{" "}
               <Link to="/tvorba-eshopu/" className={textLink}>tvorba e-shopu</Link> a v článku{" "}
@@ -223,11 +223,11 @@ export function NitraPage() {
       </section>
 
       {/* Steps */}
-      <section className="bg-[#0d0d14] py-24">
+      <section className="bg-page py-24">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeading
             eyebrow="Postup"
-            segments={[{ text: "Ako prebieha" }, { text: "tvorba webu.", className: "text-gradient-primary" }]}
+            segments={[{ text: "Ako prebieha" }, { text: "tvorba webu.", className: "text-quiet" }]}
             className="mb-12"
           />
           <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -235,16 +235,16 @@ export function NitraPage() {
               <li key={step.title}>
                 <AnimateIn delay={i * 0.08} className="h-full">
                   <GlowCard className="h-full p-6">
-                    <p className="mb-3 text-[0.8rem] font-semibold text-[#1AFF8C]">{step.when}</p>
-                    <h3 className="mb-2 font-heading text-[1.05rem] font-bold text-[#F5F5F0]">{step.title}</h3>
-                    <p className="text-[0.875rem] leading-relaxed text-[#F5F5F0]/60">{step.text}</p>
+                    <p className="mb-3 text-[0.8rem] font-semibold text-teal">{step.when}</p>
+                    <h3 className="mb-2 font-heading text-[1.05rem] font-bold text-ink">{step.title}</h3>
+                    <p className="text-[0.875rem] leading-relaxed text-subtle">{step.text}</p>
                   </GlowCard>
                 </AnimateIn>
               </li>
             ))}
           </ol>
           <p className="mt-10 text-center text-[0.95rem]">
-            <Link to="/proces/" className="inline-flex items-center gap-2 text-[#9F97FF] transition-colors hover:text-[#F5F5F0]">
+            <Link to="/proces/" className="inline-flex items-center gap-2 text-blue-ink transition-colors hover:text-ink">
               Celý proces spolupráce <ArrowRight size={16} />
             </Link>
           </p>
@@ -256,11 +256,11 @@ export function NitraPage() {
         <div className="mx-auto max-w-3xl px-6">
           <SectionHeading
             eyebrow="Google a mapy"
-            segments={[{ text: "Aby vás v Nitre" }, { text: "našli.", className: "text-gradient-primary" }]}
+            segments={[{ text: "Aby vás v Nitre" }, { text: "našli.", className: "text-quiet" }]}
             className="mb-8"
           />
           <AnimateIn>
-            <div className="space-y-5 text-[1rem] leading-relaxed text-[#F5F5F0]/70">
+            <div className="space-y-5 text-[1rem] leading-relaxed text-body">
               <p>
                 Zákazníci hľadajú firmy vo svojom okolí cez Google a Mapy Google. Základné SEO je preto súčasťou každého webu, ktorý robíme.
               </p>
@@ -282,7 +282,7 @@ export function NitraPage() {
         <div className="mx-auto max-w-3xl px-6">
           <SectionHeading
             eyebrow="FAQ"
-            segments={[{ text: "Časté otázky" }, { text: "z Nitry.", className: "text-gradient-primary" }]}
+            segments={[{ text: "Časté otázky" }, { text: "z Nitry.", className: "text-quiet" }]}
             className="mb-12"
           />
           <AnimateIn>

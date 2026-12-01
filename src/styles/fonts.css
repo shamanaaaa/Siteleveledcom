@@ -1,14 +1,23 @@
 /* Self-hosted so no visitor data goes to Google Fonts; variable fonts. SIL Open Font License, see
    fonts/OFL-*.txt. One file per family: each file that arrives makes the browser lay out the whole
-   page again. Made once with Google's css2 API and &text=<characters>: Basic Latin, Latin-1, the
-   Central European letters visitors' names may need, and the punctuation in use */
+   page again. Made once with Google's css2 API and &text=<characters>: Basic Latin (U+0020-007E),
+   Latin-1 (U+00A0-00FF), Latin Extended-A (U+0100-017F: every Central European letter a visitor's
+   name may need) and –—‘’‚“”„…•·€→←↗↓↑−×′″‹›™. Hanken Grotesk wght 400-900, JetBrains Mono 400-700 */
 
 @font-face {
-  font-family: 'Inter';
+  font-family: 'Hanken Grotesk';
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 400 900;
   font-display: swap;
-  src: url('./fonts/inter.woff2') format('woff2');
+  src: url('./fonts/hanken-grotesk.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./fonts/jetbrains-mono.woff2') format('woff2');
 }
 
 @font-face {
@@ -19,43 +28,26 @@
   src: url('./fonts/pixelify-sans.woff2') format('woff2');
 }
 
+/* Fallbacks with the web font's widths: the page paints before a phone has the fonts, so without
+   these the text rewraps and pushes the page down when they swap in. Measured with fontTools on
+   Slovak sample text against Arial: wght 400 for the regular face, the average of 800 and 900 for
+   the bold one (headings are 800-900). */
 @font-face {
-  font-family: 'Syne';
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url('./fonts/syne.woff2') format('woff2');
-}
-
-/* Fallbacks with the web fonts' widths: the page paints before a phone has the fonts, so without
-   these the text rewraps and pushes the page down when they swap in (CLS 0.11-0.26 on a slow
-   connection). Values come from the font files. */
-@font-face {
-  font-family: 'Syne Fallback';
-  font-weight: 400 800;
-  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold');
-  size-adjust: 114.25%;
-  ascent-override: 80.96%;
-  descent-override: 24.07%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: 'Inter Fallback';
+  font-family: 'Hanken Fallback';
   font-weight: 400 500;
   src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto');
-  size-adjust: 106.44%;
-  ascent-override: 91.02%;
-  descent-override: 22.66%;
+  size-adjust: 100.94%;
+  ascent-override: 99.07%;
+  descent-override: 30.02%;
   line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: 'Inter Fallback';
-  font-weight: 600 800;
+  font-family: 'Hanken Fallback';
+  font-weight: 600 900;
   src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold');
-  size-adjust: 106.44%;
-  ascent-override: 91.02%;
-  descent-override: 22.66%;
+  size-adjust: 96.4%;
+  ascent-override: 103.7%;
+  descent-override: 31.4%;
   line-gap-override: 0%;
 }

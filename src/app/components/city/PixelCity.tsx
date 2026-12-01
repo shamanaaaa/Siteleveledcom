@@ -212,9 +212,9 @@ export function PixelCity({ className = "" }: { className?: string }) {
   return (
     <div className={className}>
       <div className="mb-2 flex items-center justify-between gap-3 font-pixel text-[0.8rem] uppercase tracking-wider">
-        <span className="flex items-center gap-2 text-[#9F97FF]">
-          <span className="h-2 w-2 animate-pulse bg-[#1AFF8C]" />{tr("SiteLeveled City")}</span>
-        <span className="text-[#F5F5F0]/50">{tr("Kliknite na budovu")}</span>
+        <span className="flex items-center gap-2 text-lilac">
+          <span className="h-2 w-2 animate-pulse bg-mint" />{tr("SiteLeveled City")}</span>
+        <span className="text-lilac-dim">{tr("Kliknite na budovu")}</span>
       </div>
 
       <div ref={boxRef} className="relative w-full" style={{ aspectRatio: `${CITY_W} / ${CITY_H}` }}>
@@ -264,9 +264,9 @@ export function PixelCity({ className = "" }: { className?: string }) {
                 transform: `translate(${labelShift}, -100%)`,
               }}
             >
-              <div className="whitespace-nowrap border-2 border-[#1AFF8C] bg-[#0b0b14]/95 px-2.5 py-1.5 font-pixel leading-tight shadow-[3px_3px_0_0_rgba(26,255,140,0.25)]">
-                <p className="text-[0.9rem] text-[#F5F5F0]">{tr(hoveredLabel.title)}</p>
-                <p className="text-[0.75rem] text-[#1AFF8C]">{tr(hoveredLabel.sub)}</p>
+              <div className="whitespace-nowrap border-2 border-mint bg-night/95 px-2.5 py-1.5 font-pixel leading-tight shadow-[3px_3px_0_0_rgba(133,255,235,0.25)]">
+                <p className="text-[0.9rem] text-white">{tr(hoveredLabel.title)}</p>
+                <p className="text-[0.75rem] text-mint">{tr(hoveredLabel.sub)}</p>
               </div>
             </div>
           )}
@@ -284,10 +284,10 @@ export function PixelCity({ className = "" }: { className?: string }) {
               onFocus={() => setHovered(client.id)}
               onBlur={() => setHovered(null)}
               {...hoverProps(client.id)}
-              className={`border px-3 py-1.5 font-pixel text-[0.8rem] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1AFF8C] ${
+              className={`border px-3 py-1.5 font-pixel text-[0.8rem] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint ${
                 hovered === client.id
-                  ? "border-[#1AFF8C]/60 bg-[#1AFF8C]/10 text-[#1AFF8C]"
-                  : "border-white/10 bg-white/[0.03] text-[#F5F5F0]/70"
+                  ? "border-mint/60 bg-mint/10 text-mint"
+                  : "border-night-line bg-night-2 text-lilac"
               }`}
             >
               {tr(client.name)}
@@ -300,10 +300,10 @@ export function PixelCity({ className = "" }: { className?: string }) {
           onFocus={() => setHovered(FIRST_PLOT.id)}
           onBlur={() => setHovered(null)}
           {...hoverProps(FIRST_PLOT.id)}
-          className={`border border-dashed px-3 py-1.5 font-pixel text-[0.8rem] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1AFF8C] ${
+          className={`border border-dashed px-3 py-1.5 font-pixel text-[0.8rem] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint ${
             hovered === FIRST_PLOT.id
-              ? "border-[#1AFF8C] bg-[#1AFF8C]/10 text-[#1AFF8C]"
-              : "border-[#1AFF8C]/40 text-[#1AFF8C]/80"
+              ? "border-mint bg-mint/10 text-mint"
+              : "border-mint/40 text-mint/80"
           }`}
         >{tr("+ Voľný pozemok")}</button>
       </nav>

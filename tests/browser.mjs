@@ -74,10 +74,16 @@ async function clickLink(page, href) {
 }
 async function text(page) { return page.$eval('body', el => el.innerText); }
 async function checkHomePreviewProportions(page) {
-  const previews = await page.$$eval('#portfolio img', async images => {
-    images.forEach(image => { image.loading = 'eager'; });
-    await Promise.all(images.map(image => image.decode()));
-    return Promise.all(images.map(async image => {
+  const count = await page.$$eval('#portfolio article img', images => images.length);
+  assert.equal(count, 9);
+  const previews = [];
+  for (let i = 1; i <= count; i++) {
+    // From 1024 px the list beside the panel shows one project at a time; phones show every card
+    const pick = await page.$(`#portfolio button[aria-controls="projekt-${i}"]`);
+    if (pick && await pick.isVisible()) await pick.click();
+    previews.push(await page.$eval(`#projekt-${i} img`, async image => {
+      image.loading = 'eager';
+      await image.decode();
       // naturalWidth/naturalHeight are rounded after srcset density correction.
       const bitmap = await createImageBitmap(await (await fetch(image.currentSrc)).blob());
       const naturalRatio = bitmap.width / bitmap.height;
@@ -86,8 +92,7 @@ async function checkHomePreviewProportions(page) {
       const card = image.closest('article').getBoundingClientRect();
       return { src: image.currentSrc, displayedRatio: box.width / box.height, naturalRatio, clippedByCard: box.bottom > card.bottom + 1 };
     }));
-  });
-  assert.equal(previews.length, 9);
+  }
   for (const preview of previews) {
     assert.ok(Math.abs(preview.displayedRatio - preview.naturalRatio) < 0.005, `Cropped screenshot: ${preview.src}`);
     assert.equal(preview.clippedByCard, false, `Screenshot exceeds its card: ${preview.src}`);
@@ -378,20 +383,17 @@ try {
   await page.$eval('#lead-form button[type="submit"]', el => el.click());
   await page.waitForFunction(() => document.querySelector('#lead-form [role="alert"]')?.innerText.includes('could not be sent'));
   formMode = 'success';
-  // Labels beside the proposal layers stay inside their card on narrow phones.
+  // The home page fits narrow phones, and the proposal player steps through all five parts.
   for (const width of [320, 390]) {
     const narrow = await newPage(width);
     await ready(narrow, '/en/');
-    const clipped = await narrow.$eval('[class*="@container"][class*="aspect-square"]', box => {
-      const edge = box.getBoundingClientRect().right;
-      return [...box.querySelectorAll('span.block')].filter(label => label.getBoundingClientRect().right > edge + 0.5).map(label => label.textContent);
-    });
-    assert.deepEqual(clipped, [], `Clipped labels at ${width}px`);
-    const overlapping = await narrow.$eval('[class*="@container"][class*="aspect-square"]', box => {
-      const labels = [...box.querySelectorAll('div[aria-hidden].absolute.flex')].map(label => label.getBoundingClientRect()).sort((a, b) => a.top - b.top);
-      return labels.filter((label, i) => i > 0 && label.top < labels[i - 1].bottom - 0.5).length;
-    });
-    assert.equal(overlapping, 0, `Overlapping labels at ${width}px`);
+    assert.equal(await narrow.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Home overflow at ${width}px`);
+    const parts = [];
+    for (let i = 0; i < 5; i++) {
+      parts.push(await narrow.$eval('#navrh-cast', el => el.textContent));
+      await narrow.$$eval('main button', buttons => buttons.find(button => button.textContent.trim() === 'Next').click());
+    }
+    assert.equal(new Set(parts).size, 5, `Proposal player parts at ${width}px: ${parts.join(' | ')}`);
     await narrow.close();
   }
   assert.equal((await ready(page, '/en/this-does-not-exist/')).status(), 404);

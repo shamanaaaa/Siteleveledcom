@@ -92,14 +92,14 @@ const rights = [
 function Section({ title, children }: { title: string; children: ReactNode }) {
   const { t: tr } = useI18n();
   return (
-    <section className="border-t border-white/8 py-10">
-      <h2 className="mb-5 font-heading text-[1.35rem] font-bold text-[#F5F5F0]">{tr(title)}</h2>
-      <div className="space-y-4 text-[0.95rem] leading-relaxed text-[#F5F5F0]/70">{tr(children)}</div>
+    <section className="border-t border-line py-10">
+      <h2 className="mb-5 font-heading text-[1.35rem] font-bold text-ink">{tr(title)}</h2>
+      <div className="space-y-4 text-[0.95rem] leading-relaxed text-body">{tr(children)}</div>
     </section>
   );
 }
 
-const link = "text-[#9F97FF] underline underline-offset-2 hover:text-[#F5F5F0]";
+const link = "text-blue-ink underline underline-offset-2 hover:text-ink";
 
 export function PrivacyPage() {
   const { t: tr, link: localLink, locale: language } = useI18n();
@@ -107,18 +107,18 @@ export function PrivacyPage() {
     <>
       <PageHero
         title={tr("Ochrana osobných údajov")}
-        segments={tr([{ text: "Len to, čo potrebujeme." }, { text: "Nič navyše.", className: "text-gradient-primary" }])}
+        segments={tr([{ text: "Len to, čo potrebujeme." }, { text: "Nič navyše.", className: "text-quiet" }])}
         sub={tr("Ako DOMAN s.r.o., prevádzkovateľ siteleveled.com, spracúva osobné údaje, keď navštívite web, napíšete nám alebo použijete SEO audit. Aktualizované 12. novembra 2026.")}
       />
 
       <div className="mx-auto max-w-3xl px-6 pb-32">
         <GlowCard className="mb-6 p-6 sm:p-8">
-          <p className="mb-4 text-[0.75rem] uppercase tracking-wider text-[#9F97FF]">{tr("V skratke")}</p>
+          <p className="mb-4 text-[0.75rem] uppercase tracking-wider text-blue-ink">{tr("V skratke")}</p>
           <ul className="space-y-3">
             {summary.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-[0.95rem] text-[#F5F5F0]/80">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1AFF8C]/12">
-                  <Check size={12} className="text-[#1AFF8C]" />
+              <li key={item} className="flex items-start gap-3 text-[0.95rem] text-ink-2">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint-soft">
+                  <Check size={12} className="text-teal" />
                 </span>
                 {tr(item)}
               </li>
@@ -127,7 +127,7 @@ export function PrivacyPage() {
         </GlowCard>
 
         <Section title={tr("Kto spracúva vaše údaje")}>
-          <p>{tr("Prevádzkovateľom je ")}<strong className="font-semibold text-[#F5F5F0]">{tr("DOMAN s.r.o.")}</strong>{tr(", Ulica Funduše 1165/26, 951 17 Cabaj-Čápor, IČO 47 912 383, ktorú zastupuje konateľka Mária Domanová.")}</p>
+          <p>{tr("Prevádzkovateľom je ")}<strong className="font-semibold text-ink">{tr("DOMAN s.r.o.")}</strong>{tr(", Ulica Funduše 1165/26, 951 17 Cabaj-Čápor, IČO 47 912 383, ktorú zastupuje konateľka Mária Domanová.")}</p>
           <p>{tr("S otázkami o osobných údajoch sa obráťte na")}{" "}
             <a href={localLink("mailto:info@siteleveled.com")} className={link}>{tr("info@siteleveled.com")}</a>
             {language !== "en" && <>{" "}{"alebo na"}{" "}<a href={localLink("tel:+421910803993")} className={link}>{"+421 910 803 993"}</a></>}{tr(". Zodpovednú osobu sme nevymenovali, pretože nám to právne predpisy neukladajú.")}</p>
@@ -137,7 +137,7 @@ export function PrivacyPage() {
           <div className="space-y-4">
             {activities.map((a) => (
               <GlowCard key={a.title} className="p-5 sm:p-6">
-                <h3 className="mb-3 font-heading text-[1.05rem] font-bold text-[#F5F5F0]">{tr(a.title)}</h3>
+                <h3 className="mb-3 font-heading text-[1.05rem] font-bold text-ink">{tr(a.title)}</h3>
                 <dl className="space-y-2 text-[0.9rem]">
                   {[
                     ["Údaje", a.data],
@@ -145,8 +145,8 @@ export function PrivacyPage() {
                     ["Právny základ", a.basis],
                   ].map(([term, value]) => (
                     <div key={term} className="sm:flex sm:gap-3">
-                      <dt className="shrink-0 text-[#F5F5F0]/50 sm:w-32">{tr(term)}</dt>
-                      <dd className="text-[#F5F5F0]/80">{tr(value)}</dd>
+                      <dt className="shrink-0 text-subtle sm:w-32">{tr(term)}</dt>
+                      <dd className="text-ink-2">{tr(value)}</dd>
                     </div>
                   ))}
                 </dl>
@@ -157,10 +157,10 @@ export function PrivacyPage() {
         </Section>
 
         <Section title={tr("Ako dlho údaje uchovávame")}>
-          <dl className="divide-y divide-white/8 rounded-card border border-white/8">
+          <dl className="divide-y divide-line rounded-card border border-line">
             {retention.map(([what, howLong]) => (
               <div key={what} className="gap-4 px-5 py-4 sm:flex">
-                <dt className="shrink-0 font-semibold text-[#F5F5F0] sm:w-56">{tr(what)}</dt>
+                <dt className="shrink-0 font-semibold text-ink sm:w-56">{tr(what)}</dt>
                 <dd>{tr(howLong)}</dd>
               </div>
             ))}
@@ -171,11 +171,11 @@ export function PrivacyPage() {
           <p>{tr("Údaje vidí len náš tím. Nepredávame ich a nikomu ich nedávame na marketing. Pri prevádzke nám pomáhajú títo sprostredkovatelia, ktorí s údajmi pracujú len podľa našich pokynov:")}</p>
           <ul className="list-disc space-y-2 pl-5">
             <li>
-              <strong className="font-semibold text-[#F5F5F0]">{tr("Contabo GmbH")}</strong>{tr(" (Nemecko) prevádzkuje server v Európskej únii, na ktorom beží tento web, SEO audit aj štatistika návštevnosti, a robí jeho denné zálohy.")}</li>
+              <strong className="font-semibold text-ink">{tr("Contabo GmbH")}</strong>{tr(" (Nemecko) prevádzkuje server v Európskej únii, na ktorom beží tento web, SEO audit aj štatistika návštevnosti, a robí jeho denné zálohy.")}</li>
             <li>
-              <strong className="font-semibold text-[#F5F5F0]">{tr("Google Ireland Limited")}</strong>{tr(" (Írsko) poskytuje e-mailovú službu, cez ktorú odosielame správy z formulárov aj potvrdenia o ich prijatí a prijímame bežné e-maily, a úložisko (Google Drive) pre zálohy servera.")}</li>
+              <strong className="font-semibold text-ink">{tr("Google Ireland Limited")}</strong>{tr(" (Írsko) poskytuje e-mailovú službu, cez ktorú odosielame správy z formulárov aj potvrdenia o ich prijatí a prijímame bežné e-maily, a úložisko (Google Drive) pre zálohy servera.")}</li>
             <li>
-              <strong className="font-semibold text-[#F5F5F0]">{tr("Cloudflare, Inc.")}</strong>{tr(" (USA) prevádzkuje overenie Turnstile, ktoré pri vypĺňaní formulára zisťuje, či ho posiela človek. Na to pracuje podľa našich pokynov; tie isté údaje používa aj na zlepšovanie svojej ochrany pred robotmi a za to zodpovedá sama.")}</li>
+              <strong className="font-semibold text-ink">{tr("Cloudflare, Inc.")}</strong>{tr(" (USA) prevádzkuje overenie Turnstile, ktoré pri vypĺňaní formulára zisťuje, či ho posiela človek. Na to pracuje podľa našich pokynov; tie isté údaje používa aj na zlepšovanie svojej ochrany pred robotmi a za to zodpovedá sama.")}</li>
           </ul>
           <p>{tr("Orgánom verejnej moci poskytneme údaje len vtedy, keď nám to ukladá zákon.")}</p>
         </Section>

@@ -22,14 +22,15 @@ const items = [
 export function TrustStrip() {
   const { t: tr } = useI18n();
   return (
-    <section aria-label={tr("Referencie v skratke")} className="border-y border-white/5 bg-[#0c0c12] py-7">
-      <Marquee duration={34} rowClassName="gap-12 pr-12">
+    <section aria-label={tr("Referencie v skratke")} className="mt-20 border-y border-line py-5 sm:mt-24">
+      <Marquee duration={52} rowClassName="gap-9 pr-9">
         {items.map((item) => (
-          <span key={item} className="flex items-center gap-12 whitespace-nowrap">
-            <span className="font-heading text-[0.82rem] uppercase tracking-[0.18em] text-[#F5F5F0]/50">
+          <span key={item} className="flex items-center gap-9 whitespace-nowrap">
+            {/* Domains stay lower case, the promises read as labels */}
+            <span className={`text-[0.92rem] font-bold tracking-[0.08em] text-subtle ${item.endsWith(".sk") ? "" : "uppercase"}`}>
               {tr(item)}
             </span>
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#6C63FF]/60" />
+            <span aria-hidden className="h-2 w-2 rotate-45 bg-blue" />
           </span>
         ))}
       </Marquee>

@@ -131,7 +131,7 @@ const faqs = [
 ];
 
 // Underlined, because a link inside a sentence must not rely on colour alone (tests/browser.mjs)
-const textLink = "text-[#9F97FF] underline underline-offset-2 hover:text-[#F5F5F0]";
+const textLink = "text-blue-ink underline underline-offset-2 hover:text-ink";
 
 export function RedesignPage() {
   return (
@@ -141,7 +141,7 @@ export function RedesignPage() {
         segments={[
           // Non-breaking spaces keep each line whole, so it can't change lines when the web font arrives
           { text: "Starý web.", br: true },
-          { text: "Nový život.", className: "text-gradient-primary" },
+          { text: "Nový život.", className: "text-quiet" },
         ]}
         sub="Váš starší web nahradíme novým webom na mieru. Stojí rovnako ako nový web, teda od 300 €. Návrh nového vzhľadu dostanete zadarmo do 24 hodín a zálohu neplatíte."
       >
@@ -153,24 +153,24 @@ export function RedesignPage() {
         <div className="mx-auto max-w-3xl px-6">
           <SectionHeading
             eyebrow="Kedy prerábať"
-            segments={[{ text: "Kedy sa redizajn" }, { text: "oplatí.", className: "text-gradient-primary" }]}
+            segments={[{ text: "Kedy sa redizajn" }, { text: "oplatí.", className: "text-quiet" }]}
             className="mb-8"
           />
           <AnimateIn>
-            <p className="mb-8 text-[1rem] leading-relaxed text-[#F5F5F0]/70">
+            <p className="mb-8 text-[1rem] leading-relaxed text-body">
               Prerábku zvážte, ak pri svojom webe spoznávate aspoň jednu z týchto situácií:
             </p>
             <ul className="space-y-3">
               {signs.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-[0.95rem] leading-relaxed text-[#F5F5F0]/70">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1AFF8C]/12">
-                    <Check size={12} className="text-[#1AFF8C]" />
+                <li key={item} className="flex items-start gap-3 text-[0.95rem] leading-relaxed text-body">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint-soft">
+                    <Check size={12} className="text-teal" />
                   </span>
                   {item}
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-[1rem] leading-relaxed text-[#F5F5F0]/70">
+            <p className="mt-8 text-[1rem] leading-relaxed text-body">
               Neviete, v akom stave váš web je? Zadarmo si ho skontrolujte naším nástrojom{" "}
               <Link to="/seo-audit/" className={textLink}>SEO audit</Link>: o pár minút uvidíte skóre SEO, rýchlosti a prístupnosti.
             </p>
@@ -179,19 +179,19 @@ export function RedesignPage() {
       </section>
 
       {/* What the redesign covers */}
-      <section className="bg-[#0d0d14] py-24">
+      <section className="bg-page py-24">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeading
             eyebrow="Čo urobíme"
-            segments={[{ text: "Čo je súčasťou" }, { text: "prerábky webu.", className: "text-gradient-primary" }]}
+            segments={[{ text: "Čo je súčasťou" }, { text: "prerábky webu.", className: "text-quiet" }]}
             className="mb-12"
           />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {included.map((item, i) => (
               <AnimateIn key={item.title} delay={i * 0.08} className="h-full">
                 <GlowCard className="h-full p-6 md:p-8">
-                  <h3 className="mb-2 font-heading text-[1.1rem] font-bold text-[#F5F5F0]">{item.title}</h3>
-                  <p className="text-[0.9rem] leading-relaxed text-[#F5F5F0]/60">{item.text}</p>
+                  <h3 className="mb-2 font-heading text-[1.1rem] font-bold text-ink">{item.title}</h3>
+                  <p className="text-[0.9rem] leading-relaxed text-subtle">{item.text}</p>
                 </GlowCard>
               </AnimateIn>
             ))}
@@ -204,7 +204,7 @@ export function RedesignPage() {
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeading
             eyebrow="Príklady"
-            segments={[{ text: "Dva weby," }, { text: "ktoré sme prerobili.", className: "text-gradient-primary" }]}
+            segments={[{ text: "Dva weby," }, { text: "ktoré sme prerobili.", className: "text-quiet" }]}
             sub="Oba si môžete hneď otvoriť. Slová klientiek sú z ich odporúčaní na Facebooku."
             className="mb-12"
           />
@@ -216,7 +216,7 @@ export function RedesignPage() {
             ))}
           </div>
           <p className="mt-10 text-center text-[0.95rem]">
-            <Link to="/portfolio/" className="inline-flex items-center gap-2 text-[#9F97FF] transition-colors hover:text-[#F5F5F0]">
+            <Link to="/portfolio/" className="inline-flex items-center gap-2 text-blue-ink transition-colors hover:text-ink">
               Všetky referencie <ArrowRight size={16} />
             </Link>
           </p>
@@ -224,15 +224,15 @@ export function RedesignPage() {
       </section>
 
       {/* Price */}
-      <section className="bg-[#0d0d14] py-24">
+      <section className="bg-page py-24">
         <div className="mx-auto max-w-3xl px-6">
           <SectionHeading
             eyebrow="Cena"
-            segments={[{ text: "Koľko stojí" }, { text: "redizajn webu?", className: "text-gradient-primary" }]}
+            segments={[{ text: "Koľko stojí" }, { text: "redizajn webu?", className: "text-quiet" }]}
             className="mb-8"
           />
           <AnimateIn>
-            <div className="space-y-5 text-[1rem] leading-relaxed text-[#F5F5F0]/70">
+            <div className="space-y-5 text-[1rem] leading-relaxed text-body">
               <p>
                 Prerábka stojí rovnako ako nový web. Jednoduchý web začína na 300 €, e-shop na 1 000 €. Presnú sumu uvidíte v cenovej ponuke spolu s návrhom, vopred a bez prekvapení.
               </p>
@@ -251,7 +251,7 @@ export function RedesignPage() {
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeading
             eyebrow="Postup"
-            segments={[{ text: "Ako prebieha" }, { text: "redizajn.", className: "text-gradient-primary" }]}
+            segments={[{ text: "Ako prebieha" }, { text: "redizajn.", className: "text-quiet" }]}
             className="mb-12"
           />
           <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -259,16 +259,16 @@ export function RedesignPage() {
               <li key={step.title}>
                 <AnimateIn delay={i * 0.08} className="h-full">
                   <GlowCard className="h-full p-6">
-                    <p className="mb-3 text-[0.8rem] font-semibold text-[#1AFF8C]">{step.when}</p>
-                    <h3 className="mb-2 font-heading text-[1.05rem] font-bold text-[#F5F5F0]">{step.title}</h3>
-                    <p className="text-[0.875rem] leading-relaxed text-[#F5F5F0]/60">{step.text}</p>
+                    <p className="mb-3 text-[0.8rem] font-semibold text-teal">{step.when}</p>
+                    <h3 className="mb-2 font-heading text-[1.05rem] font-bold text-ink">{step.title}</h3>
+                    <p className="text-[0.875rem] leading-relaxed text-subtle">{step.text}</p>
                   </GlowCard>
                 </AnimateIn>
               </li>
             ))}
           </ol>
           <p className="mt-10 text-center text-[0.95rem]">
-            <Link to="/proces/" className="inline-flex items-center gap-2 text-[#9F97FF] transition-colors hover:text-[#F5F5F0]">
+            <Link to="/proces/" className="inline-flex items-center gap-2 text-blue-ink transition-colors hover:text-ink">
               Celý proces spolupráce <ArrowRight size={16} />
             </Link>
           </p>
@@ -280,7 +280,7 @@ export function RedesignPage() {
         <div className="mx-auto max-w-3xl px-6">
           <SectionHeading
             eyebrow="FAQ"
-            segments={[{ text: "Časté otázky" }, { text: "o prerábke webu.", className: "text-gradient-primary" }]}
+            segments={[{ text: "Časté otázky" }, { text: "o prerábke webu.", className: "text-quiet" }]}
             className="mb-12"
           />
           <AnimateIn>

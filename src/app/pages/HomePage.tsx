@@ -4,6 +4,7 @@ import { HowItWorksSection } from "../components/sections/HowItWorksSection";
 import { IncludedSection } from "../components/sections/IncludedSection";
 import { LeadFormSection } from "../components/sections/LeadFormSection";
 import { PortfolioSection } from "../components/sections/PortfolioSection";
+import { CitySection } from "../components/sections/CitySection";
 import { WhySection } from "../components/sections/WhySection";
 import { TestimonialsSection } from "../components/sections/TestimonialsSection";
 import { BioSection } from "../components/sections/BioSection";
@@ -19,6 +20,7 @@ export function HomePage() {
       <IncludedSection />
       <LeadFormSection />
       <PortfolioSection />
+      <CitySection />
       <WhySection />
       <TestimonialsSection />
       <BioSection />

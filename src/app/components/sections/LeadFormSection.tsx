@@ -6,15 +6,17 @@ import { motion, AnimatePresence } from "motion/react";
 import { useTypedBeforeLoad } from "../../lib/useTypedBeforeLoad";
 import { trackEnquiry, type EnquiryForm } from "../../lib/analytics";
 import { useTurnstile } from "../../lib/turnstile";
-import { CheckCircle2, Send } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, Mail, Phone } from "lucide-react";
 import { AnimateIn } from "../AnimateIn";
 
 const SEND_FAILED = "Odoslanie zlyhalo. Skúste to o chvíľu znova alebo napíšte na info@siteleveled.com.";
 
 const inputClass = (error?: string) =>
-  `w-full px-4 py-3 rounded-xl bg-surface-2 border text-[#F5F5F0] placeholder:text-[#F5F5F0]/50 focus:outline-none focus:border-[#6C63FF]/60 focus:ring-2 focus:ring-[#6C63FF]/15 transition-colors text-[0.9rem] ${
-    error ? "border-red-500/50" : "border-white/8"
+  `w-full h-[52px] px-4 rounded-[14px] bg-page border text-ink placeholder:text-subtle focus:outline-none focus:border-blue focus:ring-2 focus:ring-blue/15 transition-colors text-[1rem] ${
+    error ? "border-[#C81E3A]" : "border-[#DADAE2]"
   }`;
+const labelClass = "mb-2 block text-[0.88rem] font-bold text-ink";
+const errorClass = "mt-1.5 text-[0.8rem] font-semibold text-[#C81E3A]";
 
 /** `interest` goes into the enquiry e-mail as "Záujem: …"; `form` is the label the statistics count it under */
 export function LeadFormSection({ interest, form = "uvod" }: { interest?: string; form?: EnquiryForm }) {
@@ -104,33 +106,56 @@ export function LeadFormSection({ interest, form = "uvod" }: { interest?: string
     }
   };
 
-  return (
-    <section id="formular" className="py-24 md:py-32 bg-[#0d0d14]">
-      <div className="max-w-3xl mx-auto px-6">
-        <AnimateIn className="text-center mb-12">
-          <h2 className="font-heading text-[1.75rem] sm:text-[2.25rem] md:text-[2.75rem] leading-tight mb-4">{tr("Chcete návrh")}{" "}
-            <span className="text-[#6C63FF]">{tr("zadarmo?")}</span>
-          </h2>
-          <p className="text-[1rem] text-[#F5F5F0]/50">{tr("Stačí meno, email a pár slov o vašej firme. Zvyšok doladíme spolu.")}</p>
-        </AnimateIn>
+  const promises = ["Do 24 hodín vás kontaktujeme", "Žiadny spam, žiadne záväzky", "Platíte až po spustení webu"];
 
-        <AnimateIn delay={0.1}>
-          <AnimatePresence mode="wait">
-            {!submitted ? (
-              <motion.form
-                key="form"
-                id="lead-form"
-                onSubmit={handleSubmit}
-                onFocus={turnstile.start}
-                className="relative space-y-5 overflow-hidden rounded-card border border-white/8 bg-surface-1 p-8"
-                initial={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-              >
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#6C63FF]/60 to-transparent"
-                />
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+  return (
+    <section id="formular" className="scroll-mt-20 pt-28 md:pt-36">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+        <div className="grid grid-cols-1 gap-12 rounded-[28px] border border-line bg-white px-5 py-10 sm:px-10 sm:py-14 lg:grid-cols-2 lg:gap-16 lg:p-16">
+          <AnimateIn>
+            <p className="mb-5 text-[0.8rem] font-bold uppercase tracking-[0.12em] text-body">{tr("Návrh zadarmo")}</p>
+            <h2 className="font-heading text-title font-black text-ink">{tr("Chcete návrh")} {tr("zadarmo?")}</h2>
+            <p className="mt-5 text-[1.15rem] leading-relaxed text-body">{tr("Stačí meno, email a pár slov o vašej firme. Zvyšok doladíme spolu.")}</p>
+            <ul className="mt-8 flex flex-col gap-3.5 text-[1.05rem] text-ink-2">
+              {promises.map((promise) => (
+                <li key={promise} className="flex items-center gap-3">
+                  <span className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full bg-mint-soft text-teal">
+                    <Check size={14} strokeWidth={3} />
+                  </span>
+                  {tr(promise)}
+                </li>
+              ))}
+            </ul>
+            {/* People can simply call; the English site offers email instead */}
+            <div className="mt-10 flex items-center gap-4 rounded-2xl bg-panel p-4">
+              {language === "en" ? (
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-mint"><Mail size={20} /></span>
+              ) : (
+                <img src="/profile.webp" width={600} height={899} alt="" loading="lazy" decoding="async" className="h-12 w-12 shrink-0 rounded-full object-cover object-top" />
+              )}
+              <p className="text-[0.95rem] leading-snug text-ink-2">
+                {tr("Radšej voláte? Mário zdvihne.")}
+                <br />
+                <a href={localLink("tel:+421910803993")} className="inline-flex items-center gap-1.5 font-extrabold text-ink underline-offset-4 hover:underline">
+                  {language !== "en" && <Phone size={14} />}
+                  {tr("+421 910 803 993")}
+                </a>
+              </p>
+            </div>
+          </AnimateIn>
+
+          <AnimateIn delay={0.1}>
+            <AnimatePresence mode="wait">
+              {!submitted ? (
+                <motion.form
+                  key="form"
+                  id="lead-form"
+                  onSubmit={handleSubmit}
+                  onFocus={turnstile.start}
+                  className="relative flex flex-col gap-5"
+                  initial={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                >
                   {/* Bots fill in every field; people never see or reach this one */}
                   <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
                     <input
@@ -143,7 +168,7 @@ export function LeadFormSection({ interest, form = "uvod" }: { interest?: string
                     />
                   </div>
                   <div>
-                    <label htmlFor="lead-name" className="block text-[0.8rem] text-[#F5F5F0]/50 mb-2">{tr("Meno *")}</label>
+                    <label htmlFor="lead-name" className={labelClass}>{tr("Meno *")}</label>
                     <input
                       id="lead-name"
                       name="name"
@@ -154,12 +179,10 @@ export function LeadFormSection({ interest, form = "uvod" }: { interest?: string
                       placeholder={tr("Ján Novák")}
                       className={inputClass(errors.name)}
                     />
-                    {errors.name && (
-                      <p className="text-[0.75rem] text-red-400 mt-1">{tr(errors.name)}</p>
-                    )}
+                    {errors.name && <p className={errorClass}>{tr(errors.name)}</p>}
                   </div>
                   <div>
-                    <label htmlFor="lead-email" className="block text-[0.8rem] text-[#F5F5F0]/50 mb-2">{tr("Email *")}</label>
+                    <label htmlFor="lead-email" className={labelClass}>{tr("Email *")}</label>
                     <input
                       id="lead-email"
                       name="email"
@@ -170,12 +193,10 @@ export function LeadFormSection({ interest, form = "uvod" }: { interest?: string
                       placeholder={tr("jan@firma.sk")}
                       className={inputClass(errors.email)}
                     />
-                    {errors.email && (
-                      <p className="text-[0.75rem] text-red-400 mt-1">{tr(errors.email)}</p>
-                    )}
+                    {errors.email && <p className={errorClass}>{tr(errors.email)}</p>}
                   </div>
                   <div>
-                    <label htmlFor="lead-company" className="block text-[0.8rem] text-[#F5F5F0]/50 mb-2">{tr("Firma a čomu sa venujete *")}</label>
+                    <label htmlFor="lead-company" className={labelClass}>{tr("Firma a čomu sa venujete *")}</label>
                     <input
                       id="lead-company"
                       name="company"
@@ -186,12 +207,10 @@ export function LeadFormSection({ interest, form = "uvod" }: { interest?: string
                       placeholder={tr("Napr. Kaderníctvo Anna, Nitra")}
                       className={inputClass(errors.company)}
                     />
-                    {errors.company && (
-                      <p className="text-[0.75rem] text-red-400 mt-1">{tr(errors.company)}</p>
-                    )}
+                    {errors.company && <p className={errorClass}>{tr(errors.company)}</p>}
                   </div>
                   <div>
-                    <label htmlFor="lead-web" className="block text-[0.8rem] text-[#F5F5F0]/50 mb-2">{tr("Súčasný web ")}<span className="text-[#F5F5F0]/50">{tr("(ak máte)")}</span>
+                    <label htmlFor="lead-web" className={labelClass}>{tr("Súčasný web ")}<span className="font-medium text-subtle">{tr("(ak máte)")}</span>
                     </label>
                     <input
                       id="lead-web"
@@ -205,54 +224,54 @@ export function LeadFormSection({ interest, form = "uvod" }: { interest?: string
                       className={inputClass()}
                     />
                   </div>
-                </div>
 
-                <div className="pt-2">
-                  <div ref={turnstile.box} className="mb-4 empty:hidden" />
-                  <button
-                    type="submit"
-                    disabled={!ready || isLoading}
-                    className="inline-flex items-center gap-2 px-8 py-4 bg-[#665DFA] hover:bg-[#5b53e8] disabled:opacity-60 disabled:cursor-not-allowed text-white rounded-xl transition-all duration-200 hover:shadow-[0_0_30px_rgba(108,99,255,0.3)] text-[0.95rem]"
-                  >
-                    {isLoading ? (
-                      <>
-                        <svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 00-8 8h4z" />
-                        </svg>{tr("Odosielam...")}</>
-                    ) : (
-                      <>{tr("Odoslať a získať návrh zadarmo ")}<Send size={16} /></>
+                  <div>
+                    <div ref={turnstile.box} className="mb-4 empty:hidden" />
+                    <button
+                      type="submit"
+                      disabled={!ready || isLoading}
+                      className="flex h-[60px] w-full items-center justify-center gap-3 rounded-[18px] bg-ink px-6 text-[1.05rem] font-extrabold text-white transition-colors duration-200 hover:bg-[#26104D] disabled:cursor-not-allowed disabled:opacity-60 sm:text-[1.12rem]"
+                    >
+                      {isLoading ? (
+                        <>
+                          <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
+                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 00-8 8h4z" />
+                          </svg>{tr("Odosielam...")}</>
+                      ) : (
+                        <>{tr("Odoslať a získať návrh zadarmo ")}<ArrowRight size={18} className="text-mint" /></>
+                      )}
+                    </button>
+                    {submitError && (
+                      <p role="alert" className="mt-3 text-[0.88rem] font-semibold text-[#C81E3A]">
+                        {tr(submitError)}
+                      </p>
                     )}
-                  </button>
-                  {submitError && (
-                    <p role="alert" className="mt-3 text-[0.8rem] text-red-400">
-                      {tr(submitError)}
+                    {!submitError && (
+                      <p className="mt-3 text-[0.88rem] text-subtle">{tr("Do 24 hodín vás kontaktujeme. Žiadny spam, žiadne záväzky.")}</p>
+                    )}
+                    <p className="mt-1.5 text-[0.88rem] text-subtle">{tr("Údaje použijeme len na prípravu návrhu a odpoveď vám.")}{" "}
+                      <Link to={localLink("/ochrana-osobnych-udajov/")} className="text-ink underline underline-offset-2 transition-colors hover:text-blue-ink">{tr("Ochrana osobných údajov")}</Link>
                     </p>
-                  )}
-                  {!submitError && (
-                    <p className="mt-3 text-[0.75rem] text-[#F5F5F0]/50">{tr("Do 24 hodín vás kontaktujeme. Žiadny spam, žiadne záväzky.")}</p>
-                  )}
-                  <p className="mt-2 text-[0.75rem] text-[#F5F5F0]/50">{tr("Údaje použijeme len na prípravu návrhu a odpoveď vám.")}{" "}
-                    <Link to={localLink("/ochrana-osobnych-udajov/")} className="underline transition-colors hover:text-[#9F97FF]">{tr("Ochrana osobných údajov")}</Link>
-                  </p>
-                </div>
-              </motion.form>
-            ) : (
-              <motion.div
-                key="success"
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="flex flex-col items-center justify-center py-20 text-center p-8 rounded-card border border-white/8 bg-surface-1"
-              >
-                <div className="w-16 h-16 rounded-full bg-[#1AFF8C]/10 flex items-center justify-center mb-6">
-                  <CheckCircle2 size={32} className="text-[#1AFF8C]" />
-                </div>
-                <h3 className="font-heading text-[1.5rem] text-[#F5F5F0] mb-3">{tr("Ďakujeme!")}</h3>
-                <p className="text-[0.9rem] text-[#F5F5F0]/50 max-w-sm leading-relaxed">{tr("Váš formulár bol odoslaný. Do 24 hodín sa vám ozveme s profesionálnym návrhom vašej webstránky.")}</p>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </AnimateIn>
+                  </div>
+                </motion.form>
+              ) : (
+                <motion.div
+                  key="success"
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="flex h-full flex-col items-center justify-center rounded-2xl bg-panel p-8 py-16 text-center"
+                >
+                  <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-mint-soft">
+                    <CheckCircle2 size={32} className="text-teal" />
+                  </div>
+                  <h3 className="mb-3 text-[1.6rem] font-black text-ink">{tr("Ďakujeme!")}</h3>
+                  <p className="max-w-sm text-[1rem] leading-relaxed text-body">{tr("Váš formulár bol odoslaný. Do 24 hodín sa vám ozveme s profesionálnym návrhom vašej webstránky.")}</p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </AnimateIn>
+        </div>
       </div>
     </section>
   );

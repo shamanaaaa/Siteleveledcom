@@ -9,7 +9,8 @@ export const DISMISS_KEY = "siteleveled-language-dismissed";
 function remember(locale: Locale) {
   try { localStorage.setItem(LANGUAGE_KEY, locale); } catch { /* The link still works. */ }
 }
-export function LanguageSwitch() {
+/** `dark` for the city dialog, which keeps the night panel colours */
+export function LanguageSwitch({ dark = false }: { dark?: boolean }) {
   const { locale } = useI18n();
   const location = useLocation();
   const equivalent = Boolean(routeMatch(location.pathname));
@@ -22,7 +23,7 @@ export function LanguageSwitch() {
       onClick={() => remember(target)}
       aria-current={locale === target ? "page" : undefined}
       aria-label={!equivalent && target === "en" ? "EN home – English homepage" : target === "en" ? "EN – English" : "SK – Slovenčina"}
-      className={`rounded-md px-2 py-2 focus-visible:outline-2 focus-visible:outline-[#9F97FF] ${locale === target ? "bg-[#6C63FF]/25 text-white" : "text-white/60 hover:text-white"}`}
+      className={`rounded-lg px-2 py-2 font-mono text-[0.75rem] font-bold focus-visible:outline-2 focus-visible:outline-blue ${locale === target ? (dark ? "bg-white text-ink" : "bg-ink text-white") : dark ? "text-lilac hover:text-white" : "text-subtle hover:text-ink"}`}
     >{!equivalent && target === "en" ? "EN home" : target.toUpperCase()}</Link>)}
   </nav>;
 }
@@ -47,7 +48,7 @@ export function LanguageSuggestion() {
     setDismissed(true);
     try { sessionStorage.setItem(DISMISS_KEY, "1"); } catch { /* State still dismisses it. */ }
   };
-  return <aside lang={suggested} aria-label={isEnglish ? "Language suggestion" : "Odporúčaný jazyk"} className="fixed bottom-24 left-4 right-4 z-50 mx-auto flex max-w-lg items-center gap-3 rounded-xl border border-white/20 bg-[#161322] p-4 text-sm text-white shadow-xl lg:bottom-6">
+  return <aside lang={suggested} aria-label={isEnglish ? "Language suggestion" : "Odporúčaný jazyk"} className="fixed bottom-24 left-4 right-4 z-50 mx-auto flex max-w-lg items-center gap-3 rounded-2xl border border-line bg-white p-4 text-sm text-ink shadow-[0_24px_48px_-20px_rgba(17,1,40,0.35)] lg:bottom-6">
     <Link lang={suggested} hrefLang={suggested} to={counterpart(location.pathname, suggested, location.search, location.hash)} onClick={() => { remember(suggested); setSuggested(null); }} className="flex-1 underline underline-offset-4">
       {isEnglish ? "Prefer English? Visit the English version." : "Uprednostňujete slovenčinu? Prejsť na slovenskú verziu."}
     </Link>

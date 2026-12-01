@@ -34,23 +34,23 @@ export function ReferenceCard({ project }: { project: Reference }) {
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover object-top"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0F]/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/10 to-transparent" />
         </a>
         <div className="flex flex-col justify-center p-8 md:p-10">
-          <p className="mb-2 text-[0.75rem] uppercase tracking-wider text-[#9F97FF]">{project.category}</p>
-          <h3 className="mb-4 font-heading text-[1.5rem] font-bold text-[#F5F5F0] sm:text-[1.75rem]">{project.name}</h3>
-          <p className="mb-6 text-[0.9rem] leading-relaxed text-[#F5F5F0]/60">{project.text}</p>
+          <p className="mb-2 text-[0.75rem] uppercase tracking-wider text-blue-ink">{project.category}</p>
+          <h3 className="mb-4 font-heading text-[1.5rem] font-bold text-ink sm:text-[1.75rem]">{project.name}</h3>
+          <p className="mb-6 text-[0.9rem] leading-relaxed text-subtle">{project.text}</p>
           {project.review && (
             <figure className="mb-6">
-              <blockquote className="text-[0.9rem] italic leading-relaxed text-[#F5F5F0]/75">„{project.review.text}“</blockquote>
-              <figcaption className="mt-2 text-[0.8rem] text-[#F5F5F0]/60">— {project.review.author}</figcaption>
+              <blockquote className="text-[0.9rem] italic leading-relaxed text-body">„{project.review.text}“</blockquote>
+              <figcaption className="mt-2 text-[0.8rem] text-subtle">— {project.review.author}</figcaption>
             </figure>
           )}
           <a
             href={project.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-[0.9rem] text-[#9F97FF] transition-colors hover:text-[#F5F5F0]"
+            className="inline-flex items-center gap-2 text-[0.9rem] text-blue-ink transition-colors hover:text-ink"
           >
             Pozrieť {project.name} <ExternalLink size={15} />
           </a>

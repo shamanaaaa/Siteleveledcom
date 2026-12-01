@@ -24,14 +24,14 @@ interface MagneticButtonProps {
 
 const variantClasses = {
   primary:
-    "bg-[#665DFA] text-white shadow-[0_8px_32px_rgba(108,99,255,0.35)] hover:shadow-[0_8px_44px_rgba(108,99,255,0.5)] hover:bg-[#5b53e8]",
+    "bg-ink text-white shadow-[0_18px_40px_-16px_rgba(17,1,40,0.55)] hover:bg-[#26104D]",
   ghost:
-    "border border-white/10 bg-white/[0.03] text-foreground hover:bg-white/[0.07] hover:border-border-strong",
+    "border border-line-strong bg-white text-ink hover:border-ink",
 };
 
 const sizeClasses = {
-  md: "px-6 py-3",
-  lg: "px-8 py-4 text-lg",
+  md: "min-h-[48px] px-6 py-3 rounded-[14px] text-[0.98rem]",
+  lg: "min-h-[60px] px-8 py-4 rounded-[18px] text-[1.1rem]",
 };
 
 export function MagneticButton({
@@ -75,7 +75,7 @@ export function MagneticButton({
     my.set(0);
   };
 
-  const baseClassName = `group relative inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-semibold transition-[box-shadow,background-color,border-color] duration-300 disabled:opacity-60 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  const baseClassName = `group relative inline-flex cursor-pointer items-center justify-center gap-2 font-extrabold transition-[box-shadow,background-color,border-color] duration-300 disabled:opacity-60 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
 
   const sharedProps = {
     className: baseClassName,
@@ -89,7 +89,7 @@ export function MagneticButton({
     <motion.span style={{ x: labelX, y: labelY }} className="inline-flex items-center gap-2">
       {children}
       {arrow && (
-        <ArrowRight className="h-[1.1em] w-[1.1em] transition-transform duration-300 group-hover:translate-x-1" />
+        <ArrowRight className={`h-[1.1em] w-[1.1em] transition-transform duration-300 group-hover:translate-x-1 ${variant === "primary" ? "text-mint" : "text-blue-ink"}`} />
       )}
     </motion.span>
   );
