@@ -23,6 +23,9 @@ export const SK_ONLY_ROUTES = [
   { id: "blog", module: "BlogPage", path: "/blog/" },
   { id: "nitra", module: "NitraPage", path: "/tvorba-webstranok-nitra/" },
   { id: "redizajn", module: "RedesignPage", path: "/redizajn-webu/" },
+  // The Christmas giveaway 2026 (lib/contest.ts); noindex, linked from Facebook and Instagram
+  { id: "vianoce", module: "ContestPage", path: "/vianoce/" },
+  { id: "vianocePravidla", module: "ContestRulesPage", path: "/vianoce/pravidla/" },
 ] as const;
 export type SkOnlyId = typeof SK_ONLY_ROUTES[number]["id"];
 export const normalizePath = (path: string) => `${path.replace(/\/+$/, "")}/`;

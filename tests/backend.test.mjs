@@ -22,7 +22,7 @@ fs.writeFileSync(path.join(fixtures, doneId, 'report/ci-result.json'), JSON.stri
 const dns = require('node:dns').promises;
 const lookup = dns.lookup;
 dns.lookup = async () => [{ address: '93.184.216.34', family: 4 }];
-const { app, FORMS, buildConfirmationEmail } = require('../server/index.js');
+const { app, FORMS, CONTEST_END, buildConfirmationEmail } = require('../server/index.js');
 const { publicError } = require('../server/publicErrors.js');
 const formGuard = require('../server/formGuard.js');
 let server, base;
@@ -64,6 +64,59 @@ test('invalid locale and form validation return stable codes, without email', as
   const invalid = await post('/api/navrh', { locale: 'en', name: 'Alex', company: 'Test', email: 'bad' });
   assert.equal((await invalid.json()).error, 'Enter a valid email address.');
   assert.equal(sent.length, 0);
+});
+test('giveaway entries need the project, the reason, a profile and consent, and close after the deadline', async () => {
+  const entry = {
+    source: 'sutaz', locale: 'sk', name: 'Jana Nová', email: 'jana@example.test', company: 'Kaviareň U Mlyna',
+    about: 'Kaviareň v Nitre', goal: 'Redizajn webu', hasWeb: 'ano', webUrl: 'https://example.test',
+    notes: 'Starý web <nefunguje> na mobile.', socialMedia: 'Jana Nová', consent: true, elapsed: 30000,
+  };
+  const now = Date.now;
+  try {
+    Date.now = () => CONTEST_END - 1000;
+    for (const missing of ['about', 'goal', 'notes', 'socialMedia']) {
+      sent.length = 0;
+      formGuard.reset();
+      const response = await post('/api/navrh', { ...entry, [missing]: '' });
+      assert.equal(response.status, 400, missing);
+      assert.equal((await response.json()).code, 'REQUIRED_FIELDS');
+    }
+    assert.equal((await post('/api/navrh', { ...entry, consent: 'yes' })).status, 400);
+    // The other forms don't need any of these
+    formGuard.reset();
+    assert.equal((await post('/api/navrh', { ...entry, source: undefined, about: '', goal: '', notes: '', socialMedia: '', consent: undefined })).status, 200);
+
+    sent.length = 0;
+    formGuard.reset();
+    // Even from the English site the entrant gets the Slovak confirmation: the giveaway runs in Slovak
+    const accepted = await post('/api/navrh', { ...entry, locale: 'en' });
+    assert.equal(accepted.status, 200);
+    assert.equal(sent.length, 2);
+    assert.match(sent[0].subject, /^Súťaž – Jana Nová \(Kaviareň U Mlyna\)$/);
+    assert.match(sent[0].html, /Nová prihláška do vianočnej súťaže/);
+    assert.match(sent[0].html, /Prečo práve oni:<br>Starý web &lt;nefunguje&gt; na mobile\./);
+    assert.match(sent[0].html, /Redizajn webu/);
+    assert.match(sent[0].html, /Kaviareň v Nitre/);
+    assert.equal(sent[1].subject, 'Ste vo vianočnej súťaži – siteleveled.com');
+    assert.match(sent[1].html, /<html lang="sk">/);
+    assert.match(sent[1].html, /21\. decembra/);
+    assert.match(sent[1].html, /zľavu 20 %/);
+
+    sent.length = 0;
+    formGuard.reset();
+    Date.now = () => CONTEST_END + 1000;
+    const late = await post('/api/navrh', entry);
+    assert.equal(late.status, 400);
+    const json = await late.json();
+    assert.equal(json.code, 'CONTEST_CLOSED');
+    assert.match(json.error, /20\. decembra/);
+    assert.equal(sent.length, 0);
+    // Ordinary enquiries carry on after the giveaway
+    assert.equal((await post('/api/navrh', { ...entry, source: undefined })).status, 200);
+  } finally {
+    Date.now = now;
+    formGuard.reset();
+  }
 });
 test('bots get a silent success when sent too fast, nothing is emailed', async () => {
   const warn = console.warn;

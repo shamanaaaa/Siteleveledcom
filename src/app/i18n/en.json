@@ -716,7 +716,7 @@
   "Odosielam…": "Sending…",
   "Web": "Website",
   "Audit": "Audit",
-  "Ako DOMAN s.r.o., prevádzkovateľ siteleveled.com, spracúva osobné údaje, keď navštívite web, napíšete nám alebo použijete SEO audit. Aktualizované 12. novembra 2026.": "How DOMAN s.r.o., operator of siteleveled.com, processes personal data when you visit the website, contact us or use the SEO audit. Updated November 12, 2026.",
+  "Ako DOMAN s.r.o., prevádzkovateľ siteleveled.com, spracúva osobné údaje, keď navštívite web, napíšete nám, použijete SEO audit alebo sa zapojíte do súťaže. Aktualizované 1. decembra 2026.": "How DOMAN s.r.o., operator of siteleveled.com, processes personal data when you visit the website, contact us, use the SEO audit or enter a giveaway. Updated December 1, 2026.",
   "+421 910 803 993": "info@siteleveled.com",
   "+421 910 803 993 (Mário Doman, vývojár)": "info@siteleveled.com (Mário Doman, developer)",
   "Fotografi": "Photographers",
@@ -848,5 +848,11 @@
   "Časté otázky,": "Common questions,",
   "jasné odpovede.": "clear answers.",
   "SiteLeveled, úvodná stránka": "SiteLeveled home",
-  "Firma": "Company"
+  "Firma": "Company",
+  "Vianočná súťaž": "Christmas giveaway",
+  "meno, e-mail, profil na Facebooku alebo Instagrame, názov a popis projektu, adresa súčasného webu (nepovinné) a to, prečo by mal vyhrať práve váš projekt": "name, email, Facebook or Instagram profile, project name and description, current website address (optional) and why your project should win",
+  "zorganizovať súťaž, overiť splnenie podmienok, vybrať, vyhlásiť a kontaktovať výhercu a odpovedať účastníkom. Meno alebo názov projektu výhercu zverejníme": "to run the giveaway, check the entry conditions, choose, announce and contact the winner, and reply to entrants. We publish the winner's name or project name",
+  "účasť v súťaži podľa pravidiel, ktoré prijímate odoslaním prihlášky (čl. 6 ods. 1 písm. b) GDPR)": "taking part in the giveaway under its rules, which you accept by sending your entry (Art. 6(1)(b) GDPR)",
+  "Prihláška do súťaže": "Giveaway entries",
+  "rovnako ako dopyt: 12 mesiacov od poslednej komunikácie, potom ju vymažeme": "like inquiries: 12 months from the last contact, then deleted"
 }

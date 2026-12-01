@@ -53,7 +53,12 @@ const link = (url) =>
     ? `<a href="${escapeHtml(url)}" style="color:#6C63FF;">${escapeHtml(url)}</a>`
     : escapeHtml(url);
 
-// The home page's free-proposal form (default) and the general /kontakt form share /api/navrh
+// The Christmas giveaway (src/app/lib/contest.ts holds the same deadline for the pages):
+// entries close on Sunday 20 December 2026 at midnight, Slovak time
+const CONTEST_END = Date.parse("2026-12-20T23:59:59+01:00");
+
+// The home page's free-proposal form (default), the general /kontakt form and the giveaway's entry
+// form on /vianoce/ share /api/navrh
 const FORMS = {
   navrh: {
     adminHeading: "Nový dopyt o návrh webu",
@@ -70,6 +75,17 @@ const FORMS = {
     clientSubject: "Dostali sme vašu správu – siteleveled.com",
     received: "Vašu správu sme dostali.",
     promise: `Ozveme sa vám do <strong style="color:#6C63FF;">24 hodín</strong> v pracovný deň.`,
+  },
+  sutaz: {
+    adminHeading: "Nová prihláška do vianočnej súťaže",
+    adminSubject: "Súťaž",
+    replySubject: "Re: Vianočná súťaž",
+    clientSubject: "Ste vo vianočnej súťaži – siteleveled.com",
+    received: "Vaša prihláška do vianočnej súťaže je v hre.",
+    promise: `Výhercu vyhlásime v pondelok <strong style="color:#6C63FF;">21. decembra</strong> na Facebooku a Instagrame SiteLeveled.
+      Nezabudnite sledovať SiteLeveled, verejne zdieľať súťažný príspevok a okomentovať ho. Na Facebooku môžete do komentára vložiť svoju pohľadnicu.<br><br>
+      Ako účastník máte <strong style="color:#6C63FF;">zľavu 20 %</strong> na nový web alebo redizajn, ak si ho objednáte do 20. decembra.
+      Výhercu kontaktujeme len e-mailom alebo zo stránky SiteLeveled a nikdy od vás nebudeme pýtať platbu ani údaje z karty.`,
   },
 };
 
@@ -206,14 +222,18 @@ app.post("/api/navrh", async (req, res) => {
     goal, goalOther, style, colors,
     inspiration, socialMedia, notes,
     source,
-    website, elapsed, turnstile,
+    website, elapsed, turnstile, consent,
     locale = "sk",
   } = req.body || {};
   if (locale !== "sk" && locale !== "en") return res.status(400).json({ error: "INVALID_LOCALE" });
-  const form = source === "kontakt" ? FORMS.kontakt : FORMS.navrh;
+  const contest = source === "sutaz";
+  const form = source === "kontakt" ? FORMS.kontakt : contest ? FORMS.sutaz : FORMS.navrh;
+  if (contest && Date.now() > CONTEST_END) return res.status(400).json({ error: "CONTEST_CLOSED" });
 
-  // Basic validation
-  if (![name, email, company].every(value => typeof value === "string" && value.trim())) {
+  // Basic validation; a giveaway entry also needs what the owner picks the winner by, the profile
+  // that shows the conditions were met, and agreement to the rules
+  const required = contest ? [name, email, company, about, goal, notes, socialMedia] : [name, email, company];
+  if (!required.every(value => typeof value === "string" && value.trim()) || (contest && consent !== true)) {
     return res.status(400).json({ error: "Chýbajú povinné polia." });
   }
   // A dot may not start or end the part before @, or follow another dot
@@ -243,7 +263,11 @@ app.post("/api/navrh", async (req, res) => {
 
   try {
     const transporter = app.locals.mailTransport || createTransporter();
-    const data = { locale, name, email, company, about, hasWeb, webUrl, goal, goalOther, style, colors, inspiration, socialMedia, notes, spamReasons: check.reasons };
+    const data = {
+      locale, name, email, company, about, hasWeb, webUrl, goal, goalOther, style, colors, inspiration, socialMedia,
+      notes: contest ? `Prečo práve oni:\n${notes}` : notes,
+      spamReasons: check.reasons,
+    };
 
     // 1. Email to site owner
     await transporter.sendMail({
@@ -259,15 +283,16 @@ app.post("/api/navrh", async (req, res) => {
     if (!suspect) await transporter.sendMail({
       from: `"SiteLeveled" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
       to: email,
-      subject: locale === "en" ? (source === "kontakt" ? "We received your message – SiteLeveled" : "We received your design brief – SiteLeveled") : form.clientSubject,
-      html: buildConfirmationEmail(name, form, locale),
+      // The giveaway runs in Slovak only
+      subject: locale === "en" && !contest ? (source === "kontakt" ? "We received your message – SiteLeveled" : "We received your design brief – SiteLeveled") : form.clientSubject,
+      html: buildConfirmationEmail(name, form, contest ? "sk" : locale),
     });
 
     res.json({ ok: true });
   } catch (err) {
     // No form fields in the log: the visitor sees the error and can resend, and journald keeps
     // logs longer than the privacy policy allows for enquiries
-    console.error(`Email send error (${source === "kontakt" ? "kontakt" : "navrh"} form):`, err);
+    console.error(`Email send error (${source === "kontakt" || contest ? source : "navrh"} form):`, err);
     console.error("SMTP config:", {
       host: process.env.SMTP_HOST,
       port: process.env.SMTP_PORT,
@@ -323,4 +348,4 @@ if (require.main === module) app.listen(PORT, () => {
   }
 });
 
-module.exports = { app, FORMS, buildAdminEmail, buildConfirmationEmail };
+module.exports = { app, FORMS, CONTEST_END, buildAdminEmail, buildConfirmationEmail };

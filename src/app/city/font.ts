@@ -53,6 +53,13 @@ const GLYPHS: Record<string, readonly string[]> = {
   "+": [".....", "..#..", "..#..", "#####", "..#..", "..#..", "....."],
   ">": ["....", "#...", ".#..", "..#.", ".#..", "#...", "...."],
   "·": [".", ".", ".", "#", ".", ".", "."],
+  // For names people type into the Christmas postcard (city/postcard.ts)
+  "€": ["..###", ".#...", "####.", ".#...", "####.", ".#...", "..###"],
+  "&": [".##..", "#..#.", "#.#..", ".#...", "#.#.#", "#..#.", ".##.#"],
+  "(": [".#", "#.", "#.", "#.", "#.", "#.", ".#"],
+  ")": ["#.", ".#", ".#", ".#", ".#", ".#", "#."],
+  "@": [".###.", "#...#", "#.###", "#.#.#", "#.###", "#....", ".####"],
+  '"': ["#.#", "#.#", "...", "...", "...", "...", "..."],
   " ": ["...", "...", "...", "...", "...", "...", "..."],
 };
 
@@ -82,6 +89,10 @@ const COMPOSED: Record<string, readonly [string, Accent]> = {
   Ú: ["U", "acute"],
   Ý: ["Y", "acute"],
   Ž: ["Z", "caron"],
+  Ö: ["O", "umlaut"],
+  Ü: ["U", "umlaut"],
+  Ě: ["E", "caron"],
+  Ř: ["R", "caron"],
 };
 
 /* Ľ carries its caron as an apostrophe beside the stem, like the printed letter. */
@@ -96,6 +107,21 @@ function glyphFor(ch: string): { rows: readonly string[]; accent?: Accent } {
   const composed = COMPOSED[ch];
   if (composed) return { rows: GLYPHS[composed[0]], accent: composed[1] };
   return { rows: GLYPHS[ch] ?? GLYPHS["?"] };
+}
+
+const drawable = (ch: string) => ch === "Ľ" || ch in COMPOSED || ch in GLYPHS;
+
+/**
+ * Text a visitor typed, reduced to what the font can draw: upper case, curly quotes made straight,
+ * other accented letters without their accent (Ů → U), anything else left out.
+ */
+export function printable(text: string) {
+  let out = "";
+  for (const raw of text.toLocaleUpperCase("sk").replace(/[„“”]/g, '"').replace(/[‘’‚]/g, "'").replace(/[–—]/g, "-")) {
+    const ch = drawable(raw) ? raw : raw.normalize("NFD")[0];
+    if (drawable(ch)) out += ch;
+  }
+  return out.replace(/\s+/g, " ").trim();
 }
 
 export function textWidth(text: string, scale = 1) {

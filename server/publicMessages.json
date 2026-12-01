@@ -102,5 +102,9 @@
   "PUBLIC_ERROR": {
     "sk": "Požiadavku sa nepodarilo dokončiť. Skúste to znova.",
     "en": "The request could not be completed. Please try again."
+  },
+  "CONTEST_CLOSED": {
+    "sk": "Súťaž sa skončila 20. decembra o polnoci, prihlášky už neprijímame. Ďakujeme za záujem!",
+    "en": "The giveaway closed on 20 December at midnight and no longer accepts entries."
   }
 }

@@ -232,6 +232,31 @@ const TREE: Sprite = [
 ];
 const TREE_GREEN = { H: "#7be3a4", h: "#45b878", g: "#2b8a55", d: "#1b5e3b", t: "#5a3b2e" };
 const TREE_BLOSSOM = { H: "#ffe0f0", h: "#ffa6d3", g: "#d9679f", d: "#9c3f70", t: "#5a3b2e" };
+// December: snow settles on the crowns (the lit side), the shaded side stays green
+const TREE_SNOW = { H: "#ffffff", h: "#e4e8f7", g: "#2b8a55", d: "#1b5e3b", t: "#5a3b2e" };
+
+/** The plaza's Christmas tree; o/O are bulbs that blink in turns, s the star. */
+const FIR: Sprite = [
+  "......s......",
+  ".....sSs.....",
+  "......s......",
+  ".....gwg.....",
+  "....ggwGg....",
+  "...gogggOg...",
+  "....gGggg....",
+  "...gwggoGg...",
+  "..gggOgggwg..",
+  "....ggwgg....",
+  "...gGgggogg..",
+  "..goggwggGgg.",
+  ".gggGgggOggwg",
+  "...ggOggwgg..",
+  "..gwgggGgogg.",
+  ".gGggogggggOg",
+  "gggwgggOgggwg",
+  ".....ttt.....",
+  ".....ttt.....",
+];
 
 const LAMP: Sprite = [".l.", "lLl", ".p.", ".p.", ".p.", ".p.", ".p.", ".p.", "ppp"];
 const LAMP_PAL = { l: "#ffe9a8", L: "#ffffff", p: "#5a5a80" };
@@ -711,10 +736,83 @@ const LAMPS: readonly Lot[] = [
   { gx: 7 + 1 / 6, gy: 9.5 },
 ];
 
-function drawTree(s: Surface, lot: Lot) {
+function drawTree(s: Surface, lot: Lot, snow = false) {
   const [x, y] = iso(lot.gx + 0.5, lot.gy + 0.5);
   const blossom = hash(lot.gx, lot.gy, 7) > 0.72;
-  sprite(s, TREE, x - 4, y - 8, blossom ? TREE_BLOSSOM : TREE_GREEN);
+  sprite(s, TREE, x - 4, y - 8, snow ? TREE_SNOW : blossom ? TREE_BLOSSOM : TREE_GREEN);
+}
+
+/** Where the Christmas tree stands in December: on the lawn in front of the house, near the present */
+const FIR_LOT: Lot = { gx: 4, gy: 10 };
+
+function drawFir(s: Surface, t: number) {
+  const [x, y] = iso(FIR_LOT.gx + 0.5, FIR_LOT.gy + 0.5);
+  const on = Math.floor(t / 600) % 2 === 0;
+  sprite(s, FIR, x - 6, y - 17, {
+    s: GOLD,
+    S: "#fff7c0",
+    g: "#1f7a4a",
+    G: "#3fae6c",
+    w: "#ffffff",
+    t: "#5a3b2e",
+    o: on ? "#ff5a6e" : "#ffe9a8",
+    O: on ? "#ffe9a8" : "#7dd8ff",
+  });
+}
+
+/* ── The Christmas present on a free lot ─────────────────── */
+
+const GIFT_H = 13;
+const GIFT_BOX = { top: "#ef5350", left: "#c62a35", right: "#8e1c27" };
+const RIBBON = { top: "#ffe27a", left: "#f2c230", right: "#b88e1c" };
+const BOW: Sprite = ["yy...yy", "yYy.yYy", ".yyyyy.", "..y.y.."];
+
+function drawGift(s: Surface, lot: Lot, t: number, active: boolean) {
+  const b = box(lot.gx + 0.5, lot.gy + 0.5, 1, 1, 0, GIFT_H);
+  paintBox(s, b, GIFT_BOX);
+  // Ribbon: a cross over the lid and a band down the middle of each side
+  const mid = (p: Pt, q: Pt): Pt => [Math.round((p[0] + q[0]) / 2), Math.round((p[1] + q[1]) / 2)];
+  line(s, ...mid(b.A, b.D), ...mid(b.B, b.C), RIBBON.top);
+  line(s, ...mid(b.A, b.B), ...mid(b.D, b.C), RIBBON.top);
+  const [lx, ly] = mid(b.D, b.C);
+  s.fill(lx, ly + 1, 1, GIFT_H - 1, RIBBON.left);
+  s.fill(lx - 1, ly + 1, 1, GIFT_H - 1, RIBBON.left);
+  const [rx, ry] = mid(b.C, b.B);
+  s.fill(rx, ry + 1, 1, GIFT_H - 1, RIBBON.right);
+  s.fill(rx + 1, ry + 1, 1, GIFT_H - 1, RIBBON.right);
+  rim(s, b, active ? NEON : "#ff9a9a");
+  // The bow bobs a little so the eye finds it
+  const [cx, cy] = iso(lot.gx + 1, lot.gy + 1, GIFT_H);
+  const bob = Math.floor(t / 400) % 2;
+  sprite(s, BOW, cx - 3, cy - 4 - bob, { y: GOLD, Y: "#fff7c0" });
+  // Twinkles around it, one at a time
+  const k = Math.floor(t / 300) % 4;
+  const [sx, sy] = [
+    [cx - 16, cy - 2],
+    [cx + 15, cy + 1],
+    [cx - 9, cy - 12],
+    [cx + 10, cy - 10],
+  ][k];
+  s.fill(sx, sy, 1, 1, "#ffffff");
+  s.fill(sx - 1, sy, 3, 1, "#fff7c0");
+  s.fill(sx, sy - 1, 1, 3, "#fff7c0");
+  s.fill(sx, sy, 1, 1, "#ffffff");
+}
+
+/* ── Snow ─────────────────────────────────────────────────── */
+
+const FLAKES = 90;
+
+/** Falling snow over the whole picture; each flake drifts sideways a little. */
+function drawSnowfall(s: Surface, t: number) {
+  for (let i = 0; i < FLAKES; i++) {
+    const speed = 9 + hash(i, 11) * 14;
+    const y = Math.floor((hash(i, 12) * (CITY_H + 20) + (t / 1000) * speed) % (CITY_H + 20)) - 10;
+    const x = Math.floor(hash(i, 13) * CITY_W + Math.sin(t / 900 + i) * 2);
+    const near = hash(i, 14) > 0.75;
+    s.fill(x, y, 1, 1, near ? "#ffffff" : "#b9c0e6");
+    if (near && hash(i, 15) > 0.5) s.fill(x + 1, y, 1, 1, "#d9def5");
+  }
 }
 
 function drawLamp(s: Surface, lot: Lot) {
@@ -782,7 +880,19 @@ export interface CityState {
   /** Time since the intro started in ms; Infinity once the city stands */
   intro: number;
   hovered: string | null;
+  /** December decorations; the stills and share images leave it out */
+  season?: Season;
 }
+
+export interface Season {
+  /** Snow on the ground and trees, snowflakes falling, a Christmas tree on the plaza */
+  snow: boolean;
+  /** The free lot GIFT_PLOT holds a present that opens the Christmas giveaway (Slovak site only) */
+  gift: boolean;
+}
+
+/** Which free lot holds the Christmas present: the one closest to the viewer. */
+export const GIFT_PLOT = "plot-2";
 
 interface CityObject {
   key: number;
@@ -838,6 +948,7 @@ const STATIC_OBJECTS: CityObject[] = [
       draw: (s, st) => {
         if (st.intro < INTRO_MS - 300 + i * 120) return;
         const active = st.hovered === `plot-${i + 1}`;
+        if (st.season?.gift && `plot-${i + 1}` === GIFT_PLOT) return drawGift(s, lot, st.t, active);
         if (active) drawGhost(s, lot, st.t);
         drawLotSign(s, lot, active, st.t + i * 700, st.locale);
       },
@@ -847,10 +958,16 @@ const STATIC_OBJECTS: CityObject[] = [
     (lot): CityObject => ({
       key: lot.gx + lot.gy + 1,
       draw: (s, st) => {
-        if (st.intro > 120 + (lot.gx + lot.gy) * 60) drawTree(s, lot);
+        if (st.intro > 120 + (lot.gx + lot.gy) * 60) drawTree(s, lot, st.season?.snow);
       },
     }),
   ),
+  {
+    key: FIR_LOT.gx + FIR_LOT.gy + 1,
+    draw: (s, st) => {
+      if (st.season?.snow && st.intro > 900) drawFir(s, st.t);
+    },
+  },
   ...LAMPS.map(
     (lot): CityObject => ({
       key: lot.gx + lot.gy,
@@ -893,7 +1010,7 @@ function dither(s: Surface, cx: number, cy: number, rx: number, ry: number, colo
   }
 }
 
-export function drawGround(s: Surface) {
+export function drawGround(s: Surface, snow = false) {
   const L = iso(0, GRID);
   const F = iso(GRID, GRID);
   const R = iso(GRID, 0);
@@ -913,12 +1030,13 @@ export function drawGround(s: Surface) {
   // Tiles
   for (let gx = 0; gx < GRID; gx++) {
     for (let gy = 0; gy < GRID; gy++) {
-      const colors = GROUND_COLOR[groundKind(gx, gy)];
+      const colors = (snow ? SNOW_GROUND : GROUND_COLOR)[groundKind(gx, gy)];
       fillPoly(s, [iso(gx, gy), iso(gx + 1, gy), iso(gx + 1, gy + 1), iso(gx, gy + 1)], colors[(gx + gy) % 2]);
     }
   }
-  line(s, L[0], L[1], F[0], F[1], G.rimTop);
-  line(s, F[0], F[1], R[0], R[1], G.rimTop);
+  if (snow) snowSpecks(s);
+  line(s, L[0], L[1], F[0], F[1], snow ? "#e4e8f7" : G.rimTop);
+  line(s, F[0], F[1], R[0], R[1], snow ? "#e4e8f7" : G.rimTop);
 
   // Road markings: curbs along both roads, dashed centre lines, a zebra crossing
   for (const [from, to] of [
@@ -977,6 +1095,29 @@ export function drawGround(s: Surface) {
   }
 }
 
+/** Snow lying on the tiles: grass and earth white, paving dusted, the roads cleared. */
+const SNOW_GROUND: Record<GroundKind, [string, string]> = {
+  road: [G.road, G.road],
+  grass: ["#dfe4f5", "#d6dcf0"],
+  yard: ["#c3c9e3", "#c3c9e3"],
+  plaza: ["#a9afcf", "#a2a8c9"],
+  dirt: ["#cfd4ec", "#cfd4ec"],
+};
+
+/** Specks of what lies under the snow, so the white doesn't read as flat paper */
+function snowSpecks(s: Surface) {
+  for (let gx = 0; gx < GRID; gx++) {
+    for (let gy = 0; gy < GRID; gy++) {
+      const kind = groundKind(gx, gy);
+      if (kind === "road") continue;
+      for (let i = 0; i < 5; i++) {
+        const p = iso(gx + 0.15 + hash(gx, gy, i + 30) * 0.7, gy + 0.15 + hash(gy, gx, i + 40) * 0.7);
+        s.fill(Math.round(p[0]), Math.round(p[1]), 1, 1, i < 2 ? "#ffffff" : GROUND_COLOR[kind][0]);
+      }
+    }
+  }
+}
+
 /* ── Frame ───────────────────────────────────────────────── */
 
 /** Draw everything above the ground for one frame (depth-sorted painter's algorithm). */
@@ -998,6 +1139,7 @@ export function drawCity(s: Surface, st: CityState) {
     const bob = Math.round(Math.sin(st.t / 180) * 1.5);
     sprite(s, ARROW, spot.anchor[0] - 3, spot.anchor[1] - 8 + bob, ARROW_PAL);
   }
+  if (st.season?.snow) drawSnowfall(s, st.t);
 }
 
 /* ── Hotspots (click areas) ──────────────────────────────── */
@@ -1050,3 +1192,11 @@ export const HOTSPOTS: readonly Hotspot[] = [
     );
   }),
 ].sort((a, b) => a.key - b.key);
+
+/** The bobbing arrow over one hotspot, without the hover outline (the Christmas postcard). */
+export function drawMarker(s: Surface, id: string, t: number) {
+  const spot = HOTSPOTS.find((h) => h.id === id);
+  if (!spot) return;
+  const bob = Math.round(Math.sin(t / 180) * 1.5);
+  sprite(s, ARROW, spot.anchor[0] - 3, spot.anchor[1] - 8 + bob, ARROW_PAL);
+}

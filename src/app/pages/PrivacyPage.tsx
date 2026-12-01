@@ -30,6 +30,13 @@ const activities: { title: string; data: string; purpose: string; basis: string 
     basis: "opatrenia pred uzavretím zmluvy na vašu žiadosť (čl. 6 ods. 1 písm. b) GDPR)",
   },
   {
+    // The Christmas giveaway 2026 (/vianoce/, its rules at /vianoce/pravidla/)
+    title: "Vianočná súťaž",
+    data: "meno, e-mail, profil na Facebooku alebo Instagrame, názov a popis projektu, adresa súčasného webu (nepovinné) a to, prečo by mal vyhrať práve váš projekt",
+    purpose: "zorganizovať súťaž, overiť splnenie podmienok, vybrať, vyhlásiť a kontaktovať výhercu a odpovedať účastníkom. Meno alebo názov projektu výhercu zverejníme",
+    basis: "účasť v súťaži podľa pravidiel, ktoré prijímate odoslaním prihlášky (čl. 6 ods. 1 písm. b) GDPR)",
+  },
+  {
     title: "Ochrana formulárov pred robotmi",
     data: "IP adresa a technické údaje o prehliadači a spojení, ktoré pri overení vyhodnotí Cloudflare; my dostaneme len výsledok overenia",
     purpose: "rozlíšiť ľudí od robotov, aby cez formuláre nechodil spam. Overenie sa spustí, až keď začnete vypĺňať formulár",
@@ -73,6 +80,7 @@ const activities: { title: string; data: string; purpose: string; basis: string 
 
 const retention = [
   ["Dopyt, z ktorého nebola spolupráca", "12 mesiacov od poslednej komunikácie, potom ho vymažeme"],
+  ["Prihláška do súťaže", "rovnako ako dopyt: 12 mesiacov od poslednej komunikácie, potom ju vymažeme"],
   ["Klienti", "počas spolupráce; účtovné doklady 10 rokov podľa zákona č. 431/2002 Z. z. o účtovníctve"],
   ["SEO audit", "výsledky 30 dní, potom sa automaticky vymažú; IP adresa pre denný limit zostáva len v pamäti servera, najviac 24 hodín"],
   ["Štatistika návštevnosti", "2 roky, potom ju automaticky vymažeme"],
@@ -108,7 +116,7 @@ export function PrivacyPage() {
       <PageHero
         title={tr("Ochrana osobných údajov")}
         segments={tr([{ text: "Len to, čo potrebujeme." }, { text: "Nič navyše.", className: "text-quiet" }])}
-        sub={tr("Ako DOMAN s.r.o., prevádzkovateľ siteleveled.com, spracúva osobné údaje, keď navštívite web, napíšete nám alebo použijete SEO audit. Aktualizované 12. novembra 2026.")}
+        sub={tr("Ako DOMAN s.r.o., prevádzkovateľ siteleveled.com, spracúva osobné údaje, keď navštívite web, napíšete nám, použijete SEO audit alebo sa zapojíte do súťaže. Aktualizované 1. decembra 2026.")}
       />
 
       <div className="mx-auto max-w-3xl px-6 pb-32">

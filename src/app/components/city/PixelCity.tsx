@@ -8,6 +8,7 @@ import { canvasSurface } from "../../city/pixel";
 import {
   CITY_H,
   CITY_W,
+  GIFT_PLOT,
   HOTSPOTS,
   INTRO_MS,
   STILL_T,
@@ -16,7 +17,9 @@ import {
   drawGround,
   type BuildPhase,
   type Hotspot,
+  type Season,
 } from "../../city/render";
+import { isContestOpen, isSnowSeason } from "../../lib/contest";
 import type { PanelTarget } from "./CityPanel";
 
 const CityPanel = lazy(() => import("./CityPanel").then((m) => ({ default: m.CityPanel })));
@@ -51,7 +54,8 @@ const AREAS = HOTSPOTS.map((spot) => {
 
 const FIRST_PLOT = HOTSPOTS.find((spot) => spot.kind === "plot")!;
 
-function label(spot: Hotspot, phase: BuildPhase) {
+function label(spot: Hotspot, phase: BuildPhase, season: Season | null) {
+  if (season?.gift && spot.id === GIFT_PLOT) return { title: "Vianočný darček", sub: "Vyhrajte tu web za 300 €" };
   if (spot.kind === "client") {
     const client = findClient(spot.id)!;
     return { title: client.name, sub: client.category };
@@ -83,6 +87,12 @@ export function PixelCity({ className = "" }: { className?: string }) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [phase, setPhase] = useState<BuildPhase>("finished");
   const [open, setOpen] = useState<PanelTarget | null>(null);
+  // Set after mount from the visitor's clock, so the pre-rendered page and the first render agree
+  const [season, setSeason] = useState<Season | null>(null);
+
+  useEffect(() => {
+    setSeason({ snow: isSnowSeason(), gift: language === "sk" && isContestOpen() });
+  }, [language]);
 
   // A shared link /mesto/<id>/ opens that client's building
   useEffect(() => {
@@ -118,12 +128,12 @@ export function PixelCity({ className = "" }: { className?: string }) {
     ground.width = CITY_W;
     ground.height = CITY_H;
     const groundCtx = ground.getContext("2d");
-    if (groundCtx) drawGround(canvasSurface(groundCtx));
+    if (groundCtx) drawGround(canvasSurface(groundCtx), season?.snow);
     const surface = canvasSurface(ctx);
     const paint = (t: number, intro: number) => {
       ctx.clearRect(0, 0, CITY_W, CITY_H);
       ctx.drawImage(ground, 0, 0);
-      drawCity(surface, { locale: language, t, intro, hovered: hoveredRef.current });
+      drawCity(surface, { locale: language, t, intro, hovered: hoveredRef.current, season: season ?? undefined });
     };
 
     if (reducedMotion) {
@@ -171,14 +181,14 @@ export function PixelCity({ className = "" }: { className?: string }) {
       observer.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [reducedMotion, language]);
+  }, [reducedMotion, language, season]);
 
   const openSpot = (spot: Hotspot) => {
     if (spot.kind === "client") {
       setOpen({ kind: "client", id: spot.id });
       navigate(pathFor("cityClient", language, spot.id) + location.hash, { replace: true, preventScrollReset: true });
     } else {
-      setOpen({ kind: spot.kind });
+      setOpen({ kind: season?.gift && spot.id === GIFT_PLOT ? "gift" : spot.kind });
     }
   };
 
@@ -201,7 +211,8 @@ export function PixelCity({ className = "" }: { className?: string }) {
   });
 
   const hoveredSpot = HOTSPOTS.find((spot) => spot.id === hovered);
-  const hoveredLabel = hoveredSpot && label(hoveredSpot, phase);
+  const hoveredLabel = hoveredSpot && label(hoveredSpot, phase, season);
+  const giftSpot = season?.gift ? HOTSPOTS.find((spot) => spot.id === GIFT_PLOT) : undefined;
   const labelShift =
     hoveredSpot && hoveredSpot.anchor[0] < CITY_W * 0.25
       ? "-12%"
@@ -306,6 +317,20 @@ export function PixelCity({ className = "" }: { className?: string }) {
               : "border-mint/40 text-mint/80"
           }`}
         >{tr("+ Voľný pozemok")}</button>
+        {giftSpot && (
+          <button
+            type="button"
+            onClick={() => openSpot(giftSpot)}
+            onFocus={() => setHovered(giftSpot.id)}
+            onBlur={() => setHovered(null)}
+            {...hoverProps(giftSpot.id)}
+            className={`border px-3 py-1.5 font-pixel text-[0.8rem] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint ${
+              hovered === giftSpot.id ? "border-sun bg-sun/15 text-sun" : "border-sun/60 text-sun"
+            }`}
+          >
+            🎁 Vianočná súťaž
+          </button>
+        )}
       </nav>
 
       {/* Only while open: an idle boundary would make React re-render the city while attaching to a pre-rendered page */}

@@ -69,6 +69,27 @@ const SK_PAGES = [
       "Starý web nahradíme novým webom na mieru. Redizajn stojí rovnako ako nový web, od 300 €. Návrh zadarmo do 24 hodín, bez zálohy, platíte až po spustení.",
   },
   {
+    // Slovak only, for the Christmas giveaway 2026 on Facebook and Instagram; kept out of the index
+    // because it ends on 20 December. The link preview comes from scripts/cityPages.ts
+    path: "/vianoce/",
+    name: "Vianočná súťaž",
+    title: "Vianočná súťaž: vyhrajte nový web za 300 € | SiteLeveled",
+    description:
+      "Vyhrajte nový web alebo redizajn súčasného webu v hodnote 300 €. Prihláste svoj projekt do 20. decembra, víťaza vyberá Mário podľa projektu.",
+    image: "/og/vianoce.png",
+    imageAlt: "Vianočná súťaž SiteLeveled: vyhrajte nový web za 300 €",
+    robots: "noindex, follow",
+  },
+  {
+    path: "/vianoce/pravidla/",
+    name: "Pravidlá vianočnej súťaže",
+    title: "Pravidlá vianočnej súťaže | SiteLeveled",
+    description: "Pravidlá súťaže SiteLeveled o nový web alebo redizajn webu v hodnote 300 €: podmienky, výhra, výber výhercu a osobné údaje.",
+    image: "/og/vianoce.png",
+    imageAlt: "Vianočná súťaž SiteLeveled: vyhrajte nový web za 300 €",
+    robots: "noindex, follow",
+  },
+  {
     path: "/cennik/",
     name: "Cenník",
     title: "Cenník: koľko stojí webstránka a e-shop | SiteLeveled",

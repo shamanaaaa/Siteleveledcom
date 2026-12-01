@@ -3,7 +3,7 @@ import { pathFor } from "../../i18n/routes";
 import { cityMeta } from "../../seo/city";
 import { useI18n } from "../../i18n/LocaleContext";
 import { useState, type ReactNode } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Check, Copy, ExternalLink, Facebook, Linkedin, Share2, Trophy, X } from "lucide-react";
 import { MagneticButton } from "../fx/MagneticButton";
@@ -11,7 +11,7 @@ import { findClient, type CityClient } from "../../city/cityData";
 import { scrollToForm } from "../../lib/scroll";
 import { IMAGE_SIZES, imageSrcSet, localizedImage, projectPreviewDimensions } from "../../lib/images";
 
-export type PanelTarget = { kind: "client"; id: string } | { kind: "hq" | "construction" | "plot" };
+export type PanelTarget = { kind: "client"; id: string } | { kind: "hq" | "construction" | "plot" | "gift" };
 
 const QUESTS = [
   { title: "Vyplníte formulár", sub: "menej ako minúta" },
@@ -172,6 +172,36 @@ function ClientWindow({ client, onClose }: { client: CityClient; onClose: () => 
   );
 }
 
+/** The Christmas present (Slovak site only, see lib/contest.ts) */
+function GiftWindow({ onClose }: { onClose: () => void }) {
+  const navigate = useNavigate();
+  return (
+    <Window kicker="Vianočná súťaž">
+      <Dialog.Title className="font-heading text-[1.6rem] font-bold leading-tight text-white">
+        Tento pozemok je na Vianoce zadarmo
+      </Dialog.Title>
+      <Dialog.Description className="mt-2 text-[0.9rem] leading-relaxed text-lilac-dim">
+        Do nedele 20. decembra prihláste svoj projekt. Jeden z vás vyhrá nový web alebo redizajn v hodnote 300 € a jeho budova vyrastie práve tu.
+      </Dialog.Description>
+      <ul className="mt-4 space-y-2 text-[0.85rem] text-lilac">
+        <li>🎁 Víťaza nevyberá žreb, ale Mário, podľa projektu.</li>
+        <li>🖼️ Po prihlásení dostanete pixelovú pohľadnicu svojho budúceho webu.</li>
+        <li>📅 Výsledky v pondelok 21. decembra na Facebooku.</li>
+      </ul>
+      <div className="mt-6 border-t border-night-line pt-5">
+        <MagneticButton
+          onClick={() => {
+            onClose();
+            navigate("/vianoce/");
+          }}
+        >
+          Chcem vyhrať web
+        </MagneticButton>
+      </div>
+    </Window>
+  );
+}
+
 export function CityPanel({ target, onClose }: { target: PanelTarget; onClose: () => void }) {
   const { t: tr, link: localLink } = useI18n();
   const client = target.kind === "client" ? findClient(target.id) : undefined;
@@ -179,6 +209,8 @@ export function CityPanel({ target, onClose }: { target: PanelTarget; onClose: (
   const content =
     client ? (
       <ClientWindow client={client} onClose={onClose} />
+    ) : target.kind === "gift" ? (
+      <GiftWindow onClose={onClose} />
     ) : target.kind === "hq" ? (
       <Window kicker={tr("Centrála")}>
         <Dialog.Title className="font-heading text-[1.6rem] font-bold text-white">{tr("SiteLeveled HQ")}</Dialog.Title>

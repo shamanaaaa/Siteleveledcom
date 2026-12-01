@@ -7,6 +7,7 @@ import type { Plugin } from "vite";
 import { CLIENTS } from "../src/app/city/cityData";
 import { OG_H, OG_SCALE, OG_W, drawOgCard } from "../src/app/city/og";
 import { bufferSurface, type BufferSurface } from "../src/app/city/pixel";
+import { OG_H as CONTEST_OG_H, OG_W as CONTEST_OG_W, drawContestOg } from "../src/app/city/postcard";
 
 /* Build-time SK/EN social PNGs. seoPages runs next and writes the corresponding localized
  * HTML files. In development, images are generated on request. */
@@ -74,6 +75,13 @@ export function renderOgPng(clientId?: string, locale: Locale = "sk") {
   return encodePng(surface, OG_SCALE);
 }
 
+/** Link preview of /vianoce/ and its rules (the Christmas giveaway, Slovak only) */
+export function renderContestOgPng() {
+  const surface = bufferSurface(CONTEST_OG_W, CONTEST_OG_H, "#110128");
+  drawContestOg(surface);
+  return encodePng(surface, OG_SCALE);
+}
+
 export function cityPages(): Plugin {
   let outDir = "";
   let isBuild = false;
@@ -85,6 +93,10 @@ export function cityPages(): Plugin {
     },
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
+        if (req.url === "/og/vianoce.png") {
+          res.setHeader("Content-Type", "image/png");
+          return res.end(renderContestOgPng());
+        }
         const match = req.url?.match(/^\/og\/(en-)?(?:siteleveled|mesto-([\w-]+))\.png$/);
         if (!match || (match[2] && !CLIENTS.some((c) => c.id === match[2]))) return next();
         await loadMessages(match[1] ? "en" : "sk");
@@ -96,6 +108,7 @@ export function cityPages(): Plugin {
     writeBundle() {
       if (!isBuild) return;
       fs.mkdirSync(path.join(outDir, "og"), { recursive: true });
+      fs.writeFileSync(path.join(outDir, "og", "vianoce.png"), renderContestOgPng());
       for (const locale of LOCALES) {
         const prefix = locale === "en" ? "en-" : "";
         fs.writeFileSync(path.join(outDir, "og", `${prefix}siteleveled.png`), renderOgPng(undefined, locale));
