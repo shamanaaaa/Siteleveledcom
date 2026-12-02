@@ -5,6 +5,7 @@ const path = require("path");
 const seoAudit = require("./seoAudit");
 const { localizedErrors } = require("./publicErrors");
 const formGuard = require("./formGuard");
+const { FORMS, buildAdminEmail, buildConfirmationEmail } = require("./emails");
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -35,184 +36,10 @@ function createTransporter() {
   });
 }
 
-// ── Helper: build HTML email ────────────────────────────────
-// Everything a visitor typed goes through escapeHtml before it reaches an email's HTML
-const escapeHtml = (value) =>
-  String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-
-const text = (value) => (value ? escapeHtml(value) : null);
-const list = (value) => (Array.isArray(value) ? value : value ? [value] : []);
-// Only http(s) addresses become links: "javascript:…" or "data:…" stays plain text
-const link = (url) =>
-  /^https?:\/\//i.test(url)
-    ? `<a href="${escapeHtml(url)}" style="color:#6C63FF;">${escapeHtml(url)}</a>`
-    : escapeHtml(url);
-
-// The Christmas giveaway (src/app/lib/contest.ts holds the same deadline for the pages):
-// entries close on Sunday 20 December 2026 at midnight, Slovak time
-const CONTEST_END = Date.parse("2026-12-20T23:59:59+01:00");
-
-// The home page's free-proposal form (default), the general /kontakt form and the giveaway's entry
-// form on /vianoce/ share /api/navrh
-const FORMS = {
-  navrh: {
-    adminHeading: "Nový dopyt o návrh webu",
-    adminSubject: "Nový dopyt",
-    replySubject: "Re: Návrh webu",
-    clientSubject: "Dostali sme váš formulár – siteleveled.com",
-    received: "Váš formulár sme dostali.",
-    promise: `Do <strong style="color:#6C63FF;">24 hodín</strong> sa vám ozveme s profesionálnym návrhom vašej webstránky.`,
-  },
-  kontakt: {
-    adminHeading: "Nová správa z kontaktného formulára",
-    adminSubject: "Nová správa",
-    replySubject: "Re: Vaša správa",
-    clientSubject: "Dostali sme vašu správu – siteleveled.com",
-    received: "Vašu správu sme dostali.",
-    promise: `Ozveme sa vám do <strong style="color:#6C63FF;">24 hodín</strong> v pracovný deň.`,
-  },
-  sutaz: {
-    adminHeading: "Nová prihláška do vianočnej súťaže",
-    adminSubject: "Súťaž",
-    replySubject: "Re: Vianočná súťaž",
-    clientSubject: "Ste vo vianočnej súťaži – siteleveled.com",
-    received: "Vaša prihláška do vianočnej súťaže je v hre.",
-    promise: `Výhercu vyhlásime v pondelok <strong style="color:#6C63FF;">21. decembra</strong> na Facebooku a Instagrame SiteLeveled.
-      Nezabudnite sledovať SiteLeveled, verejne zdieľať súťažný príspevok a okomentovať ho. Na Facebooku môžete do komentára vložiť svoju pohľadnicu.<br><br>
-      Ako účastník máte <strong style="color:#6C63FF;">zľavu 20 %</strong> na nový web alebo redizajn, ak si ho objednáte do 20. decembra.
-      Výhercu kontaktujeme len e-mailom alebo zo stránky SiteLeveled a nikdy od vás nebudeme pýtať platbu ani údaje z karty.`,
-  },
-};
-
-function buildAdminEmail(data, form) {
-  // `value` is HTML: pass it through text(), link() or escapeHtml() first
-  const row = (label, value) =>
-    value
-      ? `<tr>
-           <td style="padding:8px 12px;font-weight:600;color:#888;font-size:13px;white-space:nowrap;vertical-align:top;">${label}</td>
-           <td style="padding:8px 12px;color:#f5f5f0;font-size:14px;">${value}</td>
-         </tr>`
-      : "";
-
-  const goals = list(data.goal).map((g) => (g === "Iné" && data.goalOther ? `Iné – ${data.goalOther}` : g));
-  const goalDisplay = goals.length ? goals.map(escapeHtml).join(", ") : null;
-  const colors = list(data.colors);
-
-  return `<!DOCTYPE html>
-<html lang="sk">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#0a0a0f;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
-  <div style="max-width:600px;margin:32px auto;background:#111118;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.07);">
-
-    <!-- Header -->
-    <div style="background:linear-gradient(135deg,#6C63FF20,#9F97FF10);padding:28px 32px;border-bottom:1px solid rgba(255,255,255,0.07);">
-      <p style="margin:0 0 4px;font-size:12px;color:#6C63FF;letter-spacing:2px;text-transform:uppercase;">siteleveled.com</p>
-      <h1 style="margin:0;font-size:22px;color:#f5f5f0;font-weight:700;">${form.adminHeading}</h1>
-      <p style="margin:6px 0 0;font-size:13px;color:#888;">
-        ${new Date().toLocaleString("sk-SK", { dateStyle: "full", timeStyle: "short", timeZone: "Europe/Bratislava" })}
-      </p>
-    </div>
-
-    <!-- Kontaktné údaje -->
-    <div style="padding:24px 32px 16px;">
-      <p style="margin:0 0 12px;font-size:11px;color:#6C63FF;letter-spacing:2px;text-transform:uppercase;">Kontakt</p>
-      <table style="width:100%;border-collapse:collapse;background:#0d0d14;border-radius:10px;overflow:hidden;">
-        ${row("Možný spam", data.spamReasons?.length ? `${data.spamReasons.map(escapeHtml).join(", ")} – potvrdenie odosielateľovi nešlo` : null)}
-        ${row("Jazyk dopytu", data.locale === "en" ? "English (en)" : "Slovenčina (sk)")}
-        ${row("Meno", text(data.name))}
-        ${row("Email", `<a href="mailto:${escapeHtml(data.email)}" style="color:#6C63FF;">${escapeHtml(data.email)}</a>`)}
-        ${row("Firma / projekt", text(data.company))}
-        ${row("Čo robia", text(data.about))}
-      </table>
-    </div>
-
-    <!-- Web -->
-    <div style="padding:8px 32px 16px;">
-      <p style="margin:0 0 12px;font-size:11px;color:#6C63FF;letter-spacing:2px;text-transform:uppercase;">Web & Cieľ</p>
-      <table style="width:100%;border-collapse:collapse;background:#0d0d14;border-radius:10px;overflow:hidden;">
-        ${row("Má web?", data.hasWeb === "ano" ? `Áno${data.webUrl ? ` – ${link(data.webUrl)}` : ""}` : data.hasWeb === "nie" ? "Nie" : null)}
-        ${row("Cieľ webu", goalDisplay)}
-        ${row("Štýl", text(data.style))}
-        ${row("Farebná paleta", colors.length ? colors.map(escapeHtml).join(", ") : null)}
-      </table>
-    </div>
-
-    <!-- Doplnkové info -->
-    <div style="padding:8px 32px 24px;">
-      <p style="margin:0 0 12px;font-size:11px;color:#6C63FF;letter-spacing:2px;text-transform:uppercase;">Doplnkové info</p>
-      <table style="width:100%;border-collapse:collapse;background:#0d0d14;border-radius:10px;overflow:hidden;">
-        ${row("Inšpirácia", data.inspiration ? link(data.inspiration) : null)}
-        ${row("Sociálne siete", text(data.socialMedia))}
-        ${row("Poznámky", data.notes ? escapeHtml(data.notes).replace(/\n/g, "<br>") : null)}
-      </table>
-    </div>
-
-    <!-- CTA -->
-    <div style="padding:0 32px 28px;">
-      <a href="mailto:${escapeHtml(data.email)}?subject=${encodeURIComponent(`${form.replySubject} – ${data.company}`)}"
-         style="display:inline-block;padding:12px 24px;background:#6C63FF;color:#fff;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;">
-        Odpovedať klientovi →
-      </a>
-    </div>
-
-    <!-- Footer -->
-    <div style="padding:16px 32px;border-top:1px solid rgba(255,255,255,0.07);text-align:center;">
-      <p style="margin:0;font-size:12px;color:#555;">siteleveled.com · DOMAN s.r.o.</p>
-    </div>
-  </div>
-</body>
-</html>`;
-}
-
-function buildConfirmationEmail(name, form, locale = "sk") {
-  const en = locale === "en";
-  if (en) form = { ...form, received: form === FORMS.kontakt ? "We have received your message." : "We have received your design brief.", promise: "We will contact you by email to discuss the next steps." };
-  return `<!DOCTYPE html>
-<html lang="${locale}">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#0a0a0f;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
-  <div style="max-width:520px;margin:32px auto;background:#111118;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.07);">
-
-    <div style="background:linear-gradient(135deg,#6C63FF20,#9F97FF10);padding:32px;border-bottom:1px solid rgba(255,255,255,0.07);text-align:center;">
-      <p style="margin:0 0 8px;font-size:12px;color:#6C63FF;letter-spacing:2px;text-transform:uppercase;">siteleveled.com</p>
-      <h1 style="margin:0;font-size:22px;color:#f5f5f0;">${en ? "Thank you" : "Ďakujeme"}, ${escapeHtml(name)}!</h1>
-    </div>
-
-    <div style="padding:32px;text-align:center;">
-      <div style="width:56px;height:56px;background:#1AFF8C15;border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;">
-        <span style="font-size:28px;">✓</span>
-      </div>
-      <p style="margin:0 0 16px;font-size:16px;color:#f5f5f0;line-height:1.6;">
-        ${form.received}
-      </p>
-      <p style="margin:0;font-size:14px;color:#888;line-height:1.7;">
-        ${form.promise}
-        ${en ? "No spam, no obligation." : "Žiadny spam, žiadne záväzky."}
-      </p>
-    </div>
-
-    <div style="padding:0 32px 28px;text-align:center;">
-      <p style="margin:0;font-size:12px;color:#555;">
-        ${en ? "Questions? Email us at" : "Otázky? Napíšte nám na"}
-        <a href="mailto:info@siteleveled.com" style="color:#6C63FF;">info@siteleveled.com</a>
-      </p>
-    </div>
-
-    <div style="padding:16px 32px;border-top:1px solid rgba(255,255,255,0.07);text-align:center;">
-      <p style="margin:0;font-size:12px;color:#555;"><a href="https://siteleveled.com/${en ? "en/" : ""}" style="color:#888;">siteleveled.com</a> · DOMAN s.r.o.</p>
-      <p style="margin:6px 0 0;font-size:12px;color:#555;">
-        <a href="https://siteleveled.com/${en ? "en/privacy/" : "ochrana-osobnych-udajov/"}" style="color:#555;">${en ? "Privacy policy" : "Ako spracúvame vaše údaje"}</a>
-      </p>
-    </div>
-  </div>
-</body>
-</html>`;
-}
+// ── Emails (templates in emails.js) ─────────────────────────
+// The Christmas giveaway's deadline is in contest.json, which the pages read too: entries close on
+// Sunday 20 December 2026 at midnight, Slovak time
+const CONTEST_END = Date.parse(require("./contest.json").end);
 
 // ── POST /api/navrh ─────────────────────────────────────────
 app.post("/api/navrh", async (req, res) => {
@@ -285,7 +112,7 @@ app.post("/api/navrh", async (req, res) => {
       to: email,
       // The giveaway runs in Slovak only
       subject: locale === "en" && !contest ? (source === "kontakt" ? "We received your message – SiteLeveled" : "We received your design brief – SiteLeveled") : form.clientSubject,
-      html: buildConfirmationEmail(name, form, contest ? "sk" : locale),
+      html: buildConfirmationEmail(name, form, contest ? "sk" : locale, { company, about }),
     });
 
     res.json({ ok: true });

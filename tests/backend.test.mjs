@@ -51,6 +51,7 @@ test('missing locale remains Slovak; English confirmations, owner language, stab
     assert.match(sent[1].html, locale === 'en' ? /en\/privacy/ : /ochrana-osobnych-udajov/);
     assert.match(sent[1].subject, locale === 'en' ? /We received/ : /Dostali sme/);
     if (locale === 'en') { assert.ok(!sent[1].html.includes('24')); assert.match(sent[1].html, /by email/); }
+    assert.ok(!sent[1].html.includes('/vianoce/'));
   }
 });
 test('invalid locale and form validation return stable codes, without email', async () => {
@@ -101,6 +102,10 @@ test('giveaway entries need the project, the reason, a profile and consent, and 
     assert.match(sent[1].html, /<html lang="sk">/);
     assert.match(sent[1].html, /21\. decembra/);
     assert.match(sent[1].html, /zľavu 20 %/);
+    // Buttons back to the entrant's postcard and to the giveaway posts
+    assert.ok(sent[1].html.includes('https://siteleveled.com/vianoce/?nazov=Kaviare%C5%88%20U%20Mlyna&amp;popis=Kaviare%C5%88%20v%20Nitre#pohladnica'));
+    assert.match(sent[1].html, /href="https:\/\/www\.facebook\.com\/[^"]+"[^>]*>Súťažný príspevok na Facebooku/);
+    assert.match(sent[1].html, /href="https:\/\/www\.instagram\.com\/[^"]+"[^>]*>Príspevok na Instagrame/);
 
     sent.length = 0;
     formGuard.reset();

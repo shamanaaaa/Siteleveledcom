@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { Check, Facebook, Instagram } from "lucide-react";
 import { AnimateIn } from "../components/AnimateIn";
 import { EntryForm } from "../components/contest/EntryForm";
+import { PostcardResult } from "../components/contest/PostcardResult";
 import { InstagramPost, SharePost } from "../components/contest/SharePost";
 import { FaqAccordion } from "../components/fx/FaqAccordion";
 import { GlowCard } from "../components/fx/GlowCard";
@@ -96,7 +97,17 @@ function Profiles() {
 export function ContestPage() {
   // The pre-rendered page is built open; after the deadline the browser switches it to closed
   const [open, setOpen] = useState(true);
-  useEffect(() => setOpen(isContestOpen()), []);
+  // The confirmation email links /vianoce/?nazov=…&popis=…#pohladnica: the entrant's postcard again
+  const [saved, setSaved] = useState<{ name: string; about: string } | null>(null);
+  useEffect(() => {
+    setOpen(isContestOpen());
+    const params = new URLSearchParams(location.search);
+    const name = params.get("nazov");
+    if (name) setSaved({ name: name.slice(0, 40), about: (params.get("popis") ?? "").slice(0, 70) });
+  }, []);
+  useEffect(() => {
+    if (saved) document.getElementById("pohladnica")?.scrollIntoView();
+  }, [saved]);
 
   return (
     <>
@@ -110,6 +121,29 @@ export function ContestPage() {
       >
         {open && <MagneticButton href="#prihlaska" size="lg">Prihlásiť projekt</MagneticButton>}
       </PageHero>
+
+      {saved && (
+        <section id="pohladnica" className="scroll-mt-20 pb-16 pt-4">
+          <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+            <div className="rounded-[28px] border border-line bg-white px-5 py-10 sm:px-10 sm:py-14 lg:p-16">
+              <PostcardResult
+                name={saved.name}
+                about={saved.about}
+                platform=""
+                intro={
+                  <>
+                    <p className="mb-5 text-[0.8rem] font-bold uppercase tracking-[0.12em] text-body">Vianočná súťaž</p>
+                    <h2 className="font-heading text-title font-black text-ink">Vaša pohľadnica</h2>
+                    <p className="mt-4 text-[1.05rem] leading-relaxed text-body">
+                      Uložte si ju a vložte do komentára pod súťažný príspevok na Facebooku. Na Instagrame ju môžete pridať do príbehu.
+                    </p>
+                  </>
+                }
+              />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* How to take part */}
       <section className="pb-20 pt-4">
