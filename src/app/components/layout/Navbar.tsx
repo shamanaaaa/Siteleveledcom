@@ -23,6 +23,8 @@ export function Navbar() {
   const [ctaCovered, setCtaCovered] = useState(false);
   const location = useLocation();
   const proposalLink = location.pathname === "/redizajn-webu/" ? "/redizajn-webu/#formular" : localLink("/#formular");
+  // On the Christmas giveaway's pages (Slovak only) the floating mobile CTA leads to the entry form
+  const contest = location.pathname.startsWith("/vianoce/");
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -39,6 +41,7 @@ export function Navbar() {
   useEffect(() => {
     const targets = [
       document.getElementById("formular"),
+      document.getElementById("prihlaska"),
       document.getElementById("site-footer"),
     ].filter((el): el is HTMLElement => el !== null);
     if (targets.length === 0) {
@@ -205,21 +208,36 @@ export function Navbar() {
       <AnimatePresence initial={false}>
         {!ctaCovered && !mobileOpen && (
           <motion.aside
-            aria-label={tr("Chcem návrh zadarmo")}
+            aria-label={contest ? "Prihlásiť sa do súťaže" : tr("Chcem návrh zadarmo")}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.25 }}
             className="fixed bottom-5 left-3 right-3 z-50 lg:hidden"
           >
-            <Link
-              to={proposalLink}
-              onClick={handleProposalClick}
-              className="flex w-full items-center justify-between rounded-[18px] bg-ink px-5 py-3.5 text-white shadow-[0_18px_40px_-12px_rgba(17,1,40,0.6)]"
-            >
-              <span className="text-[1rem] font-extrabold">{tr("Chcem návrh zadarmo")}</span>
-              <span className="text-[0.95rem] font-black text-mint">{locale === "en" ? "→" : "24 h →"}</span>
-            </Link>
+            {contest ? (
+              <Link
+                to="/vianoce/#prihlaska"
+                onClick={(event) => {
+                  if (location.pathname !== "/vianoce/") return;
+                  event.preventDefault();
+                  scrollTo("prihlaska");
+                }}
+                className="flex w-full items-center justify-between rounded-[18px] bg-ink px-5 py-3.5 text-white shadow-[0_18px_40px_-12px_rgba(17,1,40,0.6)]"
+              >
+                <span className="text-[1rem] font-extrabold">Prihlásiť sa do súťaže</span>
+                <span className="text-[0.95rem] font-black text-mint">🎁 →</span>
+              </Link>
+            ) : (
+              <Link
+                to={proposalLink}
+                onClick={handleProposalClick}
+                className="flex w-full items-center justify-between rounded-[18px] bg-ink px-5 py-3.5 text-white shadow-[0_18px_40px_-12px_rgba(17,1,40,0.6)]"
+              >
+                <span className="text-[1rem] font-extrabold">{tr("Chcem návrh zadarmo")}</span>
+                <span className="text-[0.95rem] font-black text-mint">{locale === "en" ? "→" : "24 h →"}</span>
+              </Link>
+            )}
           </motion.aside>
         )}
       </AnimatePresence>

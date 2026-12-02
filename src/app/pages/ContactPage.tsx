@@ -162,17 +162,6 @@ export function ContactPage() {
                         exit={{ opacity: 0 }}
                       >
                         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                          {/* Bots fill in every field; people never see or reach this one */}
-                          <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
-                            <input
-                              name="website"
-                              type="text"
-                              tabIndex={-1}
-                              autoComplete="off"
-                              value={formData.website}
-                              onChange={(e) => handleChange("website", e.target.value)}
-                            />
-                          </div>
                           <div>
                             <label htmlFor="contact-name" className={labelBase}>{tr("Meno a priezvisko *")}</label>
                             <input
@@ -300,6 +289,18 @@ export function ContactPage() {
                         <p className="text-[0.75rem] text-subtle">{tr("Údaje použijeme len na odpoveď na váš dopyt.")}{" "}
                           <Link to={localLink("/ochrana-osobnych-udajov/")} className="underline transition-colors hover:text-blue-ink">{tr("Ochrana osobných údajov")}</Link>
                         </p>
+                          {/* Bots fill in every field; people never see or reach this one. Last in the form, or Chrome
+                              autofills it instead of the visible fields (see LeadFormSection) */}
+                          <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+                            <input
+                              name="website"
+                              type="text"
+                              tabIndex={-1}
+                              autoComplete="off"
+                              value={formData.website}
+                              onChange={(e) => handleChange("website", e.target.value)}
+                            />
+                          </div>
                       </motion.form>
                     ) : (
                       <motion.div

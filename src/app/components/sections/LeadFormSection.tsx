@@ -156,17 +156,6 @@ export function LeadFormSection({ interest, form = "uvod" }: { interest?: string
                   initial={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                 >
-                  {/* Bots fill in every field; people never see or reach this one */}
-                  <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
-                    <input
-                      name="website"
-                      type="text"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={formData.website}
-                      onChange={(e) => handleChange("website", e.target.value)}
-                    />
-                  </div>
                   <div>
                     <label htmlFor="lead-name" className={labelClass}>{tr("Meno *")}</label>
                     <input
@@ -253,6 +242,18 @@ export function LeadFormSection({ interest, form = "uvod" }: { interest?: string
                     <p className="mt-1.5 text-[0.88rem] text-subtle">{tr("Údaje použijeme len na prípravu návrhu a odpoveď vám.")}{" "}
                       <Link to={localLink("/ochrana-osobnych-udajov/")} className="text-ink underline underline-offset-2 transition-colors hover:text-blue-ink">{tr("Ochrana osobných údajov")}</Link>
                     </p>
+                  </div>
+                  {/* Bots fill in every field; people never see or reach this one. Last in the form: placed first,
+                      Chrome took it for the email field and left the real email and company empty on autofill */}
+                  <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+                    <input
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={(e) => handleChange("website", e.target.value)}
+                    />
                   </div>
                 </motion.form>
               ) : (

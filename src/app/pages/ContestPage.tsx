@@ -3,12 +3,13 @@ import { Link } from "react-router";
 import { Check, Facebook, Instagram } from "lucide-react";
 import { AnimateIn } from "../components/AnimateIn";
 import { EntryForm } from "../components/contest/EntryForm";
+import { InstagramPost, SharePost } from "../components/contest/SharePost";
 import { FaqAccordion } from "../components/fx/FaqAccordion";
 import { GlowCard } from "../components/fx/GlowCard";
 import { MagneticButton } from "../components/fx/MagneticButton";
 import { PageHero } from "../components/fx/PageHero";
 import { SectionHeading } from "../components/fx/SectionHeading";
-import { FACEBOOK_URL, INSTAGRAM_URL, isContestOpen } from "../lib/contest";
+import { CONTEST_POST_URL, FACEBOOK_URL, INSTAGRAM_URL, isContestOpen } from "../lib/contest";
 
 /*
  * Slovak only, noindex: the Christmas giveaway 2026 (see lib/contest.ts for the facts and dates).
@@ -135,6 +136,17 @@ export function ContestPage() {
             Súťažný príspevok nájdete pripnutý navrchu stránky SiteLeveled. Prihlásiť sa dá do nedele 20. decembra do 23:59, výsledky budú v pondelok 21. decembra.
           </p>
           <Profiles />
+          {CONTEST_POST_URL && (
+            <div className="mt-6 flex flex-col items-center gap-3 text-center">
+              <div className="flex flex-wrap justify-center gap-3">
+                <SharePost />
+                <InstagramPost />
+              </div>
+              <p className="max-w-2xl text-[0.85rem] text-subtle">
+                Na počítači sa otvorí okno Facebooku na zdieľanie. Na mobile sa otvorí príspevok v aplikácii: na Facebooku ho zdieľate tlačidlom Zdieľať, na Instagrame ikonou lietadielka do príbehu.
+              </p>
+            </div>
+          )}
         </div>
       </section>
 
