@@ -18,7 +18,7 @@ export const INSTAGRAM_URL = contest.instagramPage;
 /**
  * The giveaway post on Facebook. Empty: the share buttons and emails link the Facebook page instead
  * (the post is pinned there). Set: they offer to share it (components/contest/SharePost.tsx).
- * 2026-12-02: left empty by the owner's choice, so the links go to the page, not to one post.
+ * Since 2026-12-02 evening: the published giveaway posts.
  */
 export const CONTEST_POST_URL = contest.facebookPost;
 /** The giveaway post on Instagram, which has no web share: the link opens it in the app. Empty: the profile */
