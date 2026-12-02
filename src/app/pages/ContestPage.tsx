@@ -170,17 +170,17 @@ export function ContestPage() {
             Súťažný príspevok nájdete pripnutý navrchu stránky SiteLeveled. Prihlásiť sa dá do nedele 20. decembra do 23:59, výsledky budú v pondelok 21. decembra.
           </p>
           <Profiles />
-          {CONTEST_POST_URL && (
-            <div className="mt-6 flex flex-col items-center gap-3 text-center">
-              <div className="flex flex-wrap justify-center gap-3">
-                <SharePost />
-                <InstagramPost />
-              </div>
-              <p className="max-w-2xl text-[0.85rem] text-subtle">
-                Na počítači sa otvorí okno Facebooku na zdieľanie. Na mobile sa otvorí príspevok v aplikácii: na Facebooku ho zdieľate tlačidlom Zdieľať, na Instagrame ikonou lietadielka do príbehu.
-              </p>
+          <div className="mt-6 flex flex-col items-center gap-3 text-center">
+            <div className="flex flex-wrap justify-center gap-3">
+              <SharePost />
+              <InstagramPost />
             </div>
-          )}
+            <p className="max-w-2xl text-[0.85rem] text-subtle">
+              {CONTEST_POST_URL
+                ? "Na počítači sa otvorí okno Facebooku na zdieľanie. Na mobile sa otvorí príspevok v aplikácii: na Facebooku ho zdieľate tlačidlom Zdieľať, na Instagrame ikonou lietadielka do príbehu."
+                : "Otvorí sa stránka SiteLeveled. Pripnutý súťažný príspevok na Facebooku zdieľate tlačidlom Zdieľať, na Instagrame ikonou lietadielka do príbehu."}
+            </p>
+          </div>
         </div>
       </section>
 

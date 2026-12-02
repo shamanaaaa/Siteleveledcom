@@ -80,7 +80,7 @@ const FORMS = {
     links: (data) => [
       { label: "Vaša pohľadnica", href: postcardUrl(data), primary: true },
       { label: "Súťažný príspevok na Facebooku", href: contest.facebookPost || contest.facebookPage },
-      ...(contest.instagramPost ? [{ label: "Príspevok na Instagrame", href: contest.instagramPost }] : []),
+      ...(contest.instagramPost || contest.instagramPage ? [{ label: "Príspevok na Instagrame", href: contest.instagramPost || contest.instagramPage }] : []),
     ],
   },
 };
