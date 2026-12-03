@@ -189,6 +189,12 @@ function buildAdminEmail(data, form) {
 
 /* ── For the visitor ─────────────────────────────────────── */
 
+// § 3a Obchodného zákonníka: business letters, e-mails included, carry the company's identification
+const COMPANY = {
+  sk: "DOMAN s.r.o., Ulica Funduše 1165/26, 951&nbsp;17 Cabaj-Čápor, IČO 47&nbsp;912&nbsp;383, zapísaná v OR Okresného súdu Nitra, oddiel Sro, vložka č. 37856/N",
+  en: "DOMAN s.r.o., Ulica Funduše 1165/26, 951&nbsp;17 Cabaj-Čápor, Slovakia, company ID 47&nbsp;912&nbsp;383, Business Register of the District Court Nitra, Section Sro, Insert No. 37856/N",
+};
+
 // The English site never promises a reply time (see english-version-status), so no "24" in English
 const ENGLISH = {
   received: (form) => (form === FORMS.kontakt ? "We have received your message." : "We have received your design brief."),
@@ -227,7 +233,7 @@ function buildConfirmationEmail(name, form, locale = "sk", data = {}) {
     lang: locale,
     preheader: received,
     body,
-    footer: `<a href="${SITE}/${en ? "en/" : ""}" style="color:${C.subtle};">siteleveled.com</a> · DOMAN s.r.o. · <a href="${SITE}/${en ? "en/privacy/" : "ochrana-osobnych-udajov/"}" style="color:${C.subtle};">${en ? "Privacy policy" : "Ako spracúvame vaše údaje"}</a>`,
+    footer: `<a href="${SITE}/${en ? "en/" : ""}" style="color:${C.subtle};">siteleveled.com</a> · <a href="${SITE}/${en ? "en/privacy/" : "ochrana-osobnych-udajov/"}" style="color:${C.subtle};">${en ? "Privacy policy" : "Ako spracúvame vaše údaje"}</a><br>${COMPANY[en ? "en" : "sk"]}`,
   });
 }
 

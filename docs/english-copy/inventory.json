@@ -405,6 +405,14 @@
     ]
   },
   {
+    "sk": "Zapísaná v OR Okresného súdu Nitra, oddiel Sro, vložka č. 37856/N",
+    "files": [
+      "src/app/pages/ContactPage.tsx",
+      "src/app/pages/AboutPage.tsx",
+      "src/app/components/layout/Footer.tsx"
+    ]
+  },
+  {
     "sk": "Ulica Funduše 1165/26",
     "files": [
       "src/app/pages/ContactPage.tsx",
@@ -2109,7 +2117,7 @@
     ]
   },
   {
-    "sk": ", Ulica Funduše 1165/26, 951 17 Cabaj-Čápor, IČO 47 912 383, ktorú zastupuje konateľka Mária Domanová.",
+    "sk": ", Ulica Funduše 1165/26, 951 17 Cabaj-Čápor, IČO 47 912 383, zapísaná v Obchodnom registri Okresného súdu Nitra, oddiel Sro, vložka č. 37856/N, ktorú zastupuje konateľka Mária Domanová.",
     "files": [
       "src/app/pages/PrivacyPage.tsx"
     ]

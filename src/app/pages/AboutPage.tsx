@@ -105,6 +105,7 @@ export function AboutPage() {
                     <p className="text-ink-2">{tr("DOMAN s.r.o.")}</p>
                     <p>{tr("IČO: 47 912 383")}</p>
                     <p>{tr("Ulica Funduše 1165/26, Cabaj-Čápor 951 17")}</p>
+                    <p>{tr("Zapísaná v OR Okresného súdu Nitra, oddiel Sro, vložka č. 37856/N")}</p>
                     <p>
                       <span className="text-ink-2">{tr("Mária Domanová")}</span>{tr(" — konateľka (od 27. 09. 2014)")}</p>
                     <p>

@@ -36,7 +36,7 @@ export function ContestRulesPage() {
       <div className="mx-auto max-w-3xl px-6 pb-32">
         <Rule n={1} title="Organizátor">
           <p>
-            Organizátorom súťaže je DOMAN s.r.o., Ulica Funduše 1165/26, 951 17 Cabaj-Čápor, IČO 47 912 383, ktorá prevádzkuje značku SiteLeveled a web siteleveled.com. Kontakt: <a href="mailto:info@siteleveled.com" className={link}>info@siteleveled.com</a>, <a href="tel:+421910803993" className={link}>0910 803 993</a>.
+            Organizátorom súťaže je DOMAN s.r.o., Ulica Funduše 1165/26, 951 17 Cabaj-Čápor, IČO 47 912 383, zapísaná v Obchodnom registri Okresného súdu Nitra, oddiel Sro, vložka č. 37856/N, ktorá prevádzkuje značku SiteLeveled a web siteleveled.com. Kontakt: <a href="mailto:info@siteleveled.com" className={link}>info@siteleveled.com</a>, <a href="tel:+421910803993" className={link}>0910 803 993</a>.
           </p>
         </Rule>
 

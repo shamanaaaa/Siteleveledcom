@@ -135,7 +135,7 @@ export function PrivacyPage() {
         </GlowCard>
 
         <Section title={tr("Kto spracúva vaše údaje")}>
-          <p>{tr("Prevádzkovateľom je ")}<strong className="font-semibold text-ink">{tr("DOMAN s.r.o.")}</strong>{tr(", Ulica Funduše 1165/26, 951 17 Cabaj-Čápor, IČO 47 912 383, ktorú zastupuje konateľka Mária Domanová.")}</p>
+          <p>{tr("Prevádzkovateľom je ")}<strong className="font-semibold text-ink">{tr("DOMAN s.r.o.")}</strong>{tr(", Ulica Funduše 1165/26, 951 17 Cabaj-Čápor, IČO 47 912 383, zapísaná v Obchodnom registri Okresného súdu Nitra, oddiel Sro, vložka č. 37856/N, ktorú zastupuje konateľka Mária Domanová.")}</p>
           <p>{tr("S otázkami o osobných údajoch sa obráťte na")}{" "}
             <a href={localLink("mailto:info@siteleveled.com")} className={link}>{tr("info@siteleveled.com")}</a>
             {language !== "en" && <>{" "}{"alebo na"}{" "}<a href={localLink("tel:+421910803993")} className={link}>{"+421 910 803 993"}</a></>}{tr(". Zodpovednú osobu sme nevymenovali, pretože nám to právne predpisy neukladajú.")}</p>

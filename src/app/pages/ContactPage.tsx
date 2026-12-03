@@ -361,6 +361,7 @@ export function ContactPage() {
                       <p>{tr("Konateľka: Mária Domanová")}</p>
                       <p>{tr("Ulica Funduše 1165/26")}</p>
                       <p>{tr("Cabaj-Čápor 951 17")}</p>
+                      <p>{tr("Zapísaná v OR Okresného súdu Nitra, oddiel Sro, vložka č. 37856/N")}</p>
                     </div>
                   </GlowCard>
 
