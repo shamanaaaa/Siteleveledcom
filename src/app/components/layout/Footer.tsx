@@ -9,6 +9,8 @@ const navLinks = [
   { label: "Služby", href: "/sluzby/" },
   { label: "Tvorba e-shopu", href: "/tvorba-eshopu/" },
   { label: "Redizajn webu", href: "/redizajn-webu/", skOnly: true },
+  { label: "SEO optimalizácia webu", href: "/seo-optimalizacia-webu/", skOnly: true },
+  { label: "Správa webu", href: "/sprava-webu/", skOnly: true },
   { label: "Tvorba webstránok Nitra", href: "/tvorba-webstranok-nitra/", skOnly: true },
   { label: "Cenník", href: "/cennik/" },
   { label: "Portfólio", href: "/portfolio/" },

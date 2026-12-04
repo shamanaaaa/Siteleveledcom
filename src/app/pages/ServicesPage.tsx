@@ -14,11 +14,16 @@ import { AnimatePresence, motion } from "motion/react";
 import { GlowCard } from "../components/fx/GlowCard";
 import { PageHero } from "../components/fx/PageHero";
 
-const services = [
+// Each h2 names the service the way people search for it (tvorba webstránok, optimalizácia webu, texty na web,
+// správa webu, kontrola webu), checked against Google autocomplete on 2026-12-04
+const services: {
+  icon: typeof Code2; title: string; headline: string; text: string; includes: string[];
+  price?: string; links?: { to: string; label: string; skOnly?: boolean }[]; cta: string;
+}[] = [
   {
     icon: Code2,
     title: "Webdizajn & Vývoj",
-    headline: "Weby na mieru. Bez kompromisov.",
+    headline: "Tvorba webu na mieru: weby aj e-shopy.",
     text: "Navrhujeme a programujeme weby a e-shopy, ktoré vyzerajú skvele na každom zariadení, načítajú sa rýchlo a konvertujú návštevníkov na zákazníkov. Žiadne drag-and-drop šablóny. Čistý kód. Vaša vízia.",
     includes: [
       "UI/UX dizajn (vizuálny návrh)",
@@ -27,25 +32,30 @@ const services = [
       "Testovanie naprieč prehliadačmi",
     ],
     price: "Web od 300 € do 7 dní · E-shop od 1 000 € do 14 dní",
-    link: { to: "/tvorba-eshopu/", label: "Viac o tvorbe e-shopu" },
+    links: [
+      { to: "/tvorba-eshopu/", label: "Viac o tvorbe e-shopu" },
+      { to: "/redizajn-webu/", label: "Redizajn starého webu", skOnly: true },
+    ],
     cta: "Chcem web na mieru",
   },
   {
     icon: Search,
     title: "SEO Optimalizácia",
-    headline: "Buďte tam, kde vás hľadajú.",
-    text: "Ak vás Google nenájde, zákazník tiež nie. Optimalizujeme, aby ste boli viditeľní tam, kde na tom záleží.",
+    headline: "Optimalizácia webu pre vyhľadávače.",
+    text: "Ak vás Google nenájde, zákazník tiež nie. Základné SEO nastavenie je súčasťou každého webu, ktorý robíme. Pri SEO optimalizácii ideme ďalej: rýchlosť, štruktúra, texty aj firemný profil na Googli.",
     includes: [
       "Technické SEO (rýchlosť, štruktúra, Core Web Vitals)",
       "On-page optimalizácia (texty, meta, schema)",
       "Lokálne SEO (Google Business, mapy)",
     ],
+    price: "SEO optimalizácia od 390 € · Firemný profil na Googli 99 €",
+    links: [{ to: "/seo-optimalizacia-webu/", label: "Viac o SEO optimalizácii webu", skOnly: true }],
     cta: "Chcem byť na Googli",
   },
   {
     icon: PenTool,
     title: "Copywriting & Obsah",
-    headline: "Slová, ktoré predávajú.",
+    headline: "Texty na web, ktoré predávajú.",
     text: "Skvelý dizajn bez správnych slov nefunguje. Píšeme texty, ktoré hovoria jazykom vášho zákazníka — presvedčivé, jasné, bez marketingového balastu.",
     includes: [
       "Copywriting pre celý web",
@@ -58,7 +68,7 @@ const services = [
   {
     icon: Shield,
     title: "Správa & Údržba Webu",
-    headline: "Váš web v dobrých rukách.",
+    headline: "Správa webu bez starostí.",
     text: "Web nie je jednorazový projekt. Je to živý nástroj, ktorý potrebuje starostlivosť. Aktualizácie, zálohy, bezpečnosť, výkon — riešime to za vás.",
     includes: [
       "Mesačná správa a aktualizácie",
@@ -66,12 +76,17 @@ const services = [
       "Monitoring dostupnosti",
       "Prioritná podpora",
     ],
+    price: "Od 30 € mesačne",
+    links: [
+      { to: "/sprava-webu/", label: "Viac o správe webu", skOnly: true },
+      { to: "/cennik/", label: "Cenník tvorby webu" },
+    ],
     cta: "Chcem spoľahlivú správu",
   },
   {
     icon: ClipboardCheck,
     title: "SEO Audit",
-    headline: "Zistite, čo brzdí váš rast.",
+    headline: "Kontrola webu: zistite, čo brzdí váš rast.",
     text: "Máte web, ale nefunguje? Audit odhalí, prečo. Dostanete konkrétny akčný plán — nie generický report. Len fakty a riešenia.",
     includes: [
       "Ručná kontrola indexovania, štruktúry a odkazov",
@@ -80,6 +95,7 @@ const services = [
       "Zoznam opráv zoradený podľa dôležitosti",
     ],
     price: "SEO audit 199 €",
+    links: [{ to: "/seo-audit/", label: "Najprv si spustite automatickú kontrolu zadarmo" }],
     cta: "Chcem audit môjho webu",
   },
 ];
@@ -99,7 +115,7 @@ const filterMap: Record<string, number[]> = {
 };
 
 export function ServicesPage() {
-  const { t: tr, link: localLink } = useI18n();
+  const { t: tr, link: localLink, locale } = useI18n();
   const [activeFilter, setActiveFilter] = useState("all");
 
   const filteredServices = filterMap[activeFilter].map((i) => services[i]);
@@ -185,13 +201,15 @@ export function ServicesPage() {
                             {tr(service.price)}
                           </p>
                         )}
-                        {service.link && (
+                        {/* Slovak-only pages (redesign, SEO, maintenance) have no English twin, so English leaves their links out */}
+                        {service.links?.filter((link) => !link.skOnly || locale === "sk").map((link) => (
                           <Link
-                            to={localLink(service.link.to)}
+                            key={link.to}
+                            to={localLink(link.to)}
                             className="mt-4 block text-[0.85rem] text-blue-ink transition-colors hover:text-ink"
                           >
-                            {tr(service.link.label)}{" →"}</Link>
-                        )}
+                            {tr(link.label)}{" →"}</Link>
+                        ))}
                       </div>
                       <div>
                         <p className="mb-4 text-[0.75rem] uppercase tracking-wider text-subtle">{tr("Zahŕňa")}</p>

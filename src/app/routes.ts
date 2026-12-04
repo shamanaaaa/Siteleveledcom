@@ -20,6 +20,8 @@ const loaders = {
   BlogPage: () => import("./pages/BlogPage").then(m => ({ Component: m.BlogPage })),
   NitraPage: () => import("./pages/NitraPage").then(m => ({ Component: m.NitraPage })),
   RedesignPage: () => import("./pages/RedesignPage").then(m => ({ Component: m.RedesignPage })),
+  SeoOptimizationPage: () => import("./pages/SeoOptimizationPage").then(m => ({ Component: m.SeoOptimizationPage })),
+  MaintenancePage: () => import("./pages/MaintenancePage").then(m => ({ Component: m.MaintenancePage })),
   ContestPage: () => import("./pages/ContestPage").then(m => ({ Component: m.ContestPage })),
   ContestRulesPage: () => import("./pages/ContestRulesPage").then(m => ({ Component: m.ContestRulesPage })),
   BlogPostPage: () => import("./pages/BlogPostPage").then(m => ({ Component: m.BlogPostPage })),

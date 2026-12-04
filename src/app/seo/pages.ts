@@ -34,16 +34,17 @@ export interface PageMeta {
 const SK_PAGES = [
   {
     path: "/",
-    title: "Tvorba webstránok a e-shopov na mieru | SiteLeveled",
+    // "tvorba web stránok" is the most searched spelling (Google autocomplete, 2026-12-04); the h1 keeps "webstránok"
+    title: "Tvorba web stránok na mieru od 300 € | SiteLeveled",
     description:
-      "Tvorba webstránok od 300 € a e-shopov od 1 000 € pre slovenské firmy. Návrh vášho nového webu dostanete zadarmo do 24 hodín, bez zálohy.",
+      "Tvorba webových stránok a e-shopov na mieru pre firmy a živnostníkov z celého Slovenska. Web od 300 € do 7 dní, návrh zadarmo do 24 hodín, bez zálohy.",
   },
   {
     path: "/sluzby/",
     name: "Služby",
-    title: "Tvorba webu, e-shopu, SEO a správa webu | SiteLeveled",
+    title: "Tvorba webu, SEO optimalizácia a správa webu | SiteLeveled",
     description:
-      "Navrhneme a naprogramujeme váš web alebo e-shop, nastavíme SEO a postaráme sa o správu webu. Web od 300 €, e-shop od 1 000 €, SEO audit 199 €.",
+      "Tvorba webu a e-shopu na mieru, SEO optimalizácia webu, texty a správa webu. Web od 300 €, e-shop od 1 000 €, SEO audit 199 €, správa od 30 €/mesiac.",
   },
   {
     path: "/tvorba-eshopu/",
@@ -56,7 +57,7 @@ const SK_PAGES = [
     // Slovak only: local search for a studio based near Nitra
     path: "/tvorba-webstranok-nitra/",
     name: "Tvorba webstránok Nitra",
-    title: "Tvorba webstránok Nitra – od 300 € do 7 dní | SiteLeveled",
+    title: "Tvorba web stránok Nitra – od 300 € do 7 dní | SiteLeveled",
     description:
       "Tvorba webstránok pre firmy z Nitry a okolia. Web od 300 € do 7 dní, návrh zadarmo do 24 hodín, bez zálohy. Sídlime v Cabaji-Čápore pri Nitre.",
   },
@@ -67,6 +68,22 @@ const SK_PAGES = [
     title: "Redizajn a prerábka webu od 300 € | SiteLeveled",
     description:
       "Starý web nahradíme novým webom na mieru. Redizajn stojí rovnako ako nový web, od 300 €. Návrh zadarmo do 24 hodín, bez zálohy, platíte až po spustení.",
+  },
+  {
+    // Slovak only: a one-off SEO job on an existing website, any system (owner, 2026-12-04)
+    path: "/seo-optimalizacia-webu/",
+    name: "SEO optimalizácia webu",
+    title: "SEO optimalizácia webu od 390 € | SiteLeveled",
+    description:
+      "SEO optimalizácia webu jednorazovo od 390 €, bez mesačných poplatkov: ručný audit, kľúčové slová, texty a technické SEO. Firemný profil na Googli za 99 €.",
+  },
+  {
+    // Slovak only: monthly maintenance, also for WordPress and websites by other companies
+    path: "/sprava-webu/",
+    name: "Správa webu",
+    title: "Správa webu od 30 € mesačne | SiteLeveled",
+    description:
+      "Správa webu za 30 € mesačne: zálohy, aktualizácie, sledovanie dostupnosti a drobné úpravy. Spravujeme aj WordPress a weby od iných firiem. Bez viazanosti.",
   },
   {
     // Slovak only, for the Christmas giveaway 2026 on Facebook and Instagram; kept out of the index
@@ -92,9 +109,10 @@ const SK_PAGES = [
   {
     path: "/cennik/",
     name: "Cenník",
-    title: "Cenník: koľko stojí webstránka a e-shop | SiteLeveled",
+    // "koľko stojí webstránka" belongs to the first blog article; this page answers "tvorba webu cena" and "cenník"
+    title: "Cenník tvorby webu – cena webstránky od 300 € | SiteLeveled",
     description:
-      "Web od 300 € (do 7 dní), e-shop od 1 000 € (do 14 dní), SEO audit 199 €, správa webu od 30 €/mesiac. Bez zálohy – platíte až po spustení.",
+      "Cena tvorby webu: web od 300 € do 7 dní, e-shop od 1 000 € do 14 dní, SEO audit 199 €, správa webu od 30 €/mesiac. Bez zálohy – platíte až po spustení.",
   },
   {
     path: "/portfolio/",

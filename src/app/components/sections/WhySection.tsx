@@ -3,9 +3,18 @@ import { Link } from "react-router";
 import { AnimateIn } from "../AnimateIn";
 import { SectionHeading } from "../fx/SectionHeading";
 
-const benefits: { title: string; text: string; link?: { to: string; label: string } }[] = [
-  { title: "Individuálny prístup", text: "Každý návrh robíme na mieru – žiadne šablóny." },
-  { title: "Rýchlosť", text: "Návrh do 24 hodín, web do 7 dní, e-shop do 14 dní." },
+// The links give the service pages a link from the home page body, with the words people search for
+const benefits: { title: string; text: string; link?: { to: string; label: string; skOnly?: boolean } }[] = [
+  {
+    title: "Individuálny prístup",
+    text: "Každý návrh robíme na mieru – žiadne šablóny.",
+    link: { to: "/redizajn-webu/", label: "Redizajn starého webu", skOnly: true },
+  },
+  {
+    title: "Rýchlosť",
+    text: "Návrh do 24 hodín, web do 7 dní, e-shop do 14 dní.",
+    link: { to: "/tvorba-eshopu/", label: "Tvorba e-shopu" },
+  },
   {
     title: "Transparentné ceny",
     text: "Web od 300 €, e-shop od 1 000 €. Žiadna záloha – platíte až po spustení.",
@@ -23,7 +32,7 @@ const benefits: { title: string; text: string; link?: { to: string; label: strin
 const days = ["D1", "D2", "D3", "D4", "D5", "D6", "D7"];
 
 export function WhySection() {
-  const { t: tr, link: localLink } = useI18n();
+  const { t: tr, link: localLink, locale } = useI18n();
   return (
     <section className="pt-28 md:pt-36">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
@@ -56,7 +65,8 @@ export function WhySection() {
               <AnimateIn key={benefit.title} delay={i * 0.06}>
                 <h3 className="text-[1.2rem] font-extrabold text-ink">{tr(benefit.title)}</h3>
                 <p className="mt-2.5 text-[0.98rem] leading-relaxed text-subtle">{tr(benefit.text)}</p>
-                {benefit.link && (
+                {/* Slovak-only pages have no English twin */}
+                {benefit.link && (!benefit.link.skOnly || locale === "sk") && (
                   <Link to={localLink(benefit.link.to)} className="mt-2.5 inline-block text-[0.95rem] font-bold text-ink underline underline-offset-4 hover:text-blue-ink">
                     {tr(benefit.link.label)}{" →"}
                   </Link>

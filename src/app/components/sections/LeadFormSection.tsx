@@ -18,8 +18,17 @@ const inputClass = (error?: string) =>
 const labelClass = "mb-2 block text-[0.88rem] font-bold text-ink";
 const errorClass = "mt-1.5 text-[0.8rem] font-semibold text-[#C81E3A]";
 
+/** Heading, promises and button for a page that sells something other than a new website (Slovak only pages) */
+export interface LeadFormIntro {
+  eyebrow: string;
+  title: string;
+  text: string;
+  promises: string[];
+  submit: string;
+}
+
 /** `interest` goes into the enquiry e-mail as "Záujem: …"; `form` is the label the statistics count it under */
-export function LeadFormSection({ interest, form = "uvod" }: { interest?: string; form?: EnquiryForm }) {
+export function LeadFormSection({ interest, form = "uvod", intro }: { interest?: string; form?: EnquiryForm; intro?: LeadFormIntro }) {
   const { t: tr, link: localLink, locale: language } = useI18n();
   const [formData, setFormData] = useState({
     name: "",
@@ -84,6 +93,8 @@ export function LeadFormSection({ interest, form = "uvod" }: { interest?: string
           hasWeb: webUrl ? "ano" : "",
           webUrl,
           notes: interest && `Záujem: ${interest}`,
+          // The default confirmation e-mail promises a website proposal; the contact one only a reply
+          ...(intro ? { source: "kontakt" } : {}),
           // Read on the server: a bot fills in the hidden field or submits within moments of the page loading
           website: formData.website,
           elapsed: Math.round(performance.now()),
@@ -106,16 +117,16 @@ export function LeadFormSection({ interest, form = "uvod" }: { interest?: string
     }
   };
 
-  const promises = ["Do 24 hodín vás kontaktujeme", "Žiadny spam, žiadne záväzky", "Platíte až po spustení webu"];
+  const promises = intro?.promises ?? ["Do 24 hodín vás kontaktujeme", "Žiadny spam, žiadne záväzky", "Platíte až po spustení webu"];
 
   return (
     <section id="formular" className="scroll-mt-20 pt-28 md:pt-36">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-12 rounded-[28px] border border-line bg-white px-5 py-10 sm:px-10 sm:py-14 lg:grid-cols-2 lg:gap-16 lg:p-16">
           <AnimateIn>
-            <p className="mb-5 text-[0.8rem] font-bold uppercase tracking-[0.12em] text-body">{tr("Návrh zadarmo")}</p>
-            <h2 className="font-heading text-title font-black text-ink">{tr("Chcete návrh")} {tr("zadarmo?")}</h2>
-            <p className="mt-5 text-[1.15rem] leading-relaxed text-body">{tr("Stačí meno, email a pár slov o vašej firme. Zvyšok doladíme spolu.")}</p>
+            <p className="mb-5 text-[0.8rem] font-bold uppercase tracking-[0.12em] text-body">{intro ? intro.eyebrow : tr("Návrh zadarmo")}</p>
+            <h2 className="font-heading text-title font-black text-ink">{intro ? intro.title : <>{tr("Chcete návrh")} {tr("zadarmo?")}</>}</h2>
+            <p className="mt-5 text-[1.15rem] leading-relaxed text-body">{intro ? intro.text : tr("Stačí meno, email a pár slov o vašej firme. Zvyšok doladíme spolu.")}</p>
             <ul className="mt-8 flex flex-col gap-3.5 text-[1.05rem] text-ink-2">
               {promises.map((promise) => (
                 <li key={promise} className="flex items-center gap-3">
@@ -228,7 +239,7 @@ export function LeadFormSection({ interest, form = "uvod" }: { interest?: string
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 00-8 8h4z" />
                           </svg>{tr("Odosielam...")}</>
                       ) : (
-                        <>{tr("Odoslať a získať návrh zadarmo ")}<ArrowRight size={18} className="text-mint" /></>
+                        <>{intro ? `${intro.submit} ` : tr("Odoslať a získať návrh zadarmo ")}<ArrowRight size={18} className="text-mint" /></>
                       )}
                     </button>
                     {submitError && (
@@ -267,7 +278,7 @@ export function LeadFormSection({ interest, form = "uvod" }: { interest?: string
                     <CheckCircle2 size={32} className="text-teal" />
                   </div>
                   <h3 className="mb-3 text-[1.6rem] font-black text-ink">{tr("Ďakujeme!")}</h3>
-                  <p className="max-w-sm text-[1rem] leading-relaxed text-body">{tr("Váš formulár bol odoslaný. Do 24 hodín sa vám ozveme s profesionálnym návrhom vašej webstránky.")}</p>
+                  <p className="max-w-sm text-[1rem] leading-relaxed text-body">{intro ? "Váš formulár bol odoslaný. Ozveme sa vám do 24 hodín v pracovný deň." : tr("Váš formulár bol odoslaný. Do 24 hodín sa vám ozveme s profesionálnym návrhom vašej webstránky.")}</p>
                 </motion.div>
               )}
             </AnimatePresence>

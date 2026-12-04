@@ -95,6 +95,10 @@ const faqs = [
     a: "Dizajn vždy schvaľujete ešte pred programovaním, takže prekvapenia nehrozia. A keďže platíte až po spustení, neriskujete nič.",
   },
   {
+    q: "Koľko stojí správa webu?",
+    a: "Správa webu stojí od 30 € mesačne a zahŕňa aktualizácie, zálohy, monitoring a podporu. Je dobrovoľná: objednáte si ju, len ak o ňu máte záujem.",
+  },
+  {
     q: "Potrebujem aj hosting a doménu?",
     a: "Doménu si registrujete na svoje meno. S hostingom radi pomôžeme — odporúčame rýchle a spoľahlivé riešenia.",
   },
@@ -257,12 +261,20 @@ export function PricingPage() {
             </dl>
           </div>
 
-          {/* The article is Slovak only */}
+          {/* The article and the SEO and maintenance pages are Slovak only */}
           {language === "sk" && (
-            <p className="mt-12 max-w-3xl text-[1.05rem] leading-relaxed text-body">
-              Podrobne o tom, čo je v cene, čo ju zvyšuje a s čím počítať každý rok, píšeme v článku{" "}
-              <Link to="/blog/kolko-stoji-webstranka/" className="font-bold text-ink underline underline-offset-4 hover:text-blue-ink">Koľko stojí webstránka a od čoho závisí cena</Link>.
-            </p>
+            <div className="mt-12 max-w-3xl space-y-4 text-[1.05rem] leading-relaxed text-body">
+              <p>
+                Podrobne o tom, čo je v cene, čo ju zvyšuje a s čím počítať každý rok, píšeme v článku{" "}
+                <Link to="/blog/kolko-stoji-webstranka/" className="font-bold text-ink underline underline-offset-4 hover:text-blue-ink">Koľko stojí webstránka a od čoho závisí cena</Link>.
+              </p>
+              <p>
+                SEO optimalizácia hotového webu stojí od 390 € a firemný profil na Googli 99 €. Viac na stránke{" "}
+                <Link to="/seo-optimalizacia-webu/" className="font-bold text-ink underline underline-offset-4 hover:text-blue-ink">SEO optimalizácia webu</Link>.
+                {" "}Čo zahŕňa mesačná správa a koľko stojí správa e-shopu, nájdete na stránke{" "}
+                <Link to="/sprava-webu/" className="font-bold text-ink underline underline-offset-4 hover:text-blue-ink">Správa webu</Link>.
+              </p>
+            </div>
           )}
         </div>
       </section>

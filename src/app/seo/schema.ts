@@ -114,6 +114,26 @@ const SERVICES = [
   },
   {
     "@type": "Service",
+    "@id": `${SITE}/sluzby/#seo-optimalizacia`,
+    name: "SEO optimalizácia webu",
+    serviceType: "SEO optimalizácia",
+    provider: { "@id": ORG },
+    areaServed: { "@type": "Country", name: "Slovensko" },
+    offers: offer(
+      { "@type": "PriceSpecification", minPrice: 390, priceCurrency: "EUR" },
+      "Jednorazovo od 390 € za web do 10 podstránok, vrátane SEO auditu. Platíte až po dokončení."
+    ),
+  },
+  {
+    "@type": "Service",
+    "@id": `${SITE}/sluzby/#firemny-profil`,
+    name: "Firemný profil na Googli",
+    serviceType: "Lokálne SEO",
+    provider: { "@id": ORG },
+    offers: { "@type": "Offer", url: `${SITE}/cennik/`, price: 99, priceCurrency: "EUR" },
+  },
+  {
+    "@type": "Service",
     "@id": `${SITE}/sluzby/#sprava-webu`,
     name: "Správa webu",
     serviceType: "Správa a údržba webu",
@@ -187,6 +207,8 @@ export function jsonLd(page: PageMeta) {
   if (page.locale === "sk" && (page.path === "/sluzby/" || page.path === "/cennik/")) graph.push(...SERVICES);
   if (page.path === "/tvorba-eshopu/") graph.push(...SERVICES.filter((s) => s["@id"].endsWith("#tvorba-eshopu")));
   if (page.id === "nitra" || page.id === "redizajn") graph.push(...SERVICES.filter((s) => s["@id"].endsWith("#tvorba-webu")));
+  if (page.id === "seoOptimalizacia") graph.push(...SERVICES.filter((s) => /#(seo-optimalizacia|seo-audit|firemny-profil)$/.test(s["@id"])));
+  if (page.id === "spravaWebu") graph.push(...SERVICES.filter((s) => s["@id"].endsWith("#sprava-webu")));
   if (page.locale === "en" && ["services", "pricing", "onlineStores"].includes(page.id)) {
     const names = page.id === "onlineStores" ? ["Custom online store"] : ["Custom website", "Custom online store", "Manual SEO audit", "Website maintenance"];
     graph.push(...names.map((name, i) => {

@@ -21,12 +21,20 @@ const faqs = [
     a: "Po odsúhlasení návrhu dohodíme termín, cenu a podmienky spolupráce. Celý proces je transparentný.",
   },
   {
-    q: "Koľko stojí kompletná webstránka?",
+    q: "Koľko stojí tvorba webstránky?",
     a: "Jednoduchý web od 300 €, e-shop od 1 000 €. Presná cena závisí od rozsahu – v návrhu dostanete aj cenovú ponuku, vopred a bez prekvapení. Zálohu neplatíte, platíte až po spustení webu.",
   },
   {
-    q: "Ako dlho trvá výroba webu?",
+    q: "Ako dlho trvá tvorba webu?",
     a: "Jednoduchý web je hotový do 7 dní, e-shop do 14 dní od schválenia návrhu a dodania podkladov.",
+  },
+  {
+    q: "Robíte aj e-shopy a redizajn starého webu?",
+    a: "Áno. Tvorba e-shopu na mieru stojí od 1 000 € a e-shop je hotový do 14 dní. Redizajn starého webu stojí rovnako ako nový web, od 300 €.",
+  },
+  {
+    q: "Je v cene aj SEO?",
+    a: "Základné SEO nastavenie je súčasťou každého webu, ktorý robíme. Ak chcete viac, SEO optimalizácia hotového webu stojí od 390 € a firemný profil na Googli 99 €.",
   },
 ];
 

@@ -3,7 +3,7 @@ import { useI18n } from "../i18n/LocaleContext";
 import { FormEvent, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
-import { Check, ExternalLink, Link2, Loader2, RotateCcw, Search } from "lucide-react";
+import { ArrowRight, Check, ExternalLink, Link2, Loader2, RotateCcw, Search } from "lucide-react";
 import { AnimateIn } from "../components/AnimateIn";
 import { FaqAccordion } from "../components/fx/FaqAccordion";
 import { GlowCard } from "../components/fx/GlowCard";
@@ -277,6 +277,18 @@ function Results({ job, onReset }: { job: AuditJob; onReset: () => void }) {
         </a>
       )}
       {language !== "en" && <p className="mt-1 text-[0.75rem] text-subtle">{tr("Detailný report je v angličtine (Unlighthouse).")}</p>}
+      {/* The SEO page is Slovak only. Someone looking at a weak score is closest to ordering the fix */}
+      {language === "sk" && (
+        <div className="mt-8 flex flex-col gap-4 rounded-2xl bg-panel p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div>
+            <p className="font-heading text-[1.05rem] font-bold text-ink">Chcete, aby sme to opravili?</p>
+            <p className="mt-1 text-[0.9rem] text-body">SEO optimalizácia hotového webu od 390 €, bez zálohy. Platíte až po dokončení.</p>
+          </div>
+          <Link to="/seo-optimalizacia-webu/" className="inline-flex shrink-0 items-center gap-2 text-[0.95rem] font-bold text-ink underline underline-offset-4 hover:text-blue-ink">
+            SEO optimalizácia webu <ArrowRight size={16} />
+          </Link>
+        </div>
+      )}
     </div>
   );
 }
@@ -540,6 +552,12 @@ export function SeoAuditPage() {
               <p>{tr("Bezplatná kontrola je automatické skóre. SEO audit za 199 € robíme ručne: prejdeme indexovanie, štruktúru a odkazy, titulky a nadpisy aj to, či texty zodpovedajú tomu, čo ľudia hľadajú. Dostanete písomnú správu a zoznam opráv zoradený podľa dôležitosti.")}{" "}
                 <Link to={localLink("/cennik/")} className="text-blue-ink underline underline-offset-2 hover:text-ink">{tr("Pozrieť cenník →")}</Link>
               </p>
+              {language === "sk" && (
+                <p className="mt-3">
+                  Ak chcete opravy aj zapracovať, pozrite si{" "}
+                  <Link to="/seo-optimalizacia-webu/" className="text-blue-ink underline underline-offset-2 hover:text-ink">SEO optimalizáciu webu od 390 €</Link>. Audit je v nej zahrnutý, a ak ste si ho už kúpili, 199 € odpočítame.
+                </p>
+              )}
             </div>
           </AnimateIn>
         </div>

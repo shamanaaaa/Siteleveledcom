@@ -1552,6 +1552,13 @@
     ]
   },
   {
+    "sk": "Redizajn starého webu",
+    "files": [
+      "src/app/pages/ServicesPage.tsx",
+      "src/app/components/sections/WhySection.tsx"
+    ]
+  },
+  {
     "sk": "SEO AUDIT",
     "files": [
       "src/app/pages/PricingPage.tsx"
@@ -1675,6 +1682,18 @@
   },
   {
     "sk": "Potrebujem aj hosting a doménu?",
+    "files": [
+      "src/app/pages/PricingPage.tsx"
+    ]
+  },
+  {
+    "sk": "Koľko stojí správa webu?",
+    "files": [
+      "src/app/pages/PricingPage.tsx"
+    ]
+  },
+  {
+    "sk": "Správa webu stojí od 30 € mesačne a zahŕňa aktualizácie, zálohy, monitoring a podporu. Je dobrovoľná: objednáte si ju, len ak o ňu máte záujem.",
     "files": [
       "src/app/pages/PricingPage.tsx"
     ]
@@ -2451,7 +2470,8 @@
   {
     "sk": "Od 30 € mesačne",
     "files": [
-      "src/app/pages/ProcessPage.tsx"
+      "src/app/pages/ProcessPage.tsx",
+      "src/app/pages/ServicesPage.tsx"
     ]
   },
   {
@@ -3013,13 +3033,13 @@
     ]
   },
   {
-    "sk": "Buďte tam, kde vás hľadajú.",
+    "sk": "Optimalizácia webu pre vyhľadávače.",
     "files": [
       "src/app/pages/ServicesPage.tsx"
     ]
   },
   {
-    "sk": "Ak vás Google nenájde, zákazník tiež nie. Optimalizujeme, aby ste boli viditeľní tam, kde na tom záleží.",
+    "sk": "Ak vás Google nenájde, zákazník tiež nie. Základné SEO nastavenie je súčasťou každého webu, ktorý robíme. Pri SEO optimalizácii ideme ďalej: rýchlosť, štruktúra, texty aj firemný profil na Googli.",
     "files": [
       "src/app/pages/ServicesPage.tsx"
     ]
@@ -3055,7 +3075,7 @@
     ]
   },
   {
-    "sk": "Slová, ktoré predávajú.",
+    "sk": "Texty na web, ktoré predávajú.",
     "files": [
       "src/app/pages/ServicesPage.tsx"
     ]
@@ -3091,7 +3111,7 @@
     ]
   },
   {
-    "sk": "Váš web v dobrých rukách.",
+    "sk": "Správa webu bez starostí.",
     "files": [
       "src/app/pages/ServicesPage.tsx"
     ]
@@ -3133,7 +3153,7 @@
     ]
   },
   {
-    "sk": "Zistite, čo brzdí váš rast.",
+    "sk": "Kontrola webu: zistite, čo brzdí váš rast.",
     "files": [
       "src/app/pages/ServicesPage.tsx"
     ]
@@ -3158,6 +3178,12 @@
   },
   {
     "sk": "SEO audit 199 €",
+    "files": [
+      "src/app/pages/ServicesPage.tsx"
+    ]
+  },
+  {
+    "sk": "SEO optimalizácia od 390 € · Firemný profil na Googli 99 €",
     "files": [
       "src/app/pages/ServicesPage.tsx"
     ]
@@ -3319,7 +3345,7 @@
     ]
   },
   {
-    "sk": "Koľko stojí kompletná webstránka?",
+    "sk": "Koľko stojí tvorba webstránky?",
     "files": [
       "src/app/components/sections/FaqSection.tsx"
     ]
@@ -3331,7 +3357,31 @@
     ]
   },
   {
-    "sk": "Ako dlho trvá výroba webu?",
+    "sk": "Ako dlho trvá tvorba webu?",
+    "files": [
+      "src/app/components/sections/FaqSection.tsx"
+    ]
+  },
+  {
+    "sk": "Robíte aj e-shopy a redizajn starého webu?",
+    "files": [
+      "src/app/components/sections/FaqSection.tsx"
+    ]
+  },
+  {
+    "sk": "Áno. Tvorba e-shopu na mieru stojí od 1 000 € a e-shop je hotový do 14 dní. Redizajn starého webu stojí rovnako ako nový web, od 300 €.",
+    "files": [
+      "src/app/components/sections/FaqSection.tsx"
+    ]
+  },
+  {
+    "sk": "Je v cene aj SEO?",
+    "files": [
+      "src/app/components/sections/FaqSection.tsx"
+    ]
+  },
+  {
+    "sk": "Základné SEO nastavenie je súčasťou každého webu, ktorý robíme. Ak chcete viac, SEO optimalizácia hotového webu stojí od 390 € a firemný profil na Googli 99 €.",
     "files": [
       "src/app/components/sections/FaqSection.tsx"
     ]
@@ -4463,7 +4513,7 @@
     ]
   },
   {
-    "sk": "Weby na mieru. Bez kompromisov.",
+    "sk": "Tvorba webu na mieru: weby aj e-shopy.",
     "files": [
       "src/app/pages/ServicesPage.tsx"
     ]

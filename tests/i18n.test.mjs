@@ -137,6 +137,9 @@ test('built files have localized body, metadata, alternates, preloads, and sitem
   // The Nitra and redesign pages name the website service they sell, and the home page links to the Nitra page
   for (const path of ['tvorba-webstranok-nitra', 'redizajn-webu']) assert.match(fs.readFileSync(`dist/${path}/index.html`, 'utf8'), /"@id":"https:\/\/siteleveled\.com\/sluzby\/#tvorba-webu"/, path);
   assert.match(fs.readFileSync('dist/index.html', 'utf8'), /href="\/tvorba-webstranok-nitra\/"/);
+  // The SEO and maintenance pages name the services they sell
+  assert.match(fs.readFileSync('dist/seo-optimalizacia-webu/index.html', 'utf8'), /"@id":"https:\/\/siteleveled\.com\/sluzby\/#seo-optimalizacia"/);
+  assert.match(fs.readFileSync('dist/sprava-webu/index.html', 'utf8'), /"@id":"https:\/\/siteleveled\.com\/sluzby\/#sprava-webu"/);
   const home = fs.readFileSync('dist/en/index.html', 'utf8');
   const portfolio = fs.readFileSync('dist/en/portfolio/index.html', 'utf8');
   for (const preview of fs.readdirSync('public').filter(file => file.endsWith('-preview.webp'))) {
