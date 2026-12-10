@@ -134,6 +134,9 @@ app.post("/api/navrh", async (req, res) => {
 // ── /api/seo-audit (customer SEO audit via Unlighthouse) ────
 app.use("/api/seo-audit", seoAudit);
 
+// ── /api/google-reviews (live reviews of the Google Business Profile) ──
+app.use("/api/google-reviews", require("./googleReviews"));
+
 // ── /api/csp-report ─────────────────────────────────────────
 // Browsers post Content-Security-Policy violations here (policy in nginx, docs/security-headers.md).
 // Logged to the journal only; at most 100 an hour so junk posts can't flood it.

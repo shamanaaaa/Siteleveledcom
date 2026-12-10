@@ -1,5 +1,6 @@
 import { ROUTES, SK_ONLY_ROUTES, localeForPath, normalizePath, type Locale, type PageId, type SkOnlyId } from "../i18n/routes";
 import { POSTS, postPath } from "../blog/posts";
+import { WRITE_REVIEW_URL } from "../lib/googleReviews";
 /*
  * Search metadata of every route. scripts/seoPages.ts writes a static dist/<path>/index.html
  * with this head for each entry (nginx serves dist/ as plain files, so crawlers only see what
@@ -25,6 +26,8 @@ export interface PageMeta {
   robots?: string;
   /** Not pre-rendered: what it shows depends on the browser (the owner's token in localStorage) */
   clientOnly?: boolean;
+  /** The static file forwards here at once (meta refresh); only for noindex pages */
+  redirect?: string;
   /** Middle breadcrumb level, for pages below another page */
   parent?: { name: string; path: string };
   /** Blog articles: ISO dates for og:type article and BlogPosting */
@@ -105,6 +108,15 @@ const SK_PAGES = [
     image: "/og/vianoce.png",
     imageAlt: "Vianočná súťaž SiteLeveled: vyhrajte nový web za 300 €",
     robots: "noindex, follow",
+  },
+  {
+    // Short address for the QR code and emails: forwards to Google's review form
+    path: "/recenzia/",
+    name: "Recenzia na Google",
+    title: "Napíšte nám recenziu na Google | SiteLeveled",
+    description: "Ohodnoťte spoluprácu so SiteLeveled na Google. Táto adresa vás presmeruje rovno na formulár recenzie.",
+    robots: "noindex, follow",
+    redirect: WRITE_REVIEW_URL,
   },
   {
     path: "/cennik/",

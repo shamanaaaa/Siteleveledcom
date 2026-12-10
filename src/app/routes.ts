@@ -24,6 +24,7 @@ const loaders = {
   MaintenancePage: () => import("./pages/MaintenancePage").then(m => ({ Component: m.MaintenancePage })),
   ContestPage: () => import("./pages/ContestPage").then(m => ({ Component: m.ContestPage })),
   ContestRulesPage: () => import("./pages/ContestRulesPage").then(m => ({ Component: m.ContestRulesPage })),
+  ReviewPage: () => import("./pages/ReviewPage").then(m => ({ Component: m.ReviewPage })),
   BlogPostPage: () => import("./pages/BlogPostPage").then(m => ({ Component: m.BlogPostPage })),
   SeoAuditAdminPage: () => import("./pages/SeoAuditAdminPage").then(m => ({ Component: m.SeoAuditAdminPage })),
   NotFoundPage: () => import("./pages/NotFoundPage").then(m => ({ Component: m.NotFoundPage })),

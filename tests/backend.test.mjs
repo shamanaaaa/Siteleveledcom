@@ -305,3 +305,60 @@ test('security headers: no framework banner, sandboxed reports, CSP reports acce
   const violation = await fetch(base + '/api/csp-report', { method: 'POST', headers: { 'Content-Type': 'application/csp-report' }, body: JSON.stringify({ 'csp-report': { 'blocked-uri': 'https://evil.test/x.js' } }) });
   assert.equal(violation.status, 204);
 });
+test('Google reviews: off without key or place, then live from Places API with attribution, failures hidden', async () => {
+  const profile = require('../server/googleProfile.json');
+  const saved = { placeId: profile.placeId, key: process.env.GOOGLE_PLACES_API_KEY, fetch: globalThis.fetch };
+  delete process.env.GOOGLE_PLACES_API_KEY;
+  try {
+    assert.equal((await fetch(base + '/api/google-reviews')).status, 503);
+    profile.placeId = 'ChIJfixture';
+    process.env.GOOGLE_PLACES_API_KEY = 'fixture-key';
+    const calls = [];
+    let reply = new Response(JSON.stringify({
+      rating: 4.8, userRatingCount: 6, googleMapsUri: 'https://maps.google.com/?cid=1',
+      reviews: [
+        { rating: 5, relativePublishTimeDescription: 'a week ago', text: { text: 'Great work', languageCode: 'en' }, originalText: { text: 'Super práca', languageCode: 'sk' }, authorAttribution: { displayName: 'Jana', uri: 'https://www.google.com/maps/contrib/1', photoUri: 'https://lh3.googleusercontent.com/a/x' }, googleMapsUri: 'https://www.google.com/maps/reviews/1' },
+        { rating: 4, authorAttribution: { displayName: 'Stars only' } },
+      ],
+    }));
+    globalThis.fetch = async (url, init) => {
+      if (!String(url).startsWith('https://places.googleapis.com/')) return saved.fetch(url, init);
+      calls.push({ url: String(url), headers: init.headers });
+      return reply;
+    };
+    const response = await saved.fetch(base + '/api/google-reviews?lang=en');
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+    assert.deepEqual(await response.json(), {
+      rating: 4.8, count: 6, url: 'https://maps.google.com/?cid=1',
+      reviews: [{ author: 'Jana', authorUrl: 'https://www.google.com/maps/contrib/1', photo: '/api/google-reviews/photo?u=https%3A%2F%2Flh3.googleusercontent.com%2Fa%2Fx', rating: 5, text: 'Great work', translated: true, when: 'a week ago', url: 'https://www.google.com/maps/reviews/1' }],
+    });
+    assert.equal(calls[0].url, 'https://places.googleapis.com/v1/places/ChIJfixture?languageCode=en');
+    assert.equal(calls[0].headers['X-Goog-Api-Key'], 'fixture-key');
+    assert.equal(calls[0].headers['X-Goog-FieldMask'], 'rating,userRatingCount,reviews,googleMapsUri');
+    reply = new Response('quota exceeded', { status: 429 });
+    const failed = await saved.fetch(base + '/api/google-reviews?lang=fr');
+    assert.equal(failed.status, 502);
+    assert.match(calls[1].url, /languageCode=sk$/);
+    // Photos come through the server, from Google's image host only
+    let photoCalls = 0;
+    globalThis.fetch = async (url, init) => {
+      if (!String(url).startsWith('https://lh3.googleusercontent.com/')) return saved.fetch(url, init);
+      photoCalls++;
+      return new Response(new Uint8Array([1, 2, 3]), { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=86400' } });
+    };
+    const photo = await saved.fetch(base + '/api/google-reviews/photo?u=https%3A%2F%2Flh3.googleusercontent.com%2Fa%2Fx');
+    assert.equal(photo.status, 200);
+    assert.equal(photo.headers.get('content-type'), 'image/jpeg');
+    assert.equal(photo.headers.get('cache-control'), 'public, max-age=86400');
+    assert.deepEqual([...new Uint8Array(await photo.arrayBuffer())], [1, 2, 3]);
+    for (const u of ['https://evil.test/x.jpg', 'http://lh3.googleusercontent.com/a/x', 'https://lh3.googleusercontent.com.evil.test/x', 'not a url', '']) {
+      assert.equal((await saved.fetch(base + '/api/google-reviews/photo?u=' + encodeURIComponent(u))).status, 400, u);
+    }
+    assert.equal(photoCalls, 1);
+  } finally {
+    profile.placeId = saved.placeId;
+    globalThis.fetch = saved.fetch;
+    if (saved.key === undefined) delete process.env.GOOGLE_PLACES_API_KEY; else process.env.GOOGLE_PLACES_API_KEY = saved.key;
+  }
+});

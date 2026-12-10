@@ -28,6 +28,8 @@ export const SK_ONLY_ROUTES = [
   // The Christmas giveaway 2026 (lib/contest.ts); noindex, linked from Facebook and Instagram
   { id: "vianoce", module: "ContestPage", path: "/vianoce/" },
   { id: "vianocePravidla", module: "ContestRulesPage", path: "/vianoce/pravidla/" },
+  // Short address on the review QR code; noindex, forwards to Google's review form (lib/googleReviews.ts)
+  { id: "recenzia", module: "ReviewPage", path: "/recenzia/" },
 ] as const;
 export type SkOnlyId = typeof SK_ONLY_ROUTES[number]["id"];
 export const normalizePath = (path: string) => `${path.replace(/\/+$/, "")}/`;

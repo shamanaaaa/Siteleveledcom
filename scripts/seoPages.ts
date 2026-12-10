@@ -48,6 +48,7 @@ function headHtml(page: PageMeta) {
     `<meta name="twitter:card" content="summary_large_image" />`,
   ];
   if (page.robots) tags.push(`<meta name="robots" content="${page.robots}" />`);
+  if (page.redirect) tags.push(`<meta http-equiv="refresh" content="0; url=${escapeHtml(page.redirect)}" />`);
   if (indexable) {
     tags.push(`<link rel="canonical" href="${SITE}${page.path}" />`);
     tags.push(`<script type="application/ld+json">${scriptJson(jsonLd(page))}</script>`);

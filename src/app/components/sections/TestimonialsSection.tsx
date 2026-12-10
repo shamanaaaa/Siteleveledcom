@@ -2,6 +2,7 @@ import { useI18n } from "../../i18n/LocaleContext";
 import { Facebook } from "lucide-react";
 import { AnimateIn } from "../AnimateIn";
 import { SectionHeading } from "../fx/SectionHeading";
+import { GoogleReviews } from "./GoogleReviews";
 
 // Recommendations from the SiteLeveled Facebook page, quoted as written
 const testimonials = [
@@ -86,6 +87,8 @@ export function TestimonialsSection() {
             </AnimateIn>
           ))}
         </div>
+
+        <GoogleReviews />
       </div>
     </section>
   );
