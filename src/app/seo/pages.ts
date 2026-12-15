@@ -89,6 +89,14 @@ const SK_PAGES = [
       "Správa webu za 30 € mesačne: zálohy, aktualizácie, sledovanie dostupnosti a drobné úpravy. Spravujeme aj WordPress a weby od iných firiem. Bez viazanosti.",
   },
   {
+    // Slovak only: one-off repairs of WordPress websites, also by other companies
+    path: "/oprava-wordpress-webu/",
+    name: "Oprava WordPress webu",
+    title: "Oprava WordPress webu od 50 € | SiteLeveled",
+    description:
+      "Oprava WordPress webu od 50 €, vyčistenie napadnutého webu od 199 €. Prvá kontrola je zadarmo, cenu poznáte vopred a platíte až po oprave.",
+  },
+  {
     // Slovak only, for the Christmas giveaway 2026 on Facebook and Instagram; kept out of the index
     // because it ends on 20 December. The link preview comes from scripts/cityPages.ts
     path: "/vianoce/",

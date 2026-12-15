@@ -209,7 +209,8 @@ export function MaintenancePage() {
           />
           <AnimateIn>
             <p className="text-[1rem] leading-relaxed text-body">
-              Ak web meníte len zriedka a hosting ho zálohuje, správu si objednávať nemusíte. Keď budete niečo potrebovať, ozvite sa a úpravu vám vopred naceníme.
+              Ak web meníte len zriedka a hosting ho zálohuje, správu si objednávať nemusíte. Keď budete niečo potrebovať, ozvite sa a úpravu vám vopred naceníme. Ak sa na webe niečo pokazilo, stačí jednorazová{" "}
+              <Link to="/oprava-wordpress-webu/" className={textLink}>oprava WordPress webu</Link>.
             </p>
           </AnimateIn>
         </div>

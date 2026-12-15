@@ -25,6 +25,7 @@ export const SK_ONLY_ROUTES = [
   { id: "redizajn", module: "RedesignPage", path: "/redizajn-webu/" },
   { id: "seoOptimalizacia", module: "SeoOptimizationPage", path: "/seo-optimalizacia-webu/" },
   { id: "spravaWebu", module: "MaintenancePage", path: "/sprava-webu/" },
+  { id: "opravaWordpress", module: "WordPressRepairPage", path: "/oprava-wordpress-webu/" },
   // The Christmas giveaway 2026 (lib/contest.ts); noindex, linked from Facebook and Instagram
   { id: "vianoce", module: "ContestPage", path: "/vianoce/" },
   { id: "vianocePravidla", module: "ContestRulesPage", path: "/vianoce/pravidla/" },

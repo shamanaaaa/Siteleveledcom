@@ -24,6 +24,8 @@ export interface LeadFormIntro {
   title: string;
   text: string;
   promises: string[];
+  /** Adds an optional free-text field; the answer goes into the enquiry e-mail under this label */
+  question?: { label: string; placeholder: string };
   submit: string;
 }
 
@@ -35,6 +37,7 @@ export function LeadFormSection({ interest, form = "uvod", intro }: { interest?:
     email: "",
     company: "",
     webUrl: "",
+    problem: "",
     website: "",
   });
   const [submitted, setSubmitted] = useState(false);
@@ -92,7 +95,10 @@ export function LeadFormSection({ interest, form = "uvod", intro }: { interest?:
           company: formData.company,
           hasWeb: webUrl ? "ano" : "",
           webUrl,
-          notes: interest && `Záujem: ${interest}`,
+          notes: [
+            interest && `Záujem: ${interest}`,
+            intro?.question && formData.problem.trim() && `${intro.question.label} ${formData.problem.trim()}`,
+          ].filter(Boolean).join("\n") || undefined,
           // The default confirmation e-mail promises a website proposal; the contact one only a reply
           ...(intro ? { source: "kontakt" } : {}),
           // Read on the server: a bot fills in the hidden field or submits within moments of the page loading
@@ -224,6 +230,20 @@ export function LeadFormSection({ interest, form = "uvod", intro }: { interest?:
                       className={inputClass()}
                     />
                   </div>
+                  {intro?.question && (
+                    <div>
+                      <label htmlFor="lead-problem" className={labelClass}>{intro.question.label}</label>
+                      <textarea
+                        id="lead-problem"
+                        name="problem"
+                        rows={4}
+                        value={formData.problem}
+                        onChange={(e) => handleChange("problem", e.target.value)}
+                        placeholder={intro.question.placeholder}
+                        className={`${inputClass()} h-auto resize-none py-3`}
+                      />
+                    </div>
+                  )}
 
                   <div>
                     <div ref={turnstile.box} className="mb-4 empty:hidden" />

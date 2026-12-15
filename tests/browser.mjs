@@ -14,7 +14,7 @@ const server = app.listen(0, '127.0.0.1');
 await new Promise(resolve => server.once('listening', resolve));
 const base = `http://127.0.0.1:${server.address().port}`;
 // Before React takes over, a form without a method would send its fields as a GET into the URL
-for (const [route, form] of [['/', 'lead-form'], ['/kontakt/', 'contact-form'], ['/seo-audit/', 'audit-form'], ['/en/', 'lead-form'], ['/redizajn-webu/', 'lead-form'], ['/seo-optimalizacia-webu/', 'lead-form'], ['/sprava-webu/', 'lead-form']]) {
+for (const [route, form] of [['/', 'lead-form'], ['/kontakt/', 'contact-form'], ['/seo-audit/', 'audit-form'], ['/en/', 'lead-form'], ['/redizajn-webu/', 'lead-form'], ['/seo-optimalizacia-webu/', 'lead-form'], ['/sprava-webu/', 'lead-form'], ['/oprava-wordpress-webu/', 'lead-form']]) {
   const html = await (await fetch(base + route)).text();
   const formHtml = html.slice(html.indexOf(`id="${form}"`));
   const button = formHtml.match(/<button[^>]*type="submit"[^>]*>/)?.[0] || '';
@@ -108,7 +108,7 @@ async function submitContact(page) {
 async function checkContrast() {
   // Measures every page in both languages: text and placeholders must stay readable, and links inside text must not rely on colour alone.
   const axe = require.resolve('axe-core/axe.min.js');
-  const routes = ['/en/', '/en/services/', '/en/online-stores/', '/en/pricing/', '/en/portfolio/', '/en/process/', '/en/about/', '/en/contact/', '/en/seo-audit/', '/en/privacy/', '/en/city/springnitra/', '/', '/sluzby/', '/tvorba-eshopu/', '/tvorba-webstranok-nitra/', '/redizajn-webu/', '/seo-optimalizacia-webu/', '/sprava-webu/', '/cennik/', '/portfolio/', '/proces/', '/o-nas/', '/kontakt/', '/seo-audit/', '/ochrana-osobnych-udajov/', '/blog/', '/blog/kolko-stoji-webstranka/', '/blog/eshop-alebo-web/'];
+  const routes = ['/en/', '/en/services/', '/en/online-stores/', '/en/pricing/', '/en/portfolio/', '/en/process/', '/en/about/', '/en/contact/', '/en/seo-audit/', '/en/privacy/', '/en/city/springnitra/', '/', '/sluzby/', '/tvorba-eshopu/', '/tvorba-webstranok-nitra/', '/redizajn-webu/', '/seo-optimalizacia-webu/', '/sprava-webu/', '/oprava-wordpress-webu/', '/cennik/', '/portfolio/', '/proces/', '/o-nas/', '/kontakt/', '/seo-audit/', '/ochrana-osobnych-udajov/', '/blog/', '/blog/kolko-stoji-webstranka/', '/blog/eshop-alebo-web/'];
   const problems = [];
   for (const width of [1440, 390]) {
     const context = await browser.createBrowserContext();
@@ -166,7 +166,7 @@ async function checkUnavailableBrowserPreferences() {
     }
   }
 }
-// The SEO and maintenance pages sell no website, so their form is sent as a contact message: its
+// The SEO, maintenance and repair pages sell no website, so their form is sent as a contact message: its
 // confirmation e-mail promises a reply, not a website proposal
 async function checkServicePages() {
   const context = await browser.createBrowserContext();
@@ -191,6 +191,17 @@ async function checkServicePages() {
     assert.equal(submitted.at(-1).source, 'kontakt');
     assert.equal(submitted.at(-1).notes, 'Záujem: Správa webu');
     assert.deepEqual(await page.evaluate(() => window.enquiryEvents), [{ event: 'dopyt', data: { formular: 'sprava', jazyk: 'sk' } }]);
+    await clickLink(page, '/oprava-wordpress-webu/');
+    assert.match(await page.$eval('main h1', el => el.textContent), /Oprava WordPress webu/);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'Repair overflow');
+    await page.type('#lead-name', 'Alex Example');
+    await page.type('#lead-email', 'alex@example.test');
+    await page.type('#lead-company', 'Example Co');
+    await page.type('#lead-problem', 'Zmizlo menu');
+    await page.$eval('#lead-form button[type="submit"]', el => el.click());
+    await page.waitForFunction(() => document.querySelector('#formular')?.innerText.includes('Ozveme sa vám do 24 hodín v pracovný deň'));
+    assert.equal(submitted.at(-1).source, 'kontakt');
+    assert.equal(submitted.at(-1).notes, 'Záujem: Oprava WordPress webu\nČo nefunguje? Zmizlo menu');
   } finally {
     await context.close();
   }

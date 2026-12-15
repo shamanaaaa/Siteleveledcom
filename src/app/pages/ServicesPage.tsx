@@ -79,6 +79,7 @@ const services: {
     price: "Od 30 € mesačne",
     links: [
       { to: "/sprava-webu/", label: "Viac o správe webu", skOnly: true },
+      { to: "/oprava-wordpress-webu/", label: "Oprava WordPress webu", skOnly: true },
       { to: "/cennik/", label: "Cenník tvorby webu" },
     ],
     cta: "Chcem spoľahlivú správu",

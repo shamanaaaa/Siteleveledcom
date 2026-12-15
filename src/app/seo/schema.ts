@@ -148,6 +148,23 @@ const SERVICES = [
   },
 ];
 
+// On its own page only: /sluzby/ and /cennik/ do not show the repair prices
+const REPAIR = {
+  "@type": "Service",
+  "@id": `${SITE}/oprava-wordpress-webu/#sluzba`,
+  name: "Oprava WordPress webu",
+  serviceType: "Oprava webu",
+  provider: { "@id": ORG },
+  areaServed: { "@type": "Country", name: "Slovensko" },
+  offers: [
+    { minPrice: 50, description: "Oprava od 50 €. Platíte až po oprave." },
+    { minPrice: 199, description: "Vyčistenie napadnutého webu od 199 €. Platíte až po oprave." },
+  ].map(({ minPrice, description }) => ({
+    ...offer({ "@type": "PriceSpecification", minPrice, priceCurrency: "EUR" }, description),
+    url: `${SITE}/oprava-wordpress-webu/`,
+  })),
+};
+
 function webPage(type: string, page: PageMeta, extra: object = {}) {
   return {
     "@type": type,
@@ -209,6 +226,7 @@ export function jsonLd(page: PageMeta) {
   if (page.id === "nitra" || page.id === "redizajn") graph.push(...SERVICES.filter((s) => s["@id"].endsWith("#tvorba-webu")));
   if (page.id === "seoOptimalizacia") graph.push(...SERVICES.filter((s) => /#(seo-optimalizacia|seo-audit|firemny-profil)$/.test(s["@id"])));
   if (page.id === "spravaWebu") graph.push(...SERVICES.filter((s) => s["@id"].endsWith("#sprava-webu")));
+  if (page.id === "opravaWordpress") graph.push(REPAIR);
   if (page.locale === "en" && ["services", "pricing", "onlineStores"].includes(page.id)) {
     const names = page.id === "onlineStores" ? ["Custom online store"] : ["Custom website", "Custom online store", "Manual SEO audit", "Website maintenance"];
     graph.push(...names.map((name, i) => {
