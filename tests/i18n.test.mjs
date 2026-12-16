@@ -137,6 +137,10 @@ test('built files have localized body, metadata, alternates, preloads, and sitem
   // The Nitra and redesign pages name the website service they sell, and the home page links to the Nitra page
   for (const path of ['tvorba-webstranok-nitra', 'redizajn-webu']) assert.match(fs.readFileSync(`dist/${path}/index.html`, 'utf8'), /"@id":"https:\/\/siteleveled\.com\/sluzby\/#tvorba-webu"/, path);
   assert.match(fs.readFileSync('dist/index.html', 'utf8'), /href="\/tvorba-webstranok-nitra\/"/);
+  // The Slovak home page body leads owners of an existing website to its maintenance and repair; the English one can't
+  const body = file => fs.readFileSync(file, 'utf8').split('<footer id="site-footer"')[0]; // reviews have a <footer> too
+  for (const link of ['href="/sprava-webu/"', 'href="/oprava-wordpress-webu/"']) assert.ok(body('dist/index.html').includes(link), link);
+  assert.ok(!body('dist/en/index.html').includes('Už web máte?'));
   // The SEO, maintenance and repair pages name the services they sell
   assert.match(fs.readFileSync('dist/seo-optimalizacia-webu/index.html', 'utf8'), /"@id":"https:\/\/siteleveled\.com\/sluzby\/#seo-optimalizacia"/);
   assert.match(fs.readFileSync('dist/sprava-webu/index.html', 'utf8'), /"@id":"https:\/\/siteleveled\.com\/sluzby\/#sprava-webu"/);

@@ -86,7 +86,7 @@ const SK_PAGES = [
     name: "Správa webu",
     title: "Správa webu od 30 € mesačne | SiteLeveled",
     description:
-      "Správa webu za 30 € mesačne: zálohy, aktualizácie, sledovanie dostupnosti a drobné úpravy. Spravujeme aj WordPress a weby od iných firiem. Bez viazanosti.",
+      "Správa webu za 30 € mesačne: drobné úpravy, zálohy, aktualizácie a sledovanie dostupnosti. Spravujeme aj WordPress a weby od iných firiem. Bez viazanosti.",
   },
   {
     // Slovak only: one-off repairs of WordPress websites, also by other companies

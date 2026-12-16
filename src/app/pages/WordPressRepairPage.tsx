@@ -113,8 +113,8 @@ export function WordPressRepairPage() {
         title="Oprava WordPress webu"
         segments={[
           // Non-breaking spaces keep each line whole, so it can't change lines when the web font arrives
-          { text: "Web nefunguje?", br: true },
-          { text: "Pozrieme sa naň.", className: "text-quiet" },
+          { text: "Web nefunguje?", br: true },
+          { text: "Pozrieme sa naň.", className: "text-quiet" },
         ]}
         sub="Hlási chybu, rozsypal sa po aktualizácii alebo neposiela správy z formulára? Prvá kontrola je zadarmo, oprava stojí od 50 € a platíte až po nej."
       >

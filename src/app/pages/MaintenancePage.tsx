@@ -17,7 +17,12 @@ import { LeadFormSection } from "../components/sections/LeadFormSection";
  * website's files when they cancel. No hourly rate is published: bigger edits are quoted first.
  */
 
+// Edits come first: changes to the site are what owners struggle with most (SiteGround survey, 2026)
 const included = [
+  {
+    title: "Drobné úpravy do 30 minút mesačne",
+    text: "Zmena textu, ceny, otváracích hodín alebo fotky. Stačí napísať, čo treba zmeniť.",
+  },
   {
     title: "Zálohy",
     text: "Web pravidelne zálohujeme, aby sa dal po chybe alebo útoku obnoviť.",
@@ -31,10 +36,6 @@ const included = [
     text: "Web sledujeme automaticky. Keď prestane fungovať, dostaneme upozornenie a riešime to.",
   },
   {
-    title: "Drobné úpravy do 30 minút mesačne",
-    text: "Zmena textu, ceny, otváracích hodín alebo fotky. Stačí napísať, čo treba zmeniť.",
-  },
-  {
     title: "Odpoveď do 2 pracovných dní",
     text: "Na každú správu odpovieme najneskôr do 2 pracovných dní.",
   },
@@ -45,7 +46,7 @@ const included = [
 ];
 
 const prices = [
-  { what: "Správa webu", price: "30 € / mesiac", text: "Zálohy, aktualizácie, sledovanie dostupnosti a drobné úpravy do 30 minút mesačne." },
+  { what: "Správa webu", price: "30 € / mesiac", text: "Drobné úpravy do 30 minút mesačne, zálohy, aktualizácie a sledovanie dostupnosti." },
   { what: "Správa e-shopu", price: "od 60 € / mesiac", text: "E-shop má viac častí, ktoré musia fungovať: košík, objednávky, platby a dopravu. Presnú cenu dostanete v ponuke." },
   { what: "Väčšie úpravy", price: "podľa ponuky", text: "Úpravy nad 30 minút mesačne vám vopred naceníme a urobíme ich až po vašom súhlase." },
   { what: "Hosting a doména", price: "nie sú v cene", text: "Hosting, doménu a SSL certifikát platíte priamo poskytovateľovi. S výberom radi poradíme." },
@@ -69,8 +70,8 @@ const steps = [
   },
   {
     when: "Každý mesiac",
-    title: "Platíte mesačne",
-    text: "Bez viazanosti. Správu môžete zrušiť k ľubovoľnému mesiacu.",
+    title: "Vy píšete, my meníme",
+    text: "Pošlete nám, čo treba zmeniť, a o zvyšok sa staráme sami. Platíte mesačne a bez viazanosti.",
   },
 ];
 
@@ -119,10 +120,10 @@ export function MaintenancePage() {
         title="Správa webu"
         segments={[
           // Non-breaking spaces keep each line whole, so it can't change lines when the web font arrives
-          { text: "Postaráme sa", br: true },
-          { text: "o váš web.", className: "text-quiet" },
+          { text: "Vy napíšete.", br: true },
+          { text: "My to zmeníme.", className: "text-quiet" },
         ]}
-        sub="Zálohy, aktualizácie, sledovanie dostupnosti a drobné úpravy za 30 € mesačne. Spravujeme aj WordPress a weby od iných firiem. Bez viazanosti."
+        sub="Nový text, cena alebo fotka na webe bez toho, aby ste sa doň museli prihlasovať. Drobné úpravy do 30 minút mesačne, zálohy, aktualizácie a sledovanie dostupnosti za 30 € mesačne. Aj pre WordPress a weby od iných firiem."
       >
         <MagneticButton href="#formular" size="lg">Chcem ponuku na správu</MagneticButton>
       </PageHero>
