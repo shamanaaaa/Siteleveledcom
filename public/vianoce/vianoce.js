@@ -328,8 +328,20 @@ function frame(now) {
   ctx.globalAlpha = 1;
 }
 
-/* ---------- sound (off until asked for) ---------- */
-let ac = null, soundOn = false;
+/* ---------- sound: on by default. Browsers keep a page silent until the visitor's first tap, click
+   or key press, so the audio starts at that moment and the button only switches it off again ---------- */
+let ac = null, soundOn = true;
+const audible = () => soundOn && ac && ac.state === 'running';
+function wake() {
+  if (!soundOn) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state !== 'running') ac.resume().then(() => { if (started) chime(Math.max(0, scene)); }).catch(() => {});
+  } catch (e) { /* no audio on this device */ }
+}
+['pointerdown', 'keydown', 'touchend'].forEach(type => window.addEventListener(type, wake, { passive: true }));
+if (navigator.userActivation && navigator.userActivation.hasBeenActive) wake();
+
 function bell(f, when, g) {
   const t = ac.currentTime + when;
   const gain = ac.createGain();
@@ -350,24 +362,17 @@ const CHORDS = [
   [783.99, 987.77, 1174.66, 1567.98],
 ];
 function chime(k) {
-  if (!soundOn || !ac) return;
+  if (!audible()) return;
   CHORDS[k % CHORDS.length].forEach((f, i) => bell(f, i * 0.11, 0.07));
 }
 function pop() {
-  if (!soundOn || !ac) return;
-  bell(1318.5 + Math.random() * 500, 0, 0.04);
+  if (audible()) bell(1318.5 + Math.random() * 500, 0, 0.04);
 }
 soundBtn.addEventListener('click', () => {
   soundOn = !soundOn;
-  if (soundOn) {
-    try {
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      ac.resume();
-    } catch (e) { soundOn = false; }
-  }
   soundBtn.setAttribute('aria-pressed', String(soundOn));
   soundBtn.textContent = soundOn ? 'Vypnúť zvuk' : 'Zapnúť zvuk';
-  if (soundOn) chime(Math.max(0, scene));
+  if (soundOn) { wake(); if (started) chime(Math.max(0, scene)); }
 });
 
 /* ---------- scenes follow the scroll ---------- */

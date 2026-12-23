@@ -93,7 +93,6 @@ body{
   -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
 }
 .chip:hover{color:var(--snow); border-color:rgba(201,194,221,.6)}
-.chip[aria-pressed="true"]{color:var(--ink); background:var(--mint); border-color:var(--mint)}
 
 :where(a,button):focus-visible{outline:2px solid var(--mint); outline-offset:3px}
 
@@ -224,7 +223,7 @@ html.intro .next, html.intro .scene .copy{opacity:0; visibility:hidden}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 12 5l8 7.5M4 19.5 12 12l8 7.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
     <span><b>SITE</b>LEVELED</span>
   </a>
-  <button class="chip" id="sound" type="button" aria-pressed="false">Zapnúť zvuk</button>
+  <button class="chip" id="sound" type="button" aria-pressed="true">Vypnúť zvuk</button>
 </header>
 
 <div class="term" id="term">
