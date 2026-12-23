@@ -30,7 +30,7 @@ const activities: { title: string; data: string; purpose: string; basis: string 
     basis: "opatrenia pred uzavretím zmluvy na vašu žiadosť (čl. 6 ods. 1 písm. b) GDPR)",
   },
   {
-    // The Christmas giveaway 2026 (/vianoce/, its rules at /vianoce/pravidla/)
+    // The Christmas giveaway 2026 (its rules stay at /vianoce/pravidla/)
     title: "Vianočná súťaž",
     data: "meno, e-mail, profil na Facebooku alebo Instagrame, názov a popis projektu, adresa súčasného webu (nepovinné) a to, prečo by mal vyhrať práve váš projekt",
     purpose: "zorganizovať súťaž, overiť splnenie podmienok, vybrať, vyhlásiť a kontaktovať výhercu a odpovedať účastníkom. Meno alebo názov projektu výhercu zverejníme",

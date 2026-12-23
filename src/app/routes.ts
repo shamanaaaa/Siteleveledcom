@@ -23,7 +23,6 @@ const loaders = {
   SeoOptimizationPage: () => import("./pages/SeoOptimizationPage").then(m => ({ Component: m.SeoOptimizationPage })),
   MaintenancePage: () => import("./pages/MaintenancePage").then(m => ({ Component: m.MaintenancePage })),
   WordPressRepairPage: () => import("./pages/WordPressRepairPage").then(m => ({ Component: m.WordPressRepairPage })),
-  ContestPage: () => import("./pages/ContestPage").then(m => ({ Component: m.ContestPage })),
   ContestRulesPage: () => import("./pages/ContestRulesPage").then(m => ({ Component: m.ContestRulesPage })),
   ReviewPage: () => import("./pages/ReviewPage").then(m => ({ Component: m.ReviewPage })),
   BlogPostPage: () => import("./pages/BlogPostPage").then(m => ({ Component: m.BlogPostPage })),

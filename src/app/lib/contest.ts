@@ -1,6 +1,7 @@
 /*
- * The Christmas giveaway 2026 (Slovak only): /vianoce/ with the entry form, /vianoce/pravidla/ with
- * the rules, and the present in the pixel city. What it promises comes from the owner (2026-12-01):
+ * The Christmas giveaway 2026 (Slovak only): /vianoce/pravidla/ with the rules and the present in
+ * the pixel city. Its page with the entry form was removed on 2026-12-23, after it ended: /vianoce/
+ * is now the Christmas greeting in public/vianoce/. What it promised comes from the owner (2026-12-01):
  * a new website or a redesign worth 300 €, entries until Sunday 20 December, the winner announced
  * on Monday 21 December and picked by the owner by project, not drawn. The deadline and the
  * addresses live in server/contest.json, which the server reads too (deadline, links in the
@@ -17,7 +18,7 @@ export const INSTAGRAM_URL = contest.instagramPage;
 
 /**
  * The giveaway post on Facebook. Empty: the share buttons and emails link the Facebook page instead
- * (the post is pinned there). Set: they offer to share it (components/contest/SharePost.tsx).
+ * (the post is pinned there). Set: they offer to share it.
  * Since 2026-12-02 evening: the published giveaway posts.
  */
 export const CONTEST_POST_URL = contest.facebookPost;

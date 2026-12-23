@@ -97,18 +97,8 @@ const SK_PAGES = [
       "Oprava WordPress webu od 50 €, vyčistenie napadnutého webu od 199 €. Prvá kontrola je zadarmo, cenu poznáte vopred a platíte až po oprave.",
   },
   {
-    // Slovak only, for the Christmas giveaway 2026 on Facebook and Instagram; kept out of the index
-    // because it ends on 20 December. The link preview comes from scripts/cityPages.ts
-    path: "/vianoce/",
-    name: "Vianočná súťaž",
-    title: "Vianočná súťaž: vyhrajte nový web za 300 € | SiteLeveled",
-    description:
-      "Vyhrajte nový web alebo redizajn súčasného webu v hodnote 300 €. Prihláste svoj projekt do 20. decembra, víťaza vyberá Mário podľa projektu.",
-    image: "/og/vianoce.png",
-    imageAlt: "Vianočná súťaž SiteLeveled: vyhrajte nový web za 300 €",
-    robots: "noindex, follow",
-  },
-  {
+    // Slovak only: rules of the Christmas giveaway 2026, which ended on 20 December; kept out of the index.
+    // The link preview comes from scripts/cityPages.ts. /vianoce/ is the static greeting in public/vianoce/
     path: "/vianoce/pravidla/",
     name: "Pravidlá vianočnej súťaže",
     title: "Pravidlá vianočnej súťaže | SiteLeveled",

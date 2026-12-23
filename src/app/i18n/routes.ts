@@ -26,8 +26,8 @@ export const SK_ONLY_ROUTES = [
   { id: "seoOptimalizacia", module: "SeoOptimizationPage", path: "/seo-optimalizacia-webu/" },
   { id: "spravaWebu", module: "MaintenancePage", path: "/sprava-webu/" },
   { id: "opravaWordpress", module: "WordPressRepairPage", path: "/oprava-wordpress-webu/" },
-  // The Christmas giveaway 2026 (lib/contest.ts); noindex, linked from Facebook and Instagram
-  { id: "vianoce", module: "ContestPage", path: "/vianoce/" },
+  // Rules of the Christmas giveaway 2026 (lib/contest.ts); noindex. The giveaway ended on 20 December:
+  // /vianoce/ itself is now the Christmas greeting, a static page in public/vianoce/, not a route here
   { id: "vianocePravidla", module: "ContestRulesPage", path: "/vianoce/pravidla/" },
   // Short address on the review QR code; noindex, forwards to Google's review form (lib/googleReviews.ts)
   { id: "recenzia", module: "ReviewPage", path: "/recenzia/" },

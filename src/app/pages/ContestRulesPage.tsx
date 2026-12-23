@@ -58,7 +58,7 @@ export function ContestRulesPage() {
           <ol className="list-decimal space-y-2 pl-5">
             <li>sleduje stránku SiteLeveled na Facebooku alebo Instagrame,</li>
             <li>verejne zdieľa súťažný príspevok (na Instagrame do príbehu),</li>
-            <li>vyplní prihlášku na <Link to="/vianoce/" className={link}>siteleveled.com/vianoce</Link> a</li>
+            <li>vyplní prihlášku na siteleveled.com/vianoce a</li>
             <li>okomentuje súťažný príspevok; na Facebooku môže do komentára vložiť pohľadnicu, ktorú dostane po odoslaní prihlášky.</li>
           </ol>
           <p>
