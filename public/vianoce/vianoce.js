@@ -59,9 +59,19 @@ function allocate() {
 const off = document.createElement('canvas');
 const octx = off.getContext('2d', { willReadFrequently: true });
 
-function box() {
-  const bw = Math.min(W * 0.88, 980), bh = H * 0.44;
-  return { cx: W / 2, cy: H * 0.355, bw, bh };
+/* Each scene's text starts at 63 % of the height, but never so low that it runs off the screen or under
+   the "Ďalej" button: on a small phone it moves up and the picture above it gets the room that is left */
+const copies = scenes.map(s => s.querySelector('.copy'));
+let boxes = [];
+function layout() {
+  boxes = copies.map((copy, k) => {
+    const reserve = k === copies.length - 1 ? 18 : 60;
+    const top = Math.round(Math.min(H * 0.63, H - reserve - copy.offsetHeight));
+    copy.style.top = top + 'px';
+    const y0 = H * 0.135, y1 = Math.min(H * 0.575, top - 24);
+    const bh = Math.max(64, y1 - y0);
+    return { cx: W / 2, cy: y0 + bh / 2, bw: Math.min(W * 0.88, 980), bh };
+  });
 }
 
 function fitText(c, lines, fontOf, maxW, maxH, lh) {
@@ -166,8 +176,7 @@ const DRAW = [
   { draw: drawYear, sparkle: 0.06 },
 ];
 
-function sample(def, budget) {
-  const b = box();
+function sample(def, b, budget) {
   off.width = W; off.height = H;
   octx.clearRect(0, 0, W, H);
   def.draw(octx, b);
@@ -200,7 +209,8 @@ function sample(def, budget) {
 
 function buildShapes() {
   const budget = Math.floor(N * 0.84);
-  shapes = DRAW.map(d => sample(d, budget));
+  layout();
+  shapes = DRAW.map((d, k) => sample(d, boxes[k], budget));
 }
 
 function applyScene(k, snap) {
