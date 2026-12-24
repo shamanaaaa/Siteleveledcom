@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="sk" class="intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veselé Vianoce praje Mário s rodinou</title>
+<meta name="description" content="Vianočný pozdrav od Mária a celej rodiny pre rodinu, priateľov a známych.">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://siteleveled.com/vianoce/rodina/">
+<meta property="og:title" content="Veselé Vianoce praje Mário s rodinou">
+<meta property="og:description" content="Zapálili sme štyri sviečky a máme pre vás vianočné prianie. Otvorte si ho so zvukom.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:url" content="https://siteleveled.com/vianoce/rodina/">
+<meta property="og:image" content="https://siteleveled.com/vianoce/rodina/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Veselé Vianoce praje Mário s rodinou, nápis zložený zo svetielok">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-display:swap;font-weight:100 900;src:url(/vianoce/rodina/fonts/fraunces-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Fraunces';font-style:normal;font-display:swap;font-weight:100 900;src:url(/vianoce/rodina/fonts/fraunces-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(/vianoce/rodina/fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(/vianoce/rodina/fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --night:#0b1220;
+  --coal:#14203a;
+  --cream:#fbf7ef;
+  --sand:#e9e2d2;
+  --ash:#9fa8b8;
+  --rose:#e0584f;
+  --rose-hi:#f6d79b;
+  --rose-lo:#b8433c;
+  --gold:#f2c46d;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{
+  background:var(--night);
+  scroll-snap-type:y mandatory;
+  -webkit-text-size-adjust:100%;
+}
+html.intro{overflow:hidden}
+body{
+  margin:0;
+  color:var(--cream);
+  font-family:var(--sans);
+  font-size:1rem;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overscroll-behavior-y:none;
+}
+
+/* Christmas Eve outside: deep blue, with the warm light of a home from below */
+.night{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(120% 60% at 50% 116%, rgba(242,196,109,.34) 0%, rgba(150,96,48,.22) 34%, rgba(11,18,32,0) 72%),
+    linear-gradient(#0a101c, #0d1626 62%, #152340);
+}
+#sky{position:fixed; inset:0; z-index:1; width:100%; height:100%; display:block; pointer-events:none}
+
+.flash{position:fixed; inset:0; z-index:6; pointer-events:none; opacity:0; background:#fffdf8}
+.flash.go{animation:flash .9s ease-out}
+@keyframes flash{0%{opacity:1}12%{opacity:.92}100%{opacity:0}}
+
+/* Top bar */
+.bar{
+  position:fixed; z-index:5; top:0; left:0; right:0;
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  padding:max(1.1rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right)) 0 max(1.5rem, env(safe-area-inset-left));
+}
+.brand{
+  font:400 1.25rem/1 var(--serif); letter-spacing:.25em;
+  color:var(--cream); text-decoration:none; padding:.4rem 0;
+}
+.ghost{
+  font:400 .6875rem/1 var(--sans); letter-spacing:.2em; text-transform:uppercase;
+  color:var(--sand); background:rgba(17,17,17,.35);
+  border:1px solid rgba(250,248,245,.3); border-radius:0;
+  padding:.7rem .9rem .7rem 1.1rem; cursor:pointer;
+  transition:color .3s, border-color .3s, background-color .3s;
+}
+.ghost:hover{color:var(--cream); border-color:rgba(250,248,245,.7)}
+
+:where(a,button):focus-visible{outline:1px solid var(--gold); outline-offset:4px}
+
+/* Viewfinder */
+.vf{
+  position:fixed; inset:0; z-index:4;
+  transition:opacity .35s ease-out, visibility 0s .35s;
+}
+.vf.is-gone{opacity:0; visibility:hidden; pointer-events:none}
+.vf__frame{position:absolute; inset:5rem 1.5rem 4.75rem}
+.vf__frame i{position:absolute; width:1.6rem; height:1.6rem; border:0 solid rgba(250,248,245,.75)}
+.vf__frame i:nth-child(1){top:0; left:0; border-top-width:1px; border-left-width:1px}
+.vf__frame i:nth-child(2){top:0; right:0; border-top-width:1px; border-right-width:1px}
+.vf__frame i:nth-child(3){bottom:0; left:0; border-bottom-width:1px; border-left-width:1px}
+.vf__frame i:nth-child(4){bottom:0; right:0; border-bottom-width:1px; border-right-width:1px}
+.vf__focus{
+  --side:min(34vw, 30vh, 12.5rem);
+  position:absolute; left:50%; top:46%;
+  width:var(--side); height:var(--side);
+  transform:translate(-50%,-50%);
+  border:1px solid rgba(250,248,245,.8);
+  display:grid; place-items:center;
+  transition:border-color .25s, box-shadow .25s;
+}
+.vf__focus.hunt{animation:hunt 1.15s ease-in-out infinite}
+.vf__focus.lock{border-color:var(--gold); box-shadow:0 0 0 1px var(--gold), 0 0 40px -6px rgba(201,169,110,.55)}
+@keyframes hunt{0%,100%{transform:translate(-50%,-50%) scale(1.14)}50%{transform:translate(-50%,-50%) scale(.95)}}
+.vf__count{font:400 clamp(3rem, 13vmin, 5rem)/1 var(--serif); color:var(--cream)}
+.vf__count.word{font-size:clamp(1.35rem, 5.4vmin, 2rem); white-space:nowrap}
+.vf__count.tick{animation:tick .7s ease-out}
+@keyframes tick{0%{opacity:0; transform:scale(1.5)}25%{opacity:1; transform:none}100%{opacity:1}}
+.vf__list{
+  position:absolute; left:50%; top:calc(46% + min(17vw, 15vh, 6.25rem) + 1.6rem);
+  transform:translateX(-50%);
+  width:max-content; max-width:86vw;
+  margin:0; padding:0; list-style:none;
+  font-size:.875rem; line-height:1.3; letter-spacing:.02em; color:var(--sand);
+  transition:opacity .4s;
+}
+.vf__list.fade{opacity:0}
+.vf__list li{display:flex; align-items:center; gap:.7rem; padding:.3rem 0; opacity:0; transform:translateY(6px); transition:opacity .4s, transform .4s}
+.vf__list li.in{opacity:1; transform:none}
+.vf__list svg{flex:none; width:.85rem; height:.85rem; color:var(--gold)}
+.vf__read{
+  position:absolute; left:3rem; bottom:5.6rem;
+  display:flex; gap:1.6rem;
+  font-size:.6875rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ash);
+  font-variant-numeric:tabular-nums;
+}
+.vf__skip{position:absolute; right:3rem; bottom:5.2rem}
+
+/* Scenes */
+.scene{height:100vh; height:100svh; scroll-snap-align:start; scroll-snap-stop:always}
+.copy{
+  position:fixed; z-index:3; left:50%; top:63vh; top:63svh;
+  width:min(88vw, 35rem);
+  transform:translateX(-50%);
+  text-align:center;
+  opacity:0; visibility:hidden;
+  transition:opacity .35s ease, visibility 0s .35s;
+}
+.scene.is-active .copy{opacity:1; visibility:visible; transition:opacity .8s ease .4s, visibility 0s}
+.copy h2{
+  margin:0 0 .7rem;
+  font:400 clamp(1.7rem, 1.15rem + 2.5vw, 2.75rem)/1.15 var(--serif);
+  text-wrap:balance;
+}
+.copy h2 .tk{letter-spacing:-.1em}
+.copy p{margin:0 auto; max-width:29rem; color:#d9d2c8; text-wrap:pretty}
+.copy .lead{font:400 clamp(1.2rem, 1.02rem + .9vw, 1.6rem)/1.35 var(--serif); color:var(--cream); max-width:31rem}
+.copy .sign{margin-top:.9rem; font-size:.875rem; color:var(--ash)}
+.copy .label{margin:0 0 .9rem; font-size:.6875rem; line-height:1.2; letter-spacing:.35em; text-transform:uppercase; color:var(--rose-hi)}
+.actions{display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem; margin-top:1.4rem}
+.btn{
+  display:inline-block;
+  font:400 .8125rem/1 var(--sans); letter-spacing:.25em; text-transform:uppercase; text-decoration:none;
+  padding:1rem 1.2rem 1rem 1.45rem; border:1px solid var(--cream); border-radius:0; cursor:pointer;
+  transition:background-color .3s, color .3s, border-color .3s;
+}
+.btn--main{background:var(--cream); color:var(--coal)}
+.btn--main:hover{background:var(--rose-hi); border-color:var(--rose-hi)}
+.btn--quiet{background:transparent; color:var(--cream); border-color:rgba(250,248,245,.45)}
+.btn--quiet:hover{background:var(--cream); color:var(--coal); border-color:var(--cream)}
+.more{display:inline-block; margin-top:1.1rem; font-size:.875rem; color:var(--rose-hi); text-underline-offset:.3em; text-decoration-thickness:1px}
+.more:hover{color:var(--cream)}
+/* The maker's signature: small and quiet, the greeting is Majka's */
+.copy .credit{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.15rem .55rem;
+  margin-top:1.5rem; font-size:.75rem; line-height:1.2; color:var(--ash);
+}
+.credit a{
+  display:inline-flex; align-items:center; gap:.4rem; padding:.4rem .1rem;
+  font-size:.6875rem; letter-spacing:.16em; color:var(--sand); text-decoration:none;
+  transition:color .3s;
+}
+.credit a:hover{color:var(--cream)}
+.credit b{font-weight:800}
+.credit svg{width:.95rem; height:.95rem}
+
+.next{
+  position:fixed; z-index:5; left:50%; bottom:max(1.1rem, env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  display:inline-flex; align-items:center; gap:.6rem;
+  font:400 .6875rem/1 var(--sans); letter-spacing:.3em; text-transform:uppercase;
+  color:var(--sand); background:none; border:0; padding:.8rem 1rem .8rem 1.3rem; cursor:pointer;
+}
+.next:hover{color:var(--cream)}
+.next svg{width:.8rem; height:.8rem; color:var(--gold); animation:nudge 2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.next[hidden]{display:none}
+html.intro .next, html.intro .scene .copy{opacity:0; visibility:hidden}
+
+.sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+@media (max-width:480px){
+  .vf__frame{inset:4.5rem 1rem 4.25rem}
+  .vf__read{left:2rem; bottom:5rem; gap:.9rem; letter-spacing:.14em}
+  .vf__skip{right:2rem; bottom:4.6rem}
+  .brand{font-size:1.1rem}
+  .btn{letter-spacing:.2em; padding:.95rem 1rem .95rem 1.2rem}
+}
+@media (max-height:560px){
+  .vf__list li:not(:last-child){display:none}
+  .vf__list{top:calc(46% + min(17vw, 15vh, 6.25rem) + .5rem)}
+  .copy{top:61vh; top:61svh}
+  .copy h2{font-size:1.4rem; margin-bottom:.3rem}
+  .copy p{font-size:.875rem; line-height:1.4}
+  .copy .lead{font-size:1.05rem}
+  .copy .sign, .copy .label, .more{display:none}
+  .actions{margin-top:.6rem}
+  .btn{padding:.65rem .8rem .65rem 1rem}
+  .next{bottom:.1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-snap-type:none}
+  .next svg, .vf__focus.hunt, .vf__count.tick, .flash.go{animation:none}
+  .vf, .copy, .scene.is-active .copy, .vf__list li{transition:none}
+}
+
+/* ---------- family skin: soft Fraunces, candle light, an advent wreath for the intro ---------- */
+.flash{background:#fff7e6}
+.brand{font:500 1.15rem/1 var(--serif); letter-spacing:.01em; color:var(--sand)}
+.ghost{border-radius:999px; text-transform:none; letter-spacing:.01em; font-size:.8125rem; padding:.6rem 1rem}
+.btn{border-radius:999px; text-transform:none; letter-spacing:.01em; font-size:.9375rem; font-weight:500; padding:.85rem 1.5rem}
+.copy h2{font-weight:500; letter-spacing:-.01em}
+.copy h2 .tk{letter-spacing:-.06em}
+.copy .label{letter-spacing:.22em}
+.next{text-transform:none; letter-spacing:.02em; font-size:.875rem}
+
+.vf__focus{
+  --side:min(56vw, 30vh, 14rem);
+  height:calc(var(--side) * .86);
+  border:0; display:flex; align-items:flex-end; justify-content:center; gap:calc(var(--side) * .1);
+}
+.vf__focus.hunt{animation:none}
+.vf__focus.lock{border:0; box-shadow:none}
+/* the wreath the candles stand in */
+.vf__focus::after{
+  content:""; position:absolute; left:-9%; right:-9%; bottom:calc(var(--side) * -.09); height:calc(var(--side) * .15);
+  border-radius:999px;
+  background:
+    radial-gradient(circle at 14% 46%, #e0584f 0 5px, transparent 6px),
+    radial-gradient(circle at 50% 62%, #e0584f 0 5px, transparent 6px),
+    radial-gradient(circle at 86% 44%, #e0584f 0 5px, transparent 6px),
+    linear-gradient(#3f8560, #2a6044);
+}
+.candle{
+  position:relative; z-index:1; width:calc(var(--side) * .125); border-radius:4px 4px 1px 1px;
+  background:linear-gradient(90deg, #cfc4ad, #fbf7ef 42%, #d9cfbb);
+}
+.candle:nth-of-type(1){height:48%}
+.candle:nth-of-type(2){height:62%}
+.candle:nth-of-type(3){height:76%}
+.candle:nth-of-type(4){height:90%}
+.candle::after{content:""; position:absolute; left:50%; bottom:100%; width:2px; height:calc(var(--side) * .035); margin-left:-1px; background:#3a2a1a}
+.candle::before{
+  content:""; position:absolute; z-index:1; left:50%; bottom:calc(100% + var(--side) * .02); width:52%; aspect-ratio:1 / 1.9;
+  border-radius:50% 50% 50% 50% / 64% 64% 36% 36%;
+  background:radial-gradient(ellipse at 50% 72%, #fff8dc 0 28%, #f2c46d 56%, #e58a2e 100%);
+  box-shadow:0 0 22px 8px rgba(242,196,109,.5);
+  transform:translateX(-50%) scale(0); transform-origin:50% 100%;
+  transition:transform .5s cubic-bezier(.2, 1.5, .4, 1);
+}
+.vf[data-step="1"] .candle:nth-of-type(-n+1)::before,
+.vf[data-step="2"] .candle:nth-of-type(-n+2)::before,
+.vf[data-step="3"] .candle:nth-of-type(-n+3)::before,
+.vf[data-step="4"] .candle::before{transform:translateX(-50%) scale(1); animation:flick 1.7s ease-in-out .5s infinite}
+@keyframes flick{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.07, .93) rotate(-2deg)}}
+.vf__count{position:absolute; left:50%; bottom:calc(100% + var(--side) * .34); transform:translateX(-50%); white-space:nowrap}
+.vf__count.word{font-size:clamp(1.5rem, 6vmin, 2.1rem)}
+.vf__count.tick{animation:ring .7s ease-out}
+@keyframes ring{0%{opacity:0; transform:translateX(-50%) scale(1.4)}30%{opacity:1; transform:translateX(-50%)}100%{opacity:1; transform:translateX(-50%)}}
+.vf__list{top:calc(46% + min(24vw, 12.9vh, 6rem) + 2.9rem)}
+.vf__skip{right:max(1.5rem, env(safe-area-inset-right)); bottom:max(1.5rem, env(safe-area-inset-bottom))}
+@media (max-height:620px){
+  .vf__list li:not(:last-child){display:none}
+  .vf__list{top:calc(46% + min(24vw, 12.9vh, 6rem) + 2rem)}
+}
+@media (max-height:560px){
+  .btn{padding:.55rem 1.1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .candle::before{transition:none; animation:none!important}
+  .vf__count.tick{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="night" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="flash" id="flash" aria-hidden="true"></div>
+
+<header class="bar">
+  <span class="brand">Vianoce 2026</span>
+  <button class="ghost" id="sound" type="button" aria-pressed="true">Vypnúť zvuk</button>
+</header>
+
+<div class="vf" id="vf">
+  <div class="vf__focus" id="focus" aria-hidden="true"><span class="vf__count" id="count"></span><i class="candle"></i><i class="candle"></i><i class="candle"></i><i class="candle"></i></div>
+  <ul class="vf__list" id="vfList" aria-hidden="true"></ul>
+  <button class="ghost vf__skip" type="button" id="skip">Preskočiť</button>
+  <p class="sr-only">Na adventnom venci sa postupne zapália štyri sviečky: stromček svieti, kapustnica vonia, oblátky s medom sú na stole a všetci sú doma. Zazvoní zvonček a svetlo sviečok sa rozsype na snehové vločky.</p>
+</div>
+
+<main id="story">
+  <section class="scene" data-scene="0">
+    <div class="copy">
+      <h1 class="sr-only">Veselé Vianoce</h1>
+      <p class="lead">Rodine, priateľom a všetkým, ktorí nám tento rok robili život krajším.</p>
+      <p class="sign">Mário s celou rodinou. Skúste ťuknúť do snehu.</p>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="1">
+    <div class="copy">
+      <h2>Ďakujeme, že vás máme</h2>
+      <p>Za každú kávu, každý telefonát, pomocnú ruku aj obyčajné „ako sa máš“. Bez vás by ten rok nebol taký, aký bol.</p>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="2">
+    <div class="copy">
+      <p class="label">Želanie na rok 2027</p>
+      <h2>Nech máte vždy ku komu prísť domov</h2>
+      <p>Prajeme vám zdravie, pokoj pri sviatočnom stole a veľa dôvodov na smiech.</p>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="3">
+    <div class="copy">
+      <h2>Š<span class="tk">ť</span>astný nový rok</h2>
+      <p>Uvidíme sa v novom roku, najlepšie osobne. Dovtedy si užite sviatky s tými, ktorých máte radi.</p>
+      <div class="actions">
+        <button class="btn btn--quiet" type="button" id="replay">Prehrať znova</button>
+      </div>
+      <p class="credit">
+        Prianie vytvoril
+        <a href="https://www.siteleveled.com" target="_blank" rel="noopener" aria-label="SiteLeveled, otvorí sa v novej karte">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 12 5l8 7.5M4 19.5 12 12l8 7.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+          <span><b>SITE</b>LEVELED</span>
+        </a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<button class="next" id="next" type="button">
+  <span>Ďalej</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+</button>
+
+<noscript>
+  <style>.vf,.next,#sound{display:none}html.intro{overflow:auto}html.intro .scene .copy{opacity:1;visibility:visible;position:static;transform:none;margin:0 auto;padding-top:30vh}</style>
+</noscript>
+
+<script src="/vianoce/rodina/vianoce.js"></script>
+</body>
+</html>
